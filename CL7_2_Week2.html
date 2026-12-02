@@ -789,6 +789,21 @@ section h4 { color: var(--muted); }
 .road li code { white-space: normal; }
 #orig .road { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+.tel-box { margin: 1rem 0 1.2rem; border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem 0.6rem; background: var(--paper); }
+.tel-t { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; }
+.tel-t span { font-weight: 500; font-size: 0.8rem; color: var(--muted); margin-left: 0.4rem; }
+.tel-grid { display: grid; grid-template-columns: minmax(0,0.8fr) minmax(0,1.2fr); gap: 1rem; align-items: start; }
+.tel-grid h5 { margin: 0.2rem 0 0.4rem; font-size: 0.85rem; }
+.tel-grid h5 small { font-weight: 500; color: var(--muted); }
+table.tel td { padding: 0.15rem 0.3rem; }
+.tel-how { margin: 0 0 0.4rem; font-size: 0.8rem; color: var(--muted); }
+.tall { cursor: pointer; font: 600 0.78rem var(--font-body); color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; padding: 0.2rem 0.75rem; margin-bottom: 0.4rem; }
+.tall.done { color: var(--fg); }
+.tcopy { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 0.2rem 0.4rem; border-radius: 5px; font-family: var(--font-mono, monospace); font-size: 0.86rem; }
+.tcopy:hover { background: var(--note-soft); }
+.tcopy:focus-visible { outline: 2px solid var(--accent); }
+.tcopy.done { background: var(--accent-soft); }
+@media (max-width: 640px) { .tel-grid { grid-template-columns: 1fr; } }
 .sub { display: block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted); }
 .fold-end { display: flex; justify-content: center; margin: 0.9rem 0 0.2rem; }
 .fold-end button { cursor: pointer; font: 600 0.82rem var(--font-body); color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 1rem; }
@@ -1323,6 +1338,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <h2><span class="lv">다시 풀기 1</span> 선택 화면과 이벤트 (Task 1) <span class="star">★☆☆</span></h2>
 <div class="goal"><div><span class="goal-k">목적</span><span><b>Include를 나눠 만들고, 선택 화면과 이벤트 블록 채우기</b></span></div><div><span class="goal-k">연습</span><span><code>INCLUDE</code> 더블클릭으로 만들기 · <code>PARAMETERS</code> · <code>SELECT-OPTIONS … FOR</code> · <code>INITIALIZATION</code> · <code>AT SELECTION-SCREEN</code> + <code>MESSAGE E</code> · Selection Text</span></div></div>
 <div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>메인</dt><dd><code>YG<mark class="gno">##</mark>_MT2_04</code> · <code>INCLUDE</code> 3줄(_TOP, _SCR, _F01) → 더블클릭으로 만들기</dd><dt>_TOP</dt><dd><code>GS_PFLI TYPE SPFLI</code> (SELECT-OPTIONS의 FOR에 쓸 변수)</dd><dt>_SCR</dt><dd><code>PA_CAR</code>(SPFLI-CARRID), <code>PA_TYPE</code>(문자 1자리), <code>SO_CON</code> 외 SELECT-OPTIONS 7개</dd><dt>메인 이벤트</dt><dd><code>INITIALIZATION</code>: LH / D 초기값 · <code>AT SELECTION-SCREEN</code>: 항공사 ID가 비면 <code>ZEXA1_MSG</code>의 오류 메시지</dd><dt>Selection Text</dt><dd>9개 모두 <b>직접 입력</b> (Dictionary Ref. 체크하지 않음)</dd></dl></div>
+<div class="tel-box"><div class="tel-t">텍스트 요소 붙여넣기용 <span>칸을 누르면 그 글자만 복사돼요</span></div><div class="tel-grid"><div><h5>Text Symbols</h5><p class="tel-how">전체 복사 → SAP의 첫 <b>Sym</b> 칸 클릭 → Ctrl+V</p><button type="button" class="tall" data-tsv="F01&#9;항공사ID&#10;F02&#9;항공사명&#10;F03&#9;통화&#10;F04&#9;URL">표 전체 복사 (4줄)</button><div class="table-wrap"><table class="tel"><tr><th>Sym</th><th>Text</th></tr><tr><td><button type="button" class="tcopy">F01</button></td><td><button type="button" class="tcopy">항공사ID</button></td></tr><tr><td><button type="button" class="tcopy">F02</button></td><td><button type="button" class="tcopy">항공사명</button></td></tr><tr><td><button type="button" class="tcopy">F03</button></td><td><button type="button" class="tcopy">통화</button></td></tr><tr><td><button type="button" class="tcopy">F04</button></td><td><button type="button" class="tcopy">URL</button></td></tr></table></div></div><div><h5>Selection Texts <small>(Dictionary Ref. 체크 안 함)</small></h5><p class="tel-how">Name은 SAP가 미리 채워 둬요(알파벳 순). 전체 복사엔 <b>Text만</b> 그 순서로 들어가요 → 첫 <b>Text</b> 칸 클릭 → Ctrl+V</p><button type="button" class="tall" data-tsv="항공사 ID&#10;노선 구분 (D/I/A)&#10;출발 공항&#10;도착 공항&#10;출발 도시&#10;도착 도시&#10;항공편 NO&#10;출발 국가&#10;도착 국가">표 전체 복사 (9줄)</button><div class="table-wrap"><table class="tel"><tr><th>Name</th><th>Text</th></tr><tr><td><button type="button" class="tcopy">PA_CAR</button></td><td><button type="button" class="tcopy">항공사 ID</button></td></tr><tr><td><button type="button" class="tcopy">PA_TYPE</button></td><td><button type="button" class="tcopy">노선 구분 (D/I/A)</button></td></tr><tr><td><button type="button" class="tcopy">SO_AIRPF</button></td><td><button type="button" class="tcopy">출발 공항</button></td></tr><tr><td><button type="button" class="tcopy">SO_AIRPT</button></td><td><button type="button" class="tcopy">도착 공항</button></td></tr><tr><td><button type="button" class="tcopy">SO_CITYF</button></td><td><button type="button" class="tcopy">출발 도시</button></td></tr><tr><td><button type="button" class="tcopy">SO_CITYT</button></td><td><button type="button" class="tcopy">도착 도시</button></td></tr><tr><td><button type="button" class="tcopy">SO_CON</button></td><td><button type="button" class="tcopy">항공편 NO</button></td></tr><tr><td><button type="button" class="tcopy">SO_CTYFR</button></td><td><button type="button" class="tcopy">출발 국가</button></td></tr><tr><td><button type="button" class="tcopy">SO_CTYTO</button></td><td><button type="button" class="tcopy">도착 국가</button></td></tr></table></div></div></div></div>
 <h4>힌트</h4>
 <details class="help"><summary>힌트 1</summary><div class="help-b"><p>Include 순서는 <code>_TOP</code> → <code>_SCR</code> → <code>_F01</code>. <code>_SCR</code>이 <code>_TOP</code>의 변수를 쓰기 때문이에요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p><code>INITIALIZATION</code>은 선택 화면이 뜨기 <b>전에</b> 한 번 돌아요. 초기값은 여기서 넣어요. (<code>DEFAULT</code>를 써도 화면은 같지만, 문제는 이벤트 블록 연습이에요.)</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p><code>AT SELECTION-SCREEN</code>에서 <code>MESSAGE … TYPE E</code>(또는 <code>MESSAGE E015(…)</code>)가 나면 <code>START-OF-SELECTION</code>으로 넘어가지 않고 선택 화면에 머물러요.</p></div></details>
 <h4>확인할 것</h4>
@@ -1556,10 +1572,10 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 </section>
 <section id="bug">
 <h2><span class="lv">버그 고치기</span> 고장 난 노선 안내 <span class="star">★★★</span></h2>
-<div class="goal"><div><span class="goal-k">목적</span><span><b>Include로 나뉜 남의 코드에서 버그 찾아 고치기</b></span></div><div><span class="goal-k">연습</span><span>1단계: Include 순서 · 2단계: FORM 안 <code>RETURN</code>과 중단, WHERE 비교 방향, 복사한 SELECT의 빠진 조건, <code>SY-DBCNT</code></span></div></div>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>Include로 나뉜 남의 코드에서 버그 찾아 고치기</b></span></div><div><span class="goal-k">연습</span><span>1단계: Include 순서 · 2단계: FORM 안 <code>RETURN</code>과 중단, WHERE 비교 방향, 복사한 SELECT의 빠진 조건, <code>SY-DBCNT</code>, 이벤트 블록 위치, 출력 순서</span></div></div>
 <h3 class="step">1단계 · 활성화되게 하기</h3>
 <div class="req"><div class="req-h"><b>요청서</b><span>개발팀 · 인수인계 받은 프로그램</span></div><div class="req-b">전임자가 만든 노선 안내 프로그램을 받았는데 <b>활성화가 안 돼요.</b> Include 네 개짜리인데 어디가 문제인지 모르겠어요.</div></div>
-<p>메인 <b>YG<mark class="gno">##</mark>_MT2_BUG</b>를 만들고, 아래 코드의 <code>INCLUDE</code> 줄을 더블클릭해서 Include 세 개를 만든 다음 각각 붙여넣으세요. 텍스트 기호 F01~F04도 만들어 두세요. 그다음 활성화해 보세요.</p>
+<p>메인 <b>YG<mark class="gno">##</mark>_MT2_BUG</b>를 만들고, 아래 코드의 <code>INCLUDE</code> 줄을 더블클릭해서 Include 세 개를 만든 다음 각각 붙여넣으세요. 텍스트 기호 F01~F04와 Selection Text도 넣어 두세요. 값은 <a href="#q1">다시 풀기 1</a>의 텍스트 요소 표에 있어요. 그다음 활성화해 보세요.</p>
 <div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT2_BUG · 메인</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
 <span class="tk-cmt">*&amp; Report YG<mark class="gno">##</mark>_MT2_BUG</span>
 <span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
@@ -1577,17 +1593,12 @@ details.help .fold-end { margin: 0.6rem 0 0; }
   PA_CAR  = <span class="tk-str">&#x27;LH&#x27;</span>.
   PA_TYPE = <span class="tk-str">&#x27;D&#x27;</span>.
 
-<span class="tk-kw">AT</span> <span class="tk-kw">SELECTION-SCREEN</span>.
-<span class="tk-cmt">* Selection Screen 에서 사용자가 Enter 또는 버튼 클릭 같은 Action이</span>
-<span class="tk-cmt">* 일어났을 때, 실행되는 이벤트 블록, 주로 입력값 or 권한 점검을 한다.</span>
-<span class="tk-cmt">* 실행버튼을 누르면 AT SELECTION-SCREEN 에서 오류메시지가 발생하지 않아야,</span>
-<span class="tk-cmt">* START-OF-SELECTION 으로 넘어가게 된다. 오류메시지 있으면 넘어가질 않는다.</span>
+<span class="tk-kw">START-OF-SELECTION</span>.
+<span class="tk-cmt">* Selection Screen 에서 실행버튼을 누르면 실행되는 이벤트 블록</span>
   <span class="tk-kw">IF</span> PA_CAR <span class="tk-kw">IS</span> <span class="tk-kw">INITIAL</span>.
     <span class="tk-kw">MESSAGE</span> E015(ZEXA1_MSG). <span class="tk-cmt">"항공사 ID를 입력하세요.</span>
   <span class="tk-kw">ENDIF</span>.
 
-<span class="tk-kw">START-OF-SELECTION</span>.
-<span class="tk-cmt">* Selection Screen 에서 실행버튼을 누르면 실행되는 이벤트 블록</span>
   <span class="tk-kw">PERFORM</span> SELECT_SCARR.
 
   <span class="tk-kw">PERFORM</span> SELECT_SPFLI.
@@ -1770,9 +1781,9 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 
 
   <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) PS_PFLI-CONNID,      <span class="tk-cmt">" 항공편 번호</span>
-          (<span class="tk-num">20</span>) PS_PFLI-CITYFROM,    <span class="tk-cmt">" 출발 도시</span>
-          (<span class="tk-num">12</span>) PS_PFLI-DEPTIME,     <span class="tk-cmt">" 출발 시간</span>
           (<span class="tk-num">20</span>) PS_PFLI-CITYTO,      <span class="tk-cmt">" 도착 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-DEPTIME,     <span class="tk-cmt">" 출발 시간</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYFROM,    <span class="tk-cmt">" 출발 도시</span>
           (<span class="tk-num">12</span>) PS_PFLI-ARRTIME,     <span class="tk-cmt">" 도착 시간</span>
           (<span class="tk-num">10</span>) PS_PFLI-DISTANCE,    <span class="tk-cmt">" 비행 거리</span>
           (<span class="tk-num">10</span>) LV_UNIT_TEXT,        <span class="tk-cmt">" 비행 단위</span>
@@ -1782,26 +1793,26 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="tk-kw">ENDFORM</span>.</code></pre></div>
 <h4>힌트</h4>
 <details class="help"><summary>힌트 1</summary><div class="help-b"><p>오류 메시지가 가리키는 Include와 줄 번호를 먼저 보세요. 그 줄에서 모른다고 하는 이름이 어느 Include에 선언돼 있나요?</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>메인 프로그램에서 Include가 끼워지는 <b>순서</b>를 확인하세요.</p></div></details>
-<details class="help ans"><summary>1단계 정답 보기</summary><div class="help-b"><div class="table-wrap"><table><tr><th>오류</th><th>원인</th><th>고치는 법</th></tr>
-<tr><td><code>GS_PFLI</code>를 모른다 (<code>_SCR</code>)</td><td><code>_SCR</code>이 <code>_TOP</code>보다 먼저 끼워져서, <code>SELECT-OPTIONS … FOR GS_PFLI-…</code>를 읽는 순간 <code>GS_PFLI</code>가 아직 선언되지 않았어요.</td><td>메인에서 <code>INCLUDE …_TOP.</code>을 <code>…_SCR.</code> 위로</td></tr></table></div></div></details>
+<details class="help ans"><summary>1단계 정답 보기</summary><div class="help-b"><p class="sub">줄 번호는 위 코드를 그대로 붙여넣었을 때 기준이에요.</p><div class="table-wrap"><table><tr><th>오류</th><th>어디</th><th>원인</th><th>고치는 법</th></tr>
+<tr><td><code>GS_PFLI</code>를 모른다 (<code>_SCR</code>)</td><td><b>메인 YG<mark class="gno">##</mark>_MT2_BUG</b><br>INCLUDE 세 줄<br><span class="sub">8~10줄</span></td><td><code>_SCR</code>이 <code>_TOP</code>보다 먼저 끼워져서, <code>SELECT-OPTIONS … FOR GS_PFLI-…</code>를 읽는 순간 <code>GS_PFLI</code>가 아직 선언되지 않았어요.</td><td>메인에서 <code>INCLUDE …_TOP.</code>을 <code>…_SCR.</code> 위로</td></tr></table></div></div></details>
 <label class="gate"><input type="checkbox" id="q5-gate"><span><b>1단계 해결</b> · 활성화되고 선택 화면이 나와요</span></label>
 <div id="q5-step2" hidden>
 <h3 class="step">2단계 · 쓰다 보니 생긴 문제들</h3>
-<div class="req"><div class="req-h"><b>요청서</b><span>운영 문의 · 현업 4건 접수</span></div><div class="req-b">이제 실행은 되는데, 써 보니 이상해요.<ol class="tickets"><li>“없는 항공사 <b>ZZ</b>를 넣으면 ‘찾을 수 없습니다’ 다음에 <b>목록 머리글과 노선 0 건까지</b> 나와요.” (LH로 한 번 실행한 뒤 ZZ로 해 보세요)</li><li>“노선 구분 <b>D(국내선)</b>를 넣었는데 <b>국제선만</b> 나와요. I는 반대로 국내선만 나와요.”</li><li>“노선 구분을 <b>비우면 항공편 NO 조건이 안 먹어요.</b> 400을 넣어도 전부 나와요.”</li><li>“노선 구분을 <b>비우면 ‘노선 n 건’ 숫자가 이상</b>해요. 목록 줄 수와 안 맞아요.”</li></ol></div></div>
+<div class="req"><div class="req-h"><b>요청서</b><span>운영 문의 · 현업 6건 접수</span></div><div class="req-b">이제 실행은 되는데, 써 보니 이상해요.<ol class="tickets"><li>“없는 항공사 <b>ZZ</b>를 넣으면 ‘찾을 수 없습니다’ 다음에 <b>목록 머리글과 노선 0 건까지</b> 나와요.” (LH로 한 번 실행한 뒤 ZZ로 해 보세요)</li><li>“노선 구분 <b>D(국내선)</b>를 넣었는데 <b>국제선만</b> 나와요. I는 반대로 국내선만 나와요.”</li><li>“노선 구분을 <b>비우면 항공편 NO 조건이 안 먹어요.</b> 400을 넣어도 전부 나와요.”</li><li>“노선 구분을 <b>비우면 ‘노선 n 건’ 숫자가 이상</b>해요. 목록 줄 수와 안 맞아요.”</li><li>“항공사 ID를 비우고 실행하면 오류 메시지가 뜨면서 <b>프로그램에서 아예 빠져나가요.</b> 선택 화면에 남아 있어야 바로 고쳐 입력하죠.”</li><li>“출발 도시를 <b>FRANKFURT</b>로 조회했는데, <b>출발도시 칸에 다른 도시</b>가 나오고 FRANKFURT는 도착도시 칸에 있어요.”</li></ol></div></div>
 <p><b>1단계에서 고친 코드 그대로</b> 이어서 하세요. <b>디버거로 원인을 확인한 다음에</b> 고치는 게 규칙이에요.</p>
 <h4>힌트</h4>
-<details class="help"><summary>힌트 3</summary><div class="help-b"><p>문의 1: <code>SELECT_SCARR</code>가 못 찾았을 때 <code>GS_CARR</code>에는 무엇이 들어 있나요? 그리고 FORM이 끝난 뒤 메인은 그 사실을 알고 멈추나요? FORM 안에서 <code>RETURN</code>하면 FORM만 끝나요.</p></div></details><details class="help"><summary>힌트 4</summary><div class="help-b"><p>문의 2: <code>WHEN 'D'</code> 옆 주석(Domestic)과 실제 WHERE의 비교(<code>EQ</code>/<code>NE</code>)를 나란히 읽어 보세요.</p></div></details><details class="help"><summary>힌트 5</summary><div class="help-b"><p>문의 3·4: 세 SELECT를 나란히 놓고 한 줄씩 비교해 보세요. 복사해서 만든 코드는 한 군데만 빠지기 쉬워요. 4번은 <code>GV_COUNT</code>를 Watch에 걸고 따라가 보세요.</p></div></details>
-<details class="help ans"><summary>2단계 원인과 정답 보기</summary><div class="help-b"><div class="table-wrap"><table><tr><th>문의</th><th>원인</th><th>고치는 법</th></tr>
-<tr><td>1. ZZ인데 목록까지 나옴</td><td>못 찾아도 메인이 그대로 다음 PERFORM으로 넘어가요. 게다가 <code>SELECT SINGLE</code>이 실패하면 <code>GS_CARR</code>에 <b>이전 실행의 LH 값이 남아</b> 있어서, “비었는지”로 확인해도 안 걸려요.</td><td><code>SELECT_SCARR</code>의 ELSE에 <code>CLEAR GS_CARR.</code> + 메인에서 <code>IF GS_CARR IS INITIAL. RETURN. ENDIF.</code></td></tr><tr><td>2. D/I 반대</td><td>D에 <code>NE</code>, I에 <code>EQ</code>가 들어가 있어요. 주석과 코드가 달라요.</td><td>D는 <code>COUNTRYFR EQ SPFLI~COUNTRYTO</code>, I는 <code>NE</code></td></tr><tr><td>3. 항공편 조건 무시</td><td><code>WHEN OTHERS</code>의 SELECT에만 <code>AND CONNID IN SO_CON</code>이 빠져 있어요.</td><td>한 줄 추가</td></tr><tr><td>4. 건수 이상</td><td><code>WHEN OTHERS</code>에만 <code>GV_COUNT = SY-DBCNT.</code>가 빠져서, 이전 실행의 값이 그대로 남아요.</td><td>SELECT 바로 다음 줄에 추가</td></tr></table></div><p>3·4번은 같은 SELECT를 세 번 복사해 쓰다가 한 군데만 빠진 경우예요. 에러 없이 <b>조용히 틀린 결과</b>가 나와서 실무에서 가장 늦게 발견돼요. 1번은 전역 변수가 선택 화면으로 돌아가도 남아 있다는 걸 모르면 원인을 찾기 어려워요.</p></div></details>
+<details class="help"><summary>힌트 3</summary><div class="help-b"><p>문의 1: <code>SELECT_SCARR</code>가 못 찾았을 때 <code>GS_CARR</code>에는 무엇이 들어 있나요? 그리고 FORM이 끝난 뒤 메인은 그 사실을 알고 멈추나요? FORM 안에서 <code>RETURN</code>하면 FORM만 끝나요.</p></div></details><details class="help"><summary>힌트 4</summary><div class="help-b"><p>문의 2: <code>WHEN 'D'</code> 옆 주석(Domestic)과 실제 WHERE의 비교(<code>EQ</code>/<code>NE</code>)를 나란히 읽어 보세요.</p></div></details><details class="help"><summary>힌트 5</summary><div class="help-b"><p>문의 3·4: 세 SELECT를 나란히 놓고 한 줄씩 비교해 보세요. 복사해서 만든 코드는 한 군데만 빠지기 쉬워요. 4번은 <code>GV_COUNT</code>를 Watch에 걸고 따라가 보세요.</p></div></details><details class="help"><summary>힌트 6</summary><div class="help-b"><p>문의 5: 메인 프로그램의 이벤트 블록을 위에서부터 나열해 보세요. 입력값 점검은 어느 이벤트에서 해야 했나요? (위 “Include 구조 읽는 법”의 메인 코드와 비교)</p></div></details><details class="help"><summary>힌트 7</summary><div class="help-b"><p>문의 6: <code>WRITE_HEADER</code>의 컬럼 제목 순서와 <code>WRITE_LINE</code>의 출력 순서를 한 줄씩 짝지어 보세요. 코드 옆 주석만 믿지 말고 실제 필드 이름을 읽어야 해요.</p></div></details>
+<details class="help ans"><summary>2단계 원인과 정답 보기</summary><div class="help-b"><p class="sub">“어디”는 Include · FORM(또는 이벤트) · 줄 번호 순이에요. 줄 번호는 1단계에서 INCLUDE 두 줄 순서만 바꾸고 붙여넣은 그대로 둔 코드 기준이에요.</p><div class="table-wrap"><table><tr><th>문의</th><th>어디</th><th>원인</th><th>고치는 법</th></tr>
+<tr><td>1. ZZ인데 목록까지 나옴</td><td><b>_F01 · FORM SELECT_SCARR</b><br>ELSE 아래<br><span class="sub">22줄</span><br><b>메인 · START-OF-SELECTION</b><br>PERFORM SELECT_SCARR 바로 다음<br><span class="sub">24줄 뒤</span></td><td>못 찾아도 메인이 그대로 다음 PERFORM으로 넘어가요. 게다가 <code>SELECT SINGLE</code>이 실패하면 <code>GS_CARR</code>에 <b>이전 실행의 LH 값이 남아</b> 있어서, “비었는지”로 확인해도 안 걸려요.</td><td>① ELSE 아래에<br><code>CLEAR GS_CARR.</code><br>② 메인 PERFORM SELECT_SCARR 다음에<br><code>IF GS_CARR IS INITIAL.</code><br><code>&nbsp;&nbsp;RETURN.</code><br><code>ENDIF.</code></td></tr><tr><td>2. D/I 반대</td><td><b>_F01 · FORM SELECT_SPFLI</b><br>WHEN 'D' · WHEN 'I'의 WHERE 마지막 줄<br><span class="sub">52줄 · 71줄</span></td><td>D에 <code>NE</code>, I에 <code>EQ</code>가 들어가 있어요. 주석과 코드가 달라요.</td><td>D(52줄)는 <code>EQ</code>로,<br>I(71줄)는 <code>NE</code>로</td></tr><tr><td>3. 항공편 조건 무시</td><td><b>_F01 · FORM SELECT_SPFLI</b><br>WHEN OTHERS의 WHERE<br><span class="sub">83~88줄</span></td><td><code>WHEN OTHERS</code>의 SELECT에만 <code>AND CONNID IN SO_CON</code>이 빠져 있어요.</td><td>한 줄 추가</td></tr><tr><td>4. 건수 이상</td><td><b>_F01 · FORM SELECT_SPFLI</b><br>WHEN OTHERS의 SELECT 끝난 뒤 (ENDCASE 위)<br><span class="sub">88~90줄</span></td><td><code>WHEN OTHERS</code>에만 <code>GV_COUNT = SY-DBCNT.</code>가 빠져서, 이전 실행의 값이 그대로 남아요.</td><td>SELECT 바로 다음 줄에 추가</td></tr><tr><td>5. 오류 후 프로그램 종료</td><td><b>메인 YG<mark class="gno">##</mark>_MT2_BUG</b><br>START-OF-SELECTION 맨 앞의 IF<br><span class="sub">20~22줄</span></td><td>입력 점검이 <code>START-OF-SELECTION</code>에 들어가 있어요. 여기서 E 메시지가 나면 선택 화면으로 돌아가지 않고 프로그램이 끝나요. <code>AT SELECTION-SCREEN</code>에서 나야 화면에 머물러요.</td><td><code>AT SELECTION-SCREEN.</code> 이벤트를 만들고 IF 블록을 그 아래로 옮기기</td></tr><tr><td>6. 출발·도착 도시 뒤바뀜</td><td><b>_F01 · FORM WRITE_LINE</b><br>맨 아래 WRITE 문의 2번째·4번째 칸<br><span class="sub">144줄 · 146줄</span></td><td><code>WRITE_LINE</code>에서 <code>CITYTO</code>가 출발도시 자리, <code>CITYFROM</code>이 도착도시 자리에 있어요. 주석도 같이 옮겨져 있어서 코드만 보면 그럴듯해 보여요.</td><td>두 줄 자리 바꾸기</td></tr></table></div><p>3·4번은 같은 SELECT를 세 번 복사해 쓰다가 한 군데만 빠진 경우예요. 에러 없이 <b>조용히 틀린 결과</b>가 나와서 실무에서 가장 늦게 발견돼요. 1번은 전역 변수가 선택 화면으로 돌아가도 남아 있다는 걸 모르면 원인을 찾기 어려워요. 5번은 <b>코드는 같아도 어느 이벤트에 두느냐</b>에 따라 동작이 달라지는 예예요. 6번처럼 화면 결과를 머리글과 한 칸씩 대조해 보는 습관이 있으면 바로 잡혀요.</p></div></details>
 </div>
 </section>
 <section id="mentor">
 <h2>멘토용 메모</h2><ul>
-<li><b>1시간 반</b> Include 구조 읽기(15분) → 다시 풀기 1(15분) → 다시 풀기 2(25분) → 버그 고치기 1단계(10분) → 2단계 문의 1·2(15분), 마무리(10분). 다시 풀기 3은 숙제.</li>
-<li><b>2시간</b> 위에 다시 풀기 3(20분), 버그 2단계 문의 3·4(10분)를 더해요.</li>
+<li><b>1시간 반</b> Include 구조 읽기(15분) → 다시 풀기 1(15분) → 다시 풀기 2(25분) → 버그 고치기 1단계(10분) → 2단계 문의 1·2·5(15분), 마무리(10분). 다시 풀기 3은 숙제.</li>
+<li><b>2시간</b> 위에 다시 풀기 3(20분), 버그 2단계 문의 3·4·6(10분)을 더해요. 5번은 Include 설명에서 본 이벤트 순서를 바로 써먹는 문제라 1시간 반 안에 넣는 걸 권해요.</li>
 <li><b>Include 설명이 핵심</b> 리뷰 때 Include 구조를 다들 잘 못 따라왔을 거예요. 처음 15분은 강사님 코드를 화면에 띄워 놓고 “메인 → 이벤트 → PERFORM → F01의 FORM” 순서로 F5 디버깅을 한 번 같이 따라가 주세요. 실행 순서와 Include 순서가 다르다는 게 바로 보여요.</li>
 <li><b>[멘토 추가] 두 줄</b> 강사님 코드는 ZZ일 때 “찾을 수 없습니다” 뒤에 목록 머리글과 “노선 0 건”까지 나와요. 문제지 Task 2·3은 여기서 중단해야 해서, 원본에 두 줄을 더하고 표시해 뒀어요. 조원들에게도 “FORM 안 RETURN은 FORM만 끝난다”는 예로 설명하면 좋아요.</li>
-<li><b>미리 확인할 것</b> ① 메시지 <code>E015</code>가 맞는지, ② 버그 1단계에서 실제로 <code>GS_PFLI</code> 관련 오류가 나는지, ③ <code>ZCL_EXA1_BOOK=>GET_BOOK_COUNT</code>를 멘티 계정에서도 부를 수 있는지.</li>
+<li><b>미리 확인할 것</b> ① 메시지 <code>E015</code>가 맞는지, ② 버그 1단계에서 실제로 <code>GS_PFLI</code> 관련 오류가 나는지, ③ <code>ZCL_EXA1_BOOK=>GET_BOOK_COUNT</code>를 멘티 계정에서도 부를 수 있는지, ④ 버그 문의 5처럼 <code>START-OF-SELECTION</code>에서 E 메시지가 나면 실제로 프로그램이 끝나는지.</li>
 <li><b>리뷰 때 물어볼 것</b> “이 FORM은 언제 실행돼?”, “이 변수는 어느 Include에 있어?”, “FORM 안에서 RETURN하면 어디로 가?”</li>
 </ul></section>
 </main>
@@ -1856,6 +1867,14 @@ details.help .fold-end { margin: 0.6rem 0 0; }
     });
     wrap.appendChild(b);
     var host=d.querySelector(':scope > .help-b')||d; host.appendChild(wrap);
+  });
+  document.querySelectorAll('.tcopy, .tall').forEach(function(b){
+    b.addEventListener('click',function(){
+      var txt=b.dataset.tsv||b.textContent;
+      function ok(){ b.classList.add('done'); var o=b.textContent; b.textContent='복사됨 ✓'; setTimeout(function(){ b.textContent=o; b.classList.remove('done'); },800); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,function(){ fb(); }); } else fb();
+      function fb(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(e){} ta.remove(); }
+    });
   });
   var t=document.querySelector('.to-top');
   t.addEventListener('click',function(){ window.scrollTo({top:0}); });
