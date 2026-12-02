@@ -3,25 +3,1865 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2주차 멘토링</title>
-<style>
-  body {
-    margin: 0;
-    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
-    background: #fbfcfd;
-    color: #1b2330;
+<title>2주차 시험 4번 다시 풀기 · SAP CODE 멘토링</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>/* 레이아웃: 넓은 화면은 왼쪽 목차 + 본문 한 단(약 48rem), 좁은 화면은 한 단. ABAP 입문 교재(abap-basic)와 같은 색·글꼴 토큰. */
+:root {
+  --bg: #fbfcfd; --paper: #ffffff; --fg: #1b2330; --muted: #5a6574; --line: #dde3ea;
+  --accent: #2357a8; --accent-soft: #e9f0fb;
+  --try: #0d7a68;  --try-soft: #e6f5f1;
+  --note: #4c5b70; --note-soft: #f0f3f7;
+  --warn: #a8610a; --warn-soft: #fdf3e3;
+  --quiz: #b0336b; --quiz-soft: #fcedf3;
+  --mark: #fff2a8; --mark-fg: #3a3000;
+  --code-bg: #f4f6f9; --code-fg: #1d2633;
+  --kw: #1f4fbf; --str: #12805c; --cmt: #7b8594; --num: #a14d00;
+  --gui-frame: #c9d3df; --gui-bar: #e7edf4; --gui-bg: #f6f8fb; --gui-field: #ffffff;
+  --gui-head: #355377; --gui-head-fg: #ffffff; --gui-sel: #dbe8f8;
+  --ok: #1b7f3b; --err: #c2352b; --badge: #e0453a; --badge-fg: #ffffff;
+  --db: #6a4bb0; --db-soft: #f1ecfb;
+  --font-head: "IBM Plex Sans KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-code: "D2Coding", "D2 Coding", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --paper: #181d25; --fg: #e3e8ef; --muted: #9aa5b4; --line: #2c3440;
+    --accent: #7fa8ff; --accent-soft: #1c2740;
+    --try: #4fd1b6; --try-soft: #14302b; --note: #a9b6c8; --note-soft: #1d232c;
+    --warn: #f2b45c; --warn-soft: #34270f; --quiz: #f28cb8; --quiz-soft: #3a1c2a;
+    --mark: #5c4f00; --mark-fg: #fff6c2;
+    --code-bg: #0f1319; --code-fg: #dbe2ec; --kw: #8fb4ff; --str: #6fd3a5; --cmt: #7d8796; --num: #f0a868;
+    --gui-frame: #3a4555; --gui-bar: #232b36; --gui-bg: #1b222c; --gui-field: #0f1319;
+    --gui-head: #2c4466; --gui-head-fg: #eef3fa; --gui-sel: #24395a;
+    --ok: #5cd187; --err: #ff7b70; --badge: #e8584d; --badge-fg: #ffffff;
+    --db: #b9a2f2; --db-soft: #251d3a;
+    color-scheme: dark;
   }
-  main {
-    max-width: 48rem;
-    margin: 3rem auto;
-    padding: 0 1.25rem;
-  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --paper: #181d25; --fg: #e3e8ef; --muted: #9aa5b4; --line: #2c3440;
+  --accent: #7fa8ff; --accent-soft: #1c2740;
+  --try: #4fd1b6; --try-soft: #14302b; --note: #a9b6c8; --note-soft: #1d232c;
+  --warn: #f2b45c; --warn-soft: #34270f; --quiz: #f28cb8; --quiz-soft: #3a1c2a;
+  --mark: #5c4f00; --mark-fg: #fff6c2;
+  --code-bg: #0f1319; --code-fg: #dbe2ec; --kw: #8fb4ff; --str: #6fd3a5; --cmt: #7d8796; --num: #f0a868;
+  --gui-frame: #3a4555; --gui-bar: #232b36; --gui-bg: #1b222c; --gui-field: #0f1319;
+  --gui-head: #2c4466; --gui-head-fg: #eef3fa; --gui-sel: #24395a;
+  --ok: #5cd187; --err: #ff7b70; --badge: #e8584d; --badge-fg: #ffffff;
+  --db: #b9a2f2; --db-soft: #251d3a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.page {
+  max-width: 50rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2rem 4rem;
+}
+main { min-width: 0; display: grid; gap: 2.25rem; }
+main > * { min-width: 0; } /* 긴 코드 줄이 칸을 밀어내지 않고 코드 상자 안에서 가로 스크롤되게 */
+/* 문제별 목적 상자 */
+.goal { margin: 0.2rem 0 1.1rem; padding: 0.7rem 0.95rem; border-radius: 10px; background: color-mix(in srgb, var(--accent) 7%, var(--paper)); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); display: grid; gap: 0.35rem; font-size: 0.94rem; line-height: 1.6; }
+.goal > div { display: flex; gap: 0.6rem; align-items: baseline; }
+.goal-k { flex: none; font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; padding: 0.05rem 0.5rem; }
+/* 복습 5 단계 */
+h3.step { margin: 1.6rem 0 0.6rem; font-size: 1.05rem; }
+.gate { display: flex; align-items: center; gap: 0.6rem; margin: 1.2rem 0; padding: 0.8rem 1rem; border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 10px; background: var(--paper); cursor: pointer; font-size: 0.95rem; }
+.gate input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; }
+.gate:has(input:checked) { border-style: solid; background: color-mix(in srgb, var(--accent) 7%, var(--paper)); }
+
+/* 목차 */
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); align-self: start; font-size: 0.875rem; line-height: 1.5; }
+.toc-title { font-family: var(--font-head); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.6rem; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; }
+nav.toc a { color: var(--fg); text-decoration: none; display: block; padding: 0.3rem 0.5rem; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+nav.toc li.sub a { padding-left: 1.3rem; color: var(--muted); font-size: 0.82rem; }
+.no-box { margin-top: 1.2rem; padding: 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); display: grid; gap: 0.4rem; }
+.no-box label { font-family: var(--font-head); font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.no-row { display: flex; gap: 0.4rem; }
+.no-row input { width: 4.2rem; font: inherit; font-family: var(--font-code); font-size: 1.05rem; text-align: center; letter-spacing: 0.1em; padding: 0.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+.no-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.no-box p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+.btn { appearance: none; font: inherit; font-family: var(--font-head); font-size: 0.82rem; font-weight: 600; color: var(--accent); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.7rem; cursor: pointer; }
+.btn:hover, .btn:focus-visible { border-color: var(--accent); outline: none; }
+
+/* 머리 */
+.cover { padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-head); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); }
+.cover h1 { font-family: var(--font-head); font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.25; margin: 0.3rem 0 0.3rem; text-wrap: balance; }
+.cover .en { font-family: var(--font-head); color: var(--muted); font-size: 1.05rem; margin: 0 0 1rem; }
+.cover .lead { margin: 0.4rem 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 1rem; font-size: 0.84rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legend i { width: 0.8rem; height: 0.8rem; border-radius: 3px; display: inline-block; }
+.legend .l-book { background: var(--paper); border: 2px solid var(--accent); }
+.legend .l-help { background: var(--try-soft); border: 1px solid var(--try); }
+.legend .l-warn { background: var(--warn-soft); border: 1px solid var(--warn); }
+
+/* 제목·본문 */
+h2 { font-family: var(--font-head); font-size: 1.45rem; line-height: 1.35; margin: 3rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--accent-soft); text-wrap: balance; scroll-margin-top: 1rem; }
+h3 { font-family: var(--font-head); font-size: 1.12rem; margin: 2rem 0 0.6rem; text-wrap: balance; scroll-margin-top: 1rem; }
+h4 { font-family: var(--font-head); font-size: 1rem; margin: 1.3rem 0 0.4rem; }
+p { margin: 0.7rem 0; }
+ul, ol { padding-left: 1.4rem; margin: 0.6rem 0; }
+li { margin: 0.25rem 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+mark { background: var(--mark); color: var(--mark-fg); padding: 0 0.12em; border-radius: 3px; }
+code { font-family: var(--font-code); font-size: 0.92em; background: var(--code-bg); color: var(--code-fg); padding: 0.06em 0.35em; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; }
+kbd { font-family: var(--font-code); font-size: 0.85em; background: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0.02em 0.4em; white-space: nowrap; }
+.muted { color: var(--muted); }
+code.long { white-space: normal; overflow-wrap: anywhere; }
+
+/* 표 */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; line-height: 1.55; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+th { font-family: var(--font-head); font-weight: 600; background: var(--accent-soft); border-bottom: 2px solid color-mix(in srgb, var(--accent) 30%, transparent); white-space: nowrap; }
+td.num { font-variant-numeric: tabular-nums; }
+
+/* 교재 내용(번역) */
+.book { margin: 1.2rem 0; border: 2px solid var(--accent); border-radius: 12px; background: var(--paper); overflow: hidden; }
+.book-h { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; padding: 0.55rem 1rem; background: var(--accent-soft); font-family: var(--font-head); }
+.book-h b { color: var(--accent); font-size: 1.05rem; }
+.book-h span { color: var(--muted); font-size: 0.82rem; }
+.book-b { padding: 0.4rem 1.1rem 0.8rem; }
+.book-b > p:first-child { margin-top: 0.6rem; }
+.book ol.steps { padding-left: 0; list-style: none; counter-reset: st; display: grid; gap: 0.55rem; margin: 0.8rem 0 0.2rem; }
+.book ol.steps > li { counter-increment: st; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.5rem; margin: 0; }
+.book ol.steps > li::before { content: counter(st); font-family: var(--font-head); font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.85rem; margin-top: 0.1rem; }
+.book ol.steps > li > div { min-width: 0; }
+.opt { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; color: var(--quiz); background: var(--quiz-soft); border-radius: 4px; padding: 0.05rem 0.35rem; margin-right: 0.25rem; }
+.sugg { color: var(--muted); font-size: 0.92em; }
+.hint-book { margin: 0.6rem 0 0.2rem; padding: 0.6rem 0.9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--note-soft); font-size: 0.94rem; }
+.hint-book b { font-family: var(--font-head); color: var(--note); }
+
+/* 도움말(덧붙인 설명) */
+details.help { margin: 0.8rem 0 1.2rem; border: 1px solid color-mix(in srgb, var(--try) 40%, transparent); border-radius: 10px; background: var(--try-soft); }
+details.help > summary { cursor: pointer; list-style: none; padding: 0.55rem 0.9rem; font-family: var(--font-head); font-weight: 700; font-size: 0.93rem; color: var(--try); display: flex; align-items: center; gap: 0.5rem; }
+details.help > summary::-webkit-details-marker { display: none; }
+details.help > summary::before { content: "+"; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 4px; border: 1.5px solid currentColor; font-size: 0.95rem; line-height: 1; flex: none; }
+details.help[open] > summary::before { content: "−"; }
+details.help > summary:focus-visible { outline: 2px solid var(--try); outline-offset: -2px; border-radius: 10px; }
+.help-b { padding: 0 1rem 0.8rem; background: var(--paper); border-radius: 0 0 10px 10px; border-top: 1px solid color-mix(in srgb, var(--try) 25%, transparent); }
+.help-b > :first-child { margin-top: 0.8rem; }
+
+/* 상자 */
+.box { margin: 1.3rem 0; border-radius: 10px; padding: 0.85rem 1.1rem 0.75rem; background: var(--note-soft); border: 1px solid color-mix(in srgb, var(--note) 25%, transparent); }
+.box > .box-t { font-family: var(--font-head); font-weight: 700; font-size: 0.92rem; display: flex; align-items: center; gap: 0.45rem; color: var(--note); margin-bottom: 0.15rem; }
+.box > .box-t::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 2px; background: currentColor; flex: none; }
+.box > :last-child { margin-bottom: 0.1rem; }
+.box.goal { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.box.goal > .box-t { color: var(--accent); }
+.box.warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.box.warn > .box-t { color: var(--warn); }
+.box.try { background: var(--try-soft); border-color: color-mix(in srgb, var(--try) 35%, transparent); }
+.box.try > .box-t { color: var(--try); }
+.box.todo { background: var(--paper); border: 2px dashed var(--warn); }
+.box.todo > .box-t { color: var(--warn); }
+
+/* 새로 만들기 카드 */
+.make { margin: 1rem 0; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--paper); overflow: hidden; }
+.make-t { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.38rem 0.9rem; background: var(--accent-soft); font-family: var(--font-head); font-size: 0.9rem; }
+.make-k { font-weight: 700; color: var(--accent); font-size: 0.8rem; }
+.make-tc { margin-left: auto; font-family: var(--font-code); font-size: 0.82rem; color: var(--muted); }
+.make dl { margin: 0; padding: 0.55rem 0.9rem 0.6rem; display: grid; grid-template-columns: fit-content(44%) minmax(0, 1fr); gap: 0.28rem 1rem; align-items: baseline; }
+.make dt { font-family: var(--font-head); font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+.make dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* 코드 */
+.code { position: relative; margin: 1rem 0; }
+.code pre { margin: 0; background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; font-family: var(--font-code); font-size: 0.9rem; line-height: 1.6; tab-size: 2; }
+.code pre code { background: none; border: 0; padding: 0; font-size: inherit; white-space: pre; }
+.code .cap { font-family: var(--font-head); font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+.code .copy { position: absolute; top: 2rem; right: 0.45rem; font-family: var(--font-body); font-size: 0.75rem; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.55rem; cursor: pointer; }
+.code .copy:hover, .code .copy:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+.code.nocap .copy { top: 0.45rem; }
+.tk-kw { color: var(--kw); font-weight: 700; }
+.tk-str { color: var(--str); }
+.tk-cmt { color: var(--cmt); font-style: normal; }
+.tk-num { color: var(--num); }
+.code mark.gno, code mark.gno { padding: 0; }
+
+/* 그림 공통 */
+figure.fig { margin: 1.6rem 0; }
+.fig-body { overflow-x: auto; padding: 0.2rem 0.1rem 0.4rem; }
+figure.fig figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.45rem; text-align: center; }
+figure.fig figcaption b { font-family: var(--font-head); color: var(--fg); margin-right: 0.35rem; }
+.badge { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--badge); color: var(--badge-fg); font-family: var(--font-head); font-weight: 700; font-size: 0.78em; line-height: 1; vertical-align: 0.1em; flex: none; }
+.chip { display: inline-block; font-family: var(--font-code); font-size: 0.85rem; padding: 0.15rem 0.5rem; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); white-space: nowrap; }
+
+/* 그림 1: 만들 것 한눈에 */
+.nest { border: 1.5px dashed var(--line); border-radius: 12px; padding: 0.5rem 0.8rem 0.8rem; min-width: 34rem; background: var(--paper); }
+.nest-t { font-family: var(--font-head); font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.nest-t code { font-size: 0.85rem; }
+.nest .nest { min-width: 0; border-style: solid; border-color: var(--gui-frame); background: var(--gui-bg); margin-top: 0.4rem; }
+.iface { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr) auto minmax(0, 1fr); align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+.io { display: grid; gap: 0.4rem; justify-items: start; }
+.io-t { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+.io .chip.in { border-color: var(--accent); color: var(--accent); }
+.io .chip.out { border-color: var(--try); color: var(--try); }
+.io small { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+.arrow { color: var(--muted); font-size: 1.3rem; font-family: var(--font-head); }
+.fm { border: 2px solid var(--accent); border-radius: 10px; background: var(--paper); padding: 0.55rem 0.7rem; text-align: center; }
+.fm .fm-n { font-family: var(--font-code); font-size: 0.82rem; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+.fm .fm-in { margin-top: 0.4rem; font-size: 0.8rem; border-radius: 6px; background: var(--db-soft); color: var(--db); padding: 0.25rem 0.4rem; font-weight: 600; }
+.exc { margin-top: 0.7rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--warn); }
+.exc .chip { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
+
+/* 진행 순서 띠 */
+.road { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; counter-reset: rd; }
+.road li { margin: 0; counter-increment: rd; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 0.55rem 0.7rem; font-size: 0.86rem; line-height: 1.45; }
+.road li b { display: block; font-family: var(--font-head); color: var(--accent); font-size: 0.8rem; }
+.road li a { text-decoration: none; color: inherit; display: block; }
+
+/* 그림 2: Structure 와 Table Type */
+.st-wrap { display: grid; grid-template-columns: max-content; justify-content: center; gap: 0.4rem; }
+.st-card { border: 1px solid var(--gui-frame); border-radius: 10px; background: var(--paper); padding: 0.6rem 0.7rem; }
+.st-card h5 { margin: 0 0 0.1rem; font-family: var(--font-code); font-size: 0.88rem; color: var(--accent); }
+.st-card p { margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+.cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); border: 1px solid var(--gui-frame); border-radius: 5px; overflow: hidden; }
+.cells span { font-family: var(--font-code); font-size: 0.7rem; padding: 0.3rem 0.35rem; text-align: center; border-right: 1px solid var(--gui-frame); background: var(--gui-bg); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.cells span:last-child { border-right: 0; }
+.cells span.q { color: var(--muted); }
+.cells span.calc { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+.cells + .cells { margin-top: 0.25rem; }
+.rows .cells { border-radius: 0; border-bottom: 0; margin: 0; }
+.rows .cells:first-child { border-radius: 5px 5px 0 0; }
+.rows .cells:last-child { border-radius: 0 0 5px 5px; border-bottom: 1px solid var(--gui-frame); }
+.rows .cells span { background: var(--gui-field); }
+.st-mid { text-align: center; font-size: 0.75rem; color: var(--muted); font-family: var(--font-head); line-height: 1.35; }
+.st-mid .arrow { display: block; }
+
+/* 그림 3: SELECT loop 흐름 (SVG) */
+svg.flow { display: block; width: 100%; max-width: 40rem; min-width: 30rem; margin: 0 auto; height: auto; }
+svg.flow .n { fill: var(--paper); stroke: var(--gui-frame); stroke-width: 1.5; }
+svg.flow .n-s { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+svg.flow .n-q { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; }
+svg.flow .n-b { fill: var(--try-soft); stroke: var(--try); stroke-width: 1.5; }
+svg.flow .n-e { fill: var(--note-soft); stroke: var(--note); stroke-width: 1.5; }
+svg.flow text { fill: var(--fg); font-family: var(--font-body); font-size: 13px; }
+svg.flow text.code { font-family: var(--font-code); font-size: 12.5px; fill: var(--kw); font-weight: 700; }
+svg.flow text.sm { font-size: 11.5px; fill: var(--muted); }
+svg.flow text.lab { font-size: 12px; font-weight: 700; fill: var(--muted); font-family: var(--font-head); }
+svg.flow .ln { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+svg.flow .ln-loop { stroke: var(--try); stroke-width: 1.8; fill: none; stroke-dasharray: 5 4; }
+svg.flow .ah { fill: var(--muted); }
+svg.flow .ah-loop { fill: var(--try); }
+svg.flow text.loop { fill: var(--try); font-weight: 700; font-size: 12px; font-family: var(--font-head); }
+
+/* 그림 4: SFLIGHT → ls_flight → ET_FLIGHTS (위: DB, 아래: Work Area → Internal Table) */
+.pipe { display: grid; gap: 0.4rem; min-width: 32rem; }
+.pipe-top { display: flex; justify-content: center; }
+.pipe-top .pane { width: min(100%, 30rem); }
+.pipe-down { text-align: center; font-size: 0.78rem; color: var(--muted); font-family: var(--font-head); display: flex; justify-content: center; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.pipe-bot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.5rem; align-items: center; }
+.pane { border-radius: 10px; border: 1.5px solid var(--gui-frame); background: var(--paper); padding: 0.5rem 0.55rem 0.6rem; min-width: 0; }
+.pane.db { border-color: var(--db); }
+.pane.wa { border-color: var(--warn); }
+.pane.it { border-color: var(--try); }
+.pane-t { font-family: var(--font-head); font-size: 0.78rem; font-weight: 700; margin-bottom: 0.35rem; display: flex; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
+.pane.db .pane-t { color: var(--db); }
+.pane.wa .pane-t { color: var(--warn); }
+.pane.it .pane-t { color: var(--try); }
+.pane-t small { font-weight: 400; color: var(--muted); font-family: var(--font-body); }
+.mini { width: 100%; border-collapse: collapse; font-family: var(--font-code); font-size: 0.72rem; line-height: 1.3; }
+.mini th, .mini td { padding: 0.22rem 0.3rem; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: left; font-variant-numeric: tabular-nums; }
+.mini th { background: var(--gui-bar); font-family: var(--font-code); font-weight: 700; border-bottom: 1px solid var(--gui-frame); }
+.mini tr.off td { color: var(--muted); opacity: 0.55; }
+.mini tr.now td { background: var(--db-soft); font-weight: 700; }
+.mini tr.new td { background: var(--try-soft); font-weight: 700; }
+.mini td.calc, .mini th.calc { color: var(--warn); }
+.pipe-a { text-align: center; font-size: 0.72rem; color: var(--muted); font-family: var(--font-head); line-height: 1.35; display: grid; justify-items: center; gap: 0.15rem; }
+.pipe-a .arrow { font-size: 1.2rem; line-height: 1; }
+.pane-n { font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; line-height: 1.4; }
+
+/* 그림 5: INTO 는 순서대로 */
+.pos { min-width: 36rem; display: grid; gap: 0.3rem; }
+.pos-row { display: grid; grid-template-columns: 8.5rem repeat(7, minmax(0, 1fr)); gap: 0.3rem; align-items: center; }
+.pos-row > b { font-family: var(--font-head); font-size: 0.75rem; color: var(--muted); font-weight: 700; line-height: 1.3; }
+.pos-row > span { font-family: var(--font-code); font-size: 0.74rem; text-align: center; padding: 0.3rem 0.15rem; border-radius: 6px; border: 1px solid var(--gui-frame); background: var(--paper); white-space: nowrap; overflow: hidden; }
+.pos-row > span.sel { border-color: var(--db); color: var(--db); background: var(--db-soft); }
+.pos-row > span.wa { border-color: var(--warn); }
+.pos-row > span.calc { border-style: dashed; border-color: var(--warn); color: var(--warn); }
+.pos-row > span.bad { border-color: var(--err); color: var(--err); background: color-mix(in srgb, var(--err) 10%, var(--paper)); }
+.pos-row > span.empty { border: 0; background: none; }
+.pos-row > i { font-style: normal; text-align: center; color: var(--muted); font-size: 0.85rem; line-height: 1; }
+.pos-sep { height: 0.6rem; }
+.pos-note { margin: 0.1rem 0 0 8.8rem; font-size: 0.76rem; color: var(--err); }
+
+/* 그림 6: call by value / reference */
+.cbr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem; min-width: 34rem; }
+.cbr-col { border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.7rem 0.7rem; background: var(--paper); display: grid; gap: 0.45rem; align-content: start; }
+.cbr-col h5 { margin: 0; font-family: var(--font-head); font-size: 0.88rem; }
+.cbr-col h5 small { font-weight: 400; color: var(--muted); font-size: 0.75rem; display: block; }
+.stage { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.5rem; align-items: center; font-size: 0.78rem; }
+.stage > b { font-family: var(--font-head); color: var(--muted); font-size: 0.72rem; line-height: 1.3; }
+.tbl { display: flex; flex-wrap: wrap; gap: 0.2rem; align-items: center; }
+.tbl i { font-style: normal; font-family: var(--font-code); font-size: 0.7rem; padding: 0.12rem 0.35rem; border-radius: 4px; border: 1px solid var(--gui-frame); background: var(--gui-bg); }
+.tbl i.old { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.tbl i.new { background: var(--try-soft); border-color: var(--try); color: var(--try); }
+.tbl em { font-style: normal; color: var(--muted); font-size: 0.72rem; }
+.verdict { font-size: 0.8rem; font-weight: 700; font-family: var(--font-head); }
+.verdict.ok { color: var(--ok); }
+.verdict.ng { color: var(--err); }
+
+/* 그림 7: 코드 지도 */
+.codemap pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-left: 4px solid var(--try); border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; font-family: var(--font-code); font-size: 0.86rem; line-height: 1.75; color: var(--code-fg); }
+.codemap .slot { background: var(--try-soft); outline: 1px dashed var(--try); outline-offset: 1px; border-radius: 3px; padding: 0; color: var(--try); font-weight: 700; }
+.codemap .badge { font-family: var(--font-code); font-size: inherit; width: 2ch; height: 2ch; margin: 0; vertical-align: 0; }
+
+/* GUI 흉내 */
+.gui { font-size: 0.82rem; line-height: 1.4; background: var(--gui-bg); border: 1px solid var(--gui-frame); border-radius: 8px; overflow: hidden; min-width: 30rem; max-width: 44rem; margin: 0 auto; }
+.gui-head { background: var(--gui-head); color: var(--gui-head-fg); font-weight: 600; padding: 0.4rem 0.7rem; }
+.gui-tabs { display: flex; flex-wrap: wrap; gap: 0.2rem; padding: 0.4rem 0.7rem 0; border-bottom: 1px solid var(--gui-frame); }
+.gui-tabs span { padding: 0.22rem 0.6rem; border: 1px solid var(--gui-frame); border-bottom: 0; border-radius: 5px 5px 0 0; color: var(--muted); font-size: 0.76rem; }
+.gui-tabs span.on { background: var(--gui-field); color: var(--fg); font-weight: 700; }
+.gui-body { padding: 0.7rem 0.8rem; display: grid; gap: 0.45rem; }
+.gui-grid { font-size: 0.8rem; background: var(--gui-field); }
+.gui-grid th { background: var(--gui-bar); font-family: var(--font-body); font-weight: 600; border-bottom: 1px solid var(--gui-frame); padding: 0.3rem 0.5rem; }
+.gui-grid td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--gui-frame); font-family: var(--font-code); white-space: nowrap; }
+.gui-grid td.t { font-family: var(--font-body); }
+.gui-grid tr.sel td { background: var(--gui-sel); }
+.gui-grid td .q { color: var(--quiz); font-weight: 700; }
+.gui-check { font-size: 0.8rem; }
+.gui-check::before { content: "☐"; margin-right: 0.35rem; color: var(--muted); }
+.gui-note { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+
+/* 비교 표 */
+table.vs td:first-child { font-family: var(--font-head); font-weight: 600; white-space: nowrap; }
+
+/* 점검 목록 */
+ul.check { list-style: none; padding: 0; display: grid; gap: 0.35rem; }
+ul.check li { margin: 0; }
+ul.check label { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 0.4rem; align-items: start; cursor: pointer; padding: 0.35rem 0.5rem; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); }
+ul.check input { width: 1.05rem; height: 1.05rem; margin: 0.3rem 0 0; accent-color: var(--try); }
+ul.check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.check-bar { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+
+footer.foot { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; }
+footer.foot p { margin: 0.3rem 0; }
+
+@media (max-width: 980px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  nav.toc { position: static; border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem; background: var(--paper); }
+  nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+  nav.toc li.sub { display: none; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .road { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book-b { padding: 0.3rem 0.8rem 0.7rem; }
+  .book ol.steps > li { grid-template-columns: 1.7rem minmax(0, 1fr); }
+  .make dl { grid-template-columns: minmax(0, 1fr); gap: 0 0; }
+  .make dd { margin-bottom: 0.35rem; }
+}
+@media print {
+  nav.toc, .copy, .btn, .no-box { display: none !important; }
+  .page { display: block; padding: 0; }
+  body { background: #fff; font-size: 10.5pt; }
+  details.help { break-inside: avoid; }
+  h2 { break-after: avoid; }
+}
+
+/* 2판: 머리 줄, 용어 단추, 옆 단추, 팝업 */
+.cover { padding-bottom: 1.2rem; }
+.cover-bar { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.how { margin: 0; font-size: 0.9rem; color: var(--muted); flex: 1 1 22rem; min-width: 0; }
+.cover .no-box { margin: 0; padding: 0.35rem 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
+.cover .no-box input { width: 3.6rem; font: inherit; font-family: var(--font-code); font-size: 1rem; text-align: center; letter-spacing: 0.1em; padding: 0.2rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+.cover .no-box input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.book { margin: 0; }
+.meta { margin: 0.6rem 0 0.2rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.2rem 0.8rem; font-size: 0.88rem; color: var(--muted); }
+.meta dt { font-family: var(--font-head); font-weight: 600; }
+.meta dd { margin: 0; min-width: 0; }
+figure.fig#fig-1 { margin: 0; }
+#fig-1 .nest { min-width: 0; max-width: 40rem; margin: 0 auto; border-style: solid; border-color: var(--gui-frame); background: var(--gui-bg); }
+#fig-1 .iface { grid-template-columns: auto auto minmax(0, 1fr) auto auto; justify-content: center; }
+#fig-1 figcaption b::after { content: " ·"; }
+
+button.term { appearance: none; font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.25em; border-radius: 3px; }
+button.term:hover { color: var(--accent); background: var(--accent-soft); }
+button.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+span.term.demo { text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.25em; color: var(--fg); }
+
+.book ol.steps > li { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+button.side, span.side { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--try) 55%, transparent); background: var(--try-soft); color: var(--try); font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; display: inline-grid; place-items: center; line-height: 1; }
+button.side { appearance: none; cursor: pointer; padding: 0; margin-top: 0.05rem; }
+button.side:hover, button.side:focus-visible { background: var(--try); color: var(--paper); outline: none; }
+span.side.demo { width: 1.35rem; height: 1.35rem; font-size: 0.75rem; vertical-align: -0.2em; }
+.hint-book { margin-top: 0.5rem; }
+
+.pop-back { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, #0b1220 45%, transparent); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.pop { width: min(40rem, 100%); max-height: min(85vh, 46rem); display: flex; flex-direction: column; background: var(--paper); color: var(--fg); border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 18px 48px rgb(0 0 0 / 0.3); overflow: hidden; }
+.pop-h { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.8rem 0.6rem 1.1rem; border-bottom: 1px solid var(--line); background: var(--try-soft); }
+.pop-h h2 { margin: 0; padding: 0; border: 0; font-size: 1.08rem; flex: 1; min-width: 0; color: var(--try); }
+.pop-x, .pop-prev { appearance: none; flex: none; width: 2rem; height: 2rem; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--fg); cursor: pointer; font-size: 0.95rem; }
+.pop-x:hover, .pop-x:focus-visible, .pop-prev:hover, .pop-prev:focus-visible { border-color: var(--try); color: var(--try); outline: none; }
+.pop-b { padding: 0.3rem 1.1rem 1rem; overflow-y: auto; overscroll-behavior: contain; font-size: 0.95rem; }
+.pop-b figure.fig { margin: 0.8rem 0; }
+.pop-b .formula { text-align: center; font-family: var(--font-head); font-weight: 700; background: var(--accent-soft); border-radius: 8px; padding: 0.5rem; }
+.pop-b .gui { min-width: 26rem; }
+.pop-b svg.flow { min-width: 0; max-width: 100%; }
+.pop-b .pos { min-width: 28rem; }
+.pop-b .pos-row { grid-template-columns: 6.5rem repeat(5, minmax(0, 1fr)); }
+.pop-b .cbr { min-width: 0; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+html.pop-open { overflow: hidden; }
+
+.flow3 { display: flex; align-items: center; justify-content: center; gap: 0.4rem; flex-wrap: wrap; }
+.f3 { border: 1.5px solid var(--gui-frame); border-radius: 8px; padding: 0.35rem 0.6rem; display: grid; text-align: center; background: var(--paper); }
+.f3 b { font-family: var(--font-head); font-size: 0.82rem; }
+.f3 span { font-size: 0.75rem; color: var(--muted); }
+.f3.db { border-color: var(--db); } .f3.db b { color: var(--db); }
+.f3.wa { border-color: var(--warn); } .f3.wa b { color: var(--warn); }
+.f3.it { border-color: var(--try); } .f3.it b { color: var(--try); }
+
+@media (max-width: 640px) {
+  .pop-back { align-items: flex-end; padding: 0; }
+  .pop { width: 100%; max-height: 88vh; border-radius: 14px 14px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  #fig-1 .iface { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  #fig-1 .iface .arrow { transform: rotate(90deg); }
+  #fig-1 .io { justify-items: center; grid-auto-flow: column; align-items: center; }
+  .book ol.steps > li { grid-template-columns: 1.7rem minmax(0, 1fr) auto; }
+}
+@media (max-width: 640px) {
+  .pop-b .pos { min-width: 0; }
+  .pop-b .pos-row { grid-template-columns: 4.6rem repeat(5, minmax(0, 1fr)); gap: 0.2rem; }
+  .pop-b .pos-row > span { font-size: 0.66rem; padding: 0.3rem 0.05rem; }
+  .pop-b .pos-row > b { font-size: 0.68rem; }
+  .pop-b .gui { min-width: 22rem; }
+}
+@media print { .pop-back, button.side { display: none !important; } button.term { text-decoration: none; } }
+.tk-ph { color: var(--quiz); }
+.cover .no-box .g-pre { font-family: var(--font-code); font-size: 1rem; font-weight: 700; margin-right: -0.2rem; }
+
+/* 단계 사이 여백 (11/19 훈영: 구분선 없이 여백만) */
+.book ol.steps { gap: 1.5rem; }
+
+/* 개조식 작업 지시: 지시문 + 목적 + 항목 : 값 (11/19 훈영) */
+.book ol.steps p.do { margin: 0; font-weight: 600; }
+ul.spec { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); gap: 0.2rem 0.9rem; font-size: 0.95rem; }
+ul.spec li { display: contents; }
+ul.spec b { font-family: var(--font-head); font-weight: 600; font-size: 0.86rem; color: var(--muted); padding-left: 0.9rem; position: relative; line-height: 1.75rem; }
+ul.spec b::before { content: "–"; position: absolute; left: 0; color: var(--line); }
+ul.spec span { min-width: 0; }
+ul.spec li.why b { color: var(--try); }
+ul.spec li.why span { color: var(--try); }
+@media (max-width: 640px) {
+  ul.spec { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  ul.spec b { line-height: 1.5; margin-top: 0.3rem; }
+  ul.spec span { padding-left: 0.9rem; }
+}
+
+/* 팝업 안 설명이 여러 개일 때: 번호 띠로 구분 (11/19 훈영) */
+.pop-sec + .pop-sec { margin-top: 1.4rem; padding-top: 0.2rem; border-top: 2px dashed color-mix(in srgb, var(--try) 35%, transparent); }
+.pop-sec-t { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0.5rem; padding: 0.4rem 0.7rem; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-family: var(--font-head); font-size: 1rem; }
+.pop-no { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--accent); color: var(--paper); font-size: 0.8rem; flex: none; }
+
+/* 팝업 글자 크기·여백 통일 (11/19): 제목 1rem / 본문 0.95rem / 코드 0.92em / 보조 글 0.85rem */
+.pop-b > :first-child { margin-top: 0.9rem; }
+.pop-b > :last-child { margin-bottom: 0.3rem; }
+.pop-b table { font-size: 1em; }
+.pop-b .table-wrap, .pop-b > table, .pop-b .sec-in > table, .pop-b .pop-sec > table { margin: 0.8rem 0; }
+.pop-b .code { margin: 0.8rem 0; }
+.pop-b .code pre { font-size: 0.92em; }
+.pop-b figure.fig { margin: 1rem 0; }
+.pop-b figure.fig figcaption { font-size: 0.85rem; }
+.pop-b .st-wrap { justify-content: center; }
+.pop-b .st-card { padding: 0.7rem 0.85rem; }
+.pop-b .st-card h5 { font-size: 0.92rem; }
+.pop-b .st-card p { font-size: 0.85rem; }
+.pop-b .st-mid { font-size: 0.85rem; }
+.pop-b .cells span { font-size: 0.8rem; padding: 0.32rem 0.6rem; }
+.pop-b .cbr-col h5 { font-size: 0.92rem; }
+.pop-b .cbr-col h5 small { font-size: 0.82rem; }
+.pop-b .stage { font-size: 0.85rem; }
+.pop-b .stage > b { font-size: 0.8rem; }
+.pop-b .tbl i { font-size: 0.78rem; }
+.pop-b .tbl em { font-size: 0.8rem; }
+.pop-b svg.flow text { font-size: 14.5px; }
+.pop-b svg.flow text.code { font-size: 13.5px; }
+.pop-b svg.flow text.sm { font-size: 12.5px; }
+.pop-b svg.flow text.lab, .pop-b svg.flow text.loop { font-size: 13px; }
+@media (min-width: 641px) { .pop-b .pos-row > b { font-size: 0.82rem; } .pop-b .pos-row > span { font-size: 0.8rem; } }
+@media (max-width: 640px) { .pop-b .cells span { font-size: 0.74rem; padding: 0.3rem 0.4rem; } }
+
+/* 팝업 표 디자인 A(둥근 테두리) + 이용률 막대 (11/19 훈영 선택) */
+.pop-b table:not(.gui-grid) { border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pop-b table:not(.gui-grid) th { background: var(--gui-bg); color: var(--muted); font-size: 0.86rem; font-weight: 600; border-bottom: 1px solid var(--line); padding: 0.6rem 0.9rem; }
+.pop-b table:not(.gui-grid) td { border-bottom: 1px solid var(--line); padding: 0.7rem 0.9rem; vertical-align: middle; }
+.pop-b table:not(.gui-grid) tbody tr:last-child td { border-bottom: 0; }
+.pop-b table:not(.gui-grid) tbody td:first-child:not(.num) { font-weight: 700; color: var(--accent); }
+.pop-b table th.num, .pop-b table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pop-b td.rate { display: flex; align-items: center; gap: 0.7rem; }
+.pop-b .bar { flex: 1; min-width: 3.5rem; height: 0.5rem; border-radius: 99px; background: var(--gui-bar); overflow: hidden; }
+.pop-b .bar i { display: block; height: 100%; border-radius: 99px; background: var(--try); }
+.pop-b td.rate b.num { font-weight: 700; color: var(--try); min-width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .pop-b table:not(.gui-grid) th, .pop-b table:not(.gui-grid) td { padding: 0.55rem 0.6rem; } .pop-b td.rate { gap: 0.45rem; } }
+
+/* ===== 영어 원문 (11/20 훈영: 영어 공부용으로 원문 함께) ===== */
+.en-tag { display: inline-grid; place-items: center; font-family: var(--font-head); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.05rem 0.32rem; border-radius: 4px; background: var(--note-soft); color: var(--note); border: 1px solid color-mix(in srgb, var(--note) 30%, transparent); }
+details.orig { margin: 0.55rem 0 0; }
+details.orig > summary { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none; user-select: none; font-family: var(--font-head); font-size: 0.8rem; font-weight: 600; color: var(--muted); padding: 0.15rem 0.5rem 0.15rem 0.3rem; border-radius: 6px; }
+details.orig > summary::-webkit-details-marker { display: none; }
+details.orig > summary::after { content: ""; width: 0.4rem; height: 0.4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.1rem) rotate(45deg); margin-left: 0.1rem; }
+details.orig[open] > summary::after { transform: translateY(0.1rem) rotate(-135deg); }
+details.orig > summary:hover { background: var(--note-soft); color: var(--fg); }
+details.orig > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.orig-b { margin-top: 0.35rem; padding: 0.65rem 0.85rem; border-left: 3px solid var(--note); border-radius: 0 8px 8px 0; background: var(--note-soft); }
+.orig-b p { margin: 0 0 0.45rem; font-family: "IBM Plex Sans KR", var(--font-body); font-size: 0.92rem; line-height: 1.6; color: var(--fg); }
+.orig-b p:last-of-type { margin-bottom: 0; }
+.orig-b p code { font-size: 0.86em; }
+.orig-b p i { font-style: italic; }
+.orig-b .h { font-family: var(--font-head); }
+.voc { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.2rem 0.8rem; margin: 0.6rem 0 0; padding-top: 0.55rem; border-top: 1px dashed color-mix(in srgb, var(--note) 35%, transparent); font-size: 0.84rem; }
+.voc dt { font-family: "IBM Plex Sans KR", var(--font-body); font-weight: 600; color: var(--note); }
+.voc dd { margin: 0; color: var(--muted); }
+.orig-all { display: inline-flex; align-items: center; gap: 0.45rem; font: inherit; font-family: var(--font-head); font-size: 0.85rem; font-weight: 600; color: var(--fg); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem 0.75rem; cursor: pointer; }
+.orig-all:hover { border-color: var(--note); }
+.orig-all[aria-pressed="true"] { background: var(--note-soft); border-color: var(--note); }
+.orig-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media print { details.orig { display: none; } .orig-all { display: none; } }
+
+/* ===== Component 이름·타입 표 그림 (2-2, 2-3) ===== */
+.ct { display: grid; grid-template-columns: max-content repeat(4, minmax(max-content, 1fr)); gap: 1px; background: var(--gui-frame); border: 1px solid var(--gui-frame); border-radius: 6px; overflow: hidden; font-family: var(--font-code); font-size: 0.8rem; }
+.ct > span { background: var(--gui-field); padding: 0.32rem 0.55rem; text-align: center; white-space: nowrap; }
+.ct > .lb { background: var(--paper); color: var(--muted); font-family: var(--font-head); font-size: 0.72rem; font-weight: 600; text-align: right; display: flex; align-items: center; justify-content: flex-end; }
+.ct > .nm { background: var(--gui-bar); color: var(--accent); font-weight: 700; }
+.ct > .ty { background: var(--gui-bg); color: var(--muted); font-size: 0.74rem; }
+.ct > .em { background: var(--gui-bg); color: var(--muted); }
+.ct.hl4 > span:nth-child(5n+4) { background: var(--warn-soft); color: var(--warn); font-weight: 700; box-shadow: inset 0 0 0 1px var(--warn); }
+.st-card.it { border-color: color-mix(in srgb, var(--try) 45%, var(--gui-frame)); }
+.st-card.it h5 { color: var(--try); }
+.st-card p b { color: var(--fg); }
+.at { display: grid; justify-items: center; gap: 0.3rem; }
+.at-f { display: flex; align-items: stretch; border: 1px solid var(--gui-frame); border-radius: 6px; font-size: 0.88rem; margin-bottom: 1.7rem; }
+.at-l { background: var(--gui-bar); padding: 0.4rem 0.65rem; font-family: var(--font-body); font-weight: 600; border-right: 1px solid var(--gui-frame); border-radius: 5px 0 0 5px; }
+.at-v { background: var(--gui-field); padding: 0.4rem 1.6rem; font-family: var(--font-code); border-radius: 0 5px 5px 0; color: var(--muted); }
+.at-v b { position: relative; font-weight: 700; }
+.at-v b.p1 { color: var(--accent); }
+.at-v b.p2 { color: var(--warn); }
+.at-v small { position: absolute; top: calc(100% + 0.55rem); font-family: var(--font-head); font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+.at-v b.p1 small { right: 0; }
+.at-v b.p2 small { left: 0; }
+.at-r { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.pop-b ul.check li { padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+@media (max-width: 640px) { .ct { font-size: 0.7rem; } .ct > span { padding: 0.3rem 0.35rem; } .ct > .lb { font-size: 0.66rem; } }
+.pop-b .st-wrap { grid-template-columns: minmax(0, 32rem); }
+.nw { white-space: nowrap; }
+
+/* ===== SELECT 반복문 한 줄씩 넘겨 보기 ===== */
+.stepper { border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem; background: var(--gui-bg); display: grid; gap: 0.5rem; margin: 0.8rem 0; }
+.stp-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.stp-no { font-family: var(--font-head); font-weight: 700; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stp-btns { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.stp-btns button { font: inherit; font-family: var(--font-head); font-size: 0.82rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--fg); cursor: pointer; }
+.stp-btns button.pri { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.stp-btns button:disabled { opacity: 0.4; cursor: default; }
+.stp-btns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stp-msg { margin: 0; min-height: 3.2em; padding: 0.55rem 0.75rem; border-radius: 8px; background: var(--paper); border-left: 3px solid var(--accent); font-size: 0.9rem; }
+.stp-box { background: var(--paper); border: 1px solid var(--gui-frame); border-radius: 10px; padding: 0.55rem 0.65rem; }
+.stp-box h6 { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; margin: 0 0 0.4rem; font-family: var(--font-head); font-size: 0.85rem; }
+.stp-box h6 small { font-family: var(--font-code); font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+.stp-box.db h6 span { color: var(--db); } .stp-box.wa h6 span { color: var(--warn); } .stp-box.it h6 span { color: var(--try); }
+.stp-box .ct > .lb { min-width: 1.4rem; justify-content: center; }
+.stp-box .ct > .skip { color: var(--muted); opacity: 0.5; text-decoration: line-through; }
+.stp-box .ct > .lb.skip { text-decoration: none; }
+.stp-box .ct > .cur { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+.stp-box .ct > .done { color: var(--fg); }
+.stp-box .ct > .lb.done { color: var(--ok); }
+.stp-box .ct > .new { background: var(--try-soft); color: var(--try); font-weight: 700; animation: stpIn 0.45s ease-out; }
+.stp-box .ct > .emp { color: var(--muted); font-family: var(--font-body); font-size: 0.8rem; background: var(--gui-field); }
+.stp-arrow { text-align: center; font-family: var(--font-head); font-size: 0.8rem; color: var(--muted); }
+.stp-arrow.on { color: var(--accent); font-weight: 700; }
+@keyframes stpIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stp-box .ct > .new { animation: none; } }
+@media (max-width: 640px) { .stepper { padding: 0.55rem; } .stp-btns button { padding: 0.35rem 0.55rem; } }
+
+/* ---- 한 줄씩 넘겨 보기: 넓은 팝업, 나란히 배치, 움직이는 값 ---- */
+.pop.wide { width: min(64rem, 100%); max-height: min(92vh, 56rem); }
+.stepper { position: relative; container-type: inline-size; }
+.stp-top { display: grid; gap: 0.5rem; position: sticky; top: 0; z-index: 3; background: var(--gui-bg); margin: -0.8rem -0.8rem 0; padding: 0.8rem 0.8rem 0.4rem; border-radius: 12px 12px 0 0; }
+.stp-stage, .stp-r { display: grid; gap: 0.5rem; align-content: start; }
+.stp-box { scroll-margin-top: 9.5rem; scroll-margin-bottom: 0.6rem; }
+.stp-arrow b { font-size: 1rem; }
+.stp-arrow .rt { display: none; }
+.stp-box .ct > .hide { color: transparent !important; background: var(--gui-field) !important; animation: none !important; }
+.stp-box.wa { --fc: var(--warn); } .stp-box.it { --fc: var(--try); } .stp-msg { --fc: var(--accent); }
+.stp-box.flash, .stp-msg.flash { animation: stpFlash 1.1s ease-out; }
+@keyframes stpFlash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fc) 60%, transparent); }
+  35% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--fc) 30%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+@container (min-width: 46rem) {
+  .stp-stage { grid-template-columns: minmax(0, 1fr) 4.6rem minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+  .stp-arrow.a1 { align-self: center; display: grid; justify-items: center; gap: 0.2rem; font-size: 0.74rem; line-height: 1.35; }
+  .stp-arrow.a1 .dn { display: none; }
+  .stp-arrow.a1 .rt { display: block; font-size: 1.6rem; line-height: 1; }
+  .stp-box .ct > span { padding: 0.32rem 0.4rem; }
+}
+@container (max-width: 30rem) {
+  .stp-box { padding: 0.45rem 0.5rem; scroll-margin-top: 11rem; }
+  .stp-box h6 { margin-bottom: 0.25rem; }
+  .stp-box .ct > span { padding: 0.22rem 0.3rem; }
+  .stp-top { margin: -0.55rem -0.55rem 0; padding: 0.55rem 0.55rem 0.35rem; }
+}
+
+/* ---- 넘겨 보기 움직임 2: 한 줄 띠, 훑기, 흐린 사본, 새 줄 자리 ---- */
+.stp-strip { position: absolute; z-index: 6; display: grid; gap: 1px; border-radius: 6px; overflow: hidden; pointer-events: none; transform-origin: 50% 50%; will-change: left, top, transform; }
+.stp-strip > span { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; font-family: var(--font-code); font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.stp-strip.to-wa { background: var(--warn); box-shadow: 0 0 0 1px var(--warn); }
+.stp-strip.to-wa > span { background: var(--warn-soft); color: var(--warn); }
+.stp-strip.to-it { background: var(--try); box-shadow: 0 0 0 1px var(--try); }
+.stp-strip.to-it > span { background: var(--try-soft); color: var(--try); }
+.stp-box .ct > .ghosted { opacity: 0.38; transition: opacity 0.2s; }
+.stp-box .ct > .old { color: var(--muted); }
+.stp-scan { position: absolute; z-index: 4; border: 2px solid var(--accent); border-radius: 6px; pointer-events: none; opacity: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); transition: top 0.22s ease, left 0.22s ease, width 0.22s ease, height 0.22s ease, border-color 0.15s, box-shadow 0.15s, opacity 0.15s; }
+.stp-scan.on { opacity: 1; }
+.stp-scan.x { border-color: var(--err); box-shadow: 0 0 0 3px color-mix(in srgb, var(--err) 22%, transparent); }
+.stp-scan.lock { border-color: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 30%, transparent); }
+.stp-box .ct > .lb.shake { color: var(--err); opacity: 1; animation: stpShake 0.4s; }
+@keyframes stpShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.stepper.anim .ct > .new { animation: none; }
+.stp-cnt { display: inline-block; font-weight: 700; }
+.stp-cnt.bump { color: var(--try); animation: stpBump 0.5s; }
+@keyframes stpBump { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
+@container (max-width: 30rem) { .stp-strip > span { font-size: 0.7rem; } }
+.stp-box .ct > span { scroll-margin-bottom: 1.2rem; scroll-margin-top: 10rem; }
+/* WHERE 조건 이름표와 안내 상자 */
+.stp-box h6 small.stp-where { --fc: var(--db); font-family: var(--font-code); font-weight: 700; font-size: 0.74rem; color: var(--db); background: var(--db-soft); border: 1px solid color-mix(in srgb, var(--db) 45%, transparent); border-radius: 999px; padding: 0.12rem 0.55rem; }
+.stp-where.flash { animation: stpFlash 1.1s ease-out; }
+.stp-toast { position: absolute; z-index: 7; display: grid; justify-items: center; gap: 0.25rem; padding: 0.7rem 1.1rem; border-radius: 12px; background: var(--paper); border: 2px solid var(--db); box-shadow: 0 12px 28px rgb(0 0 0 / 0.25); pointer-events: none; text-align: center; white-space: nowrap; }
+.stp-toast code { font-family: var(--font-code); font-size: 1.05rem; font-weight: 700; color: var(--db); background: none; padding: 0; }
+.stp-toast span { font-family: var(--font-head); font-size: 0.85rem; color: var(--fg); }
+@container (max-width: 30rem) { .stp-toast { padding: 0.55rem 0.8rem; } .stp-toast code { font-size: 0.92rem; } .stp-toast span { font-size: 0.78rem; } }
+.stepper .stp-toast code { background: none; border: 0; padding: 0; box-shadow: none; }
+.stp-stage { scroll-margin-top: 9.5rem; }
+@container (max-width: 30rem) { .stp-stage { scroll-margin-top: 11rem; } }
+
+/* ---- 넘겨 보기 코드 창: ▶ 실행 표시, 반복 화살표, 이름 색, sy-subrc·sy-dbcnt ---- */
+.stp-now { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; font-size: 0.72rem; }
+.stp-now > b { flex: none; font-family: var(--font-head); color: var(--accent); }
+.stp-now-c { min-width: 0; overflow-x: auto; white-space: nowrap; font-family: var(--font-code); color: var(--code-fg); background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.45rem; }
+.stp-code { position: relative; background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 0.5rem 0.6rem 0.4rem 0; }
+.stp-gut { position: absolute; left: 0; top: 0; bottom: 0; width: 2rem; }
+.stp-code pre { margin: 0 0 0 2rem; padding: 0; background: none; border: 0; font-family: var(--font-code); font-size: 0.86rem; line-height: 1.65; white-space: pre; overflow-x: auto; }
+.stp-code .cl { display: block; border-radius: 4px; padding: 0 0.35rem; transition: background-color 0.25s; }
+.stp-code .cl.act { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.stp-pc { position: absolute; left: 1.05rem; top: 0.5rem; font-size: 0.8rem; line-height: 1; color: var(--accent); opacity: 0; transition: top 0.45s cubic-bezier(.4, .1, .2, 1), opacity 0.2s; }
+.stp-pc.on { opacity: 1; }
+.stp-pc.nt { transition: none; }
+.stp-loop { --lc: color-mix(in srgb, var(--muted) 55%, transparent); position: absolute; left: 0.4rem; width: 0.55rem; border: 2px solid var(--lc); border-right: 0; border-radius: 6px 0 0 6px; transition: border-color 0.2s; }
+.stp-loop::after { content: ""; position: absolute; top: -6px; right: -7px; border: 5px solid transparent; border-left: 7px solid var(--lc); }
+.stp-loop.on { --lc: var(--accent); }
+.stp-sys { --fc: var(--try); display: flex; justify-content: flex-end; gap: 0.9rem; margin: 0.3rem 0 0 2rem; padding: 0.1rem 0.35rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.76rem; color: var(--muted); }
+.stp-sys b { display: inline-block; min-width: 0.8em; text-align: center; color: var(--code-fg); }
+.stp-sys b.bump { color: var(--try); animation: stpBump 0.5s; }
+.stp-sys.flash { animation: stpFlash 1.1s ease-out; }
+.stepper i.t-db, .stepper i.t-wa, .stepper i.t-it, .stepper i.t-where { font-style: normal; font-weight: 700; border-radius: 3px; transition: background-color 0.2s, box-shadow 0.2s, color 0.2s; }
+.stepper i.t-db, .stepper i.t-where { color: var(--db); }
+.stepper i.t-wa { color: var(--warn); }
+.stepper i.t-it { color: var(--try); }
+.stepper i.t-where.ng { color: var(--err); }
+.stepper i.hot { background: color-mix(in srgb, currentColor 16%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 45%, transparent); animation: stpHot 0.8s ease-in-out infinite alternate; }
+@keyframes stpHot { from { box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); } to { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 55%, transparent); } }
+.stepper .wm { font-weight: 700; }
+.stepper .wm.ok { color: var(--db); } .stepper .wm.ng { color: var(--err); }
+.stepper .tk-str { color: inherit; }
+.stp-note { margin: -0.15rem 0 0; font-size: 0.78rem; color: var(--muted); }
+.stp-note code { font-size: 0.9em; }
+.stp-box h6 i { font-style: normal; }
+.stp-box, .stp-stage, .stp-box .ct > span { scroll-margin-top: 5rem; }
+.stp-code { scroll-margin-top: 4.5rem; }
+@container (min-width: 46rem) { .stp-now { display: none; } }
+@container (max-width: 30rem) {
+  .stp-code pre { font-size: 0.74rem; }
+  .stp-code { padding-right: 0.35rem; }
+  .stp-box, .stp-stage, .stp-box .ct > span { scroll-margin-top: 6.5rem; }
+  .stp-code { scroll-margin-top: 6.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .stepper i.hot { animation: none; } .stp-pc { transition: none; } }
+
+/* ================================================================ Exercise 18 추가 */
+h1 .opt-h { font-size: 0.8rem; vertical-align: 0.35em; margin-left: 0.3rem; }
+.fm .fm-from { font-family: var(--font-code); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.25rem; overflow-wrap: anywhere; }
+.fm .fm-in.old { background: none; color: var(--muted); font-weight: 400; text-decoration: line-through; padding: 0; margin-top: 0.35rem; }
+.pop-b .gui.gui-copy { min-width: 0; max-width: 30rem; }
+.gui-copy .gui-grid { width: 100%; }
+.gui-copy .gui-grid th { text-align: left; }
+
+/* 넘겨 보기: array fetch · LOOP와 MODIFY */
+.stepper i.t-f, .stepper i.t-tx { font-style: normal; font-weight: 700; border-radius: 3px; transition: background-color 0.2s, box-shadow 0.2s, color 0.2s; }
+.stepper i.t-f { color: var(--accent); }
+.stepper i.t-tx { color: var(--fg); }
+.stp-code .cl.off { opacity: 0.85; }
+.stp-box .ct > .on { background: color-mix(in srgb, var(--accent) 13%, var(--gui-field)); }
+.stp-box .ct > .lb.on { background: var(--paper); color: var(--accent); font-weight: 700; }
+.stp-box .ct > .pend { outline: 2px dashed color-mix(in srgb, var(--warn) 75%, transparent); outline-offset: -4px; }
+.stp-box .ct > .src { background: var(--warn-soft); color: var(--warn); font-weight: 700; box-shadow: inset 0 0 0 2px var(--warn); }
+.stp-box .ct > .bump { animation: stpCell 0.55s ease-out; }
+.stp-box .ct > .miss { animation: stpMiss 0.9s ease-out; }
+@keyframes stpCell { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes stpMiss { 0%, 100% { box-shadow: inset 0 0 0 0 transparent; } 30%, 70% { box-shadow: inset 0 0 0 2px var(--err); background: color-mix(in srgb, var(--err) 12%, var(--gui-field)); } }
+.stp-strip.to-calc { background: var(--warn); box-shadow: 0 0 0 1px var(--warn); }
+.stp-strip.to-calc > span { background: var(--paper); color: var(--warn); }
+.stp-mode-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+.stp-mode { font: inherit; font-family: var(--font-head); font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1.5px dashed var(--err); background: var(--paper); color: var(--err); cursor: pointer; }
+.stp-mode[aria-pressed="true"] { border-style: solid; border-color: var(--accent); color: var(--accent); }
+.stp-mode:disabled { opacity: 0.4; cursor: default; }
+.stp-mode:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stp-arrow.lm { display: flex; justify-content: center; gap: 1.4rem; flex-wrap: wrap; }
+.stp-arrow .ap { display: inline-flex; align-items: center; gap: 0.3rem; }
+.stp-arrow .ap.on { color: var(--accent); font-weight: 700; }
+.stp-arrow .ap.off { opacity: 0.45; text-decoration: line-through; }
+@container (min-width: 46rem) {
+  .stp-arrow.lm { display: grid; align-content: center; justify-items: center; gap: 1rem; }
+  .stp-arrow .ap { display: grid; justify-items: center; gap: 0.15rem; text-align: center; }
+  .stp-arrow.lm .dn { display: none; }
+  .stp-arrow.lm .rt { display: block; font-size: 1.6rem; line-height: 1; }
+  .stp-arrow .ap .t > span { display: block; font-weight: 400; }
+}
+@media (prefers-reduced-motion: reduce) { .stp-box .ct > .bump, .stp-box .ct > .miss { animation: none; } }
+.stepper .stp-msg code { white-space: normal; overflow-wrap: anywhere; }
+/* 접기 방식 사본 전용: 설명이 여러 개인 팝업의 소제목을 눌러 펼치기 */
+.pop-fold-tip { margin: 0.9rem 0 0.6rem; font-size: 0.85rem; color: var(--muted); }
+details.pop-sec { border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 10px; }
+details.pop-sec + details.pop-sec { margin-top: 0.7rem; padding-top: 0; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+details.pop-sec > summary.pop-sec-t { margin: 0; padding: 0.55rem 0.8rem; cursor: pointer; list-style: none; user-select: none; border-radius: 9px; font-weight: 700; }
+details.pop-sec > summary.pop-sec-t::-webkit-details-marker { display: none; }
+details.pop-sec > summary.pop-sec-t::after { content: ""; margin-left: auto; width: 0.5rem; height: 0.5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.12rem) rotate(45deg); transition: transform 0.15s; flex: none; }
+details.pop-sec[open] > summary.pop-sec-t { border-radius: 9px 9px 0 0; }
+details.pop-sec[open] > summary.pop-sec-t::after { transform: translateY(0.12rem) rotate(-135deg); }
+details.pop-sec > summary.pop-sec-t:hover { filter: brightness(0.97); }
+details.pop-sec > summary.pop-sec-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details.pop-sec > .sec-in { padding: 0.9rem 1rem 1rem; }
+details.pop-sec > .sec-in > :first-child { margin-top: 0; }
+details.pop-sec > .sec-in > :last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { details.pop-sec > summary.pop-sec-t::after { transition: none; } }
+@media (max-width: 640px) { details.pop-sec > .sec-in { padding: 0.75rem 0.6rem 0.8rem; } details.pop-sec > summary.pop-sec-t { padding: 0.5rem 0.6rem; } }
+@media (max-width: 640px) { details.pop-sec .pos-row { grid-template-columns: 3.9rem repeat(5, minmax(0, 1fr)); } }
+
+/* 변형 문제 페이지용 */
+.page { display: block; max-width: 50rem; }
+.cover-bar { margin-top: 1rem; align-items: flex-start; }
+.cover nav.toc { position: static; flex: 1 1 24rem; font-size: 0.86rem; }
+.cover nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); }
+.cover nav.toc a { border: 1px solid var(--line); background: var(--paper); }
+.small { font-size: 0.75rem; }
+section { scroll-margin-top: 1rem; }
+section > h2,
+details.fold > summary > h2 { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+/* 원본 접기 */
+details.fold > summary { list-style: none; cursor: pointer; user-select: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary > h2::after { content: "펼치기"; margin-left: auto; align-self: center; padding: 0.15rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--muted); background: var(--paper); }
+details.fold[open] > summary > h2::after { content: "접기"; }
+details.fold > summary:hover > h2::after { background: var(--note-soft); color: var(--fg); }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.lv { font-size: 0.8rem; font-weight: 700; color: var(--paper); background: var(--accent); border-radius: 6px; padding: 0.1rem 0.5rem; letter-spacing: 0.02em; }
+#orig .lv,
+#rule .lv,
+#inc .lv,
+#ex .lv { background: var(--note); }
+.star { font-size: 0.9rem; color: var(--warn); letter-spacing: 0.05em; margin-left: auto; }
+.req { margin: 1rem 0; border: 1.5px solid var(--quiz); border-radius: 12px; background: var(--paper); overflow: hidden; }
+.req-h { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.45rem 1rem; background: var(--quiz-soft); font-family: var(--font-head); }
+.req-h b { color: var(--quiz); }
+.req-h span { color: var(--muted); font-size: 0.84rem; }
+.req-b { padding: 0.7rem 1rem 0.8rem; }
+.req-b ol.tickets { margin: 0; padding-left: 1.3rem; }
+details.help.ans { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); }
+details.help.ans > summary { color: var(--accent); }
+details.help + details.help { margin-top: -0.6rem; }
+section h4 { color: var(--muted); }
+.road li code { white-space: normal; }
+#orig .road { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.sub { display: block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted); }
+.fold-end { display: flex; justify-content: center; margin: 0.9rem 0 0.2rem; }
+.fold-end button { cursor: pointer; font: 600 0.82rem var(--font-body); color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 1rem; }
+.fold-end button:hover { background: var(--note-soft); color: var(--fg); }
+details.help .fold-end { margin: 0.6rem 0 0; }
+.to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 50; cursor: pointer; font: 600 0.82rem var(--font-body); color: var(--fg); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.9rem; box-shadow: 0 2px 8px rgba(0,0,0,0.12); opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.to-top.show { opacity: 1; pointer-events: auto; }
+@media print { .fold-end, .to-top { display: none; } }
 </style>
 </head>
 <body>
+<div class="page">
+<header class="cover">
+<div class="eyebrow">ABAP1 평가시험 4번 · Include · FORM · Global Class · 멘토링</div>
+<h1>2주차 · 시험 4번 다시 풀기</h1>
+<p class="lead">시험 4번 항공사 노선 안내를 강사님 리뷰 때처럼 <b>Include로 나눠서</b> 다시 풀어요. 먼저 Include 구조를 읽는 법을 같이 보고, 선택 화면(다시 풀기 1), 조회·출력 FORM(다시 풀기 2), Global Class(다시 풀기 3) 순서로 만든 다음, 마지막에 Include로 나뉜 고장 난 프로그램을 고쳐요.</p>
+<div class="cover-bar">
+<nav class="toc"><ol><li><a href="#rule">시작 전에</a></li><li><a href="#inc">Include 구조 읽는 법</a></li><li><a href="#orig">원본 · 강사님 코드</a></li><li><a href="#q1">다시 풀기 1 · 선택 화면</a></li><li><a href="#q2">다시 풀기 2 · 조회·출력 FORM</a></li><li><a href="#q3">다시 풀기 3 · Global Class</a></li><li><a href="#bug">버그 고치기</a></li><li><a href="#mentor">멘토용 메모</a></li></ol></nav>
+<div class="no-box"><label for="gno">내 번호</label><input id="gno" maxlength="2" placeholder="##" autocomplete="off"><span class="muted small">코드 속 ## 이 바뀌어요</span></div>
+</div>
+</header>
 <main>
-  <h1>2주차</h1>
+<section id="rule">
+<h2><span class="lv">시작 전에</span> 오늘 할 것과 이름 규칙</h2>
+<p>오늘은 시험 <b>4번 항공사 노선 안내</b>를 다시 풀어요. 이번에는 강사님 리뷰 때처럼 처음부터 <b>Include로 나눠서</b> 만들어요. 문제 내용은 시험과 같고, 코드를 어디에 두는지만 달라져요.</p>
+<div class="box"><div class="box-t">⚠ 시험 오브젝트는 건드리지 않기</div><p><code>ZEXA1_G<mark class="gno">##</mark>_…</code>로 만든 시험 프로그램·Class는 시험 후에 고치면 그 문제가 무효예요. 오늘은 전부 새 이름의 <b>로컬 오브젝트</b>로 만들어요.</p></div>
+<div class="table-wrap"><table><tr><th>대상</th><th>이름</th><th>비고</th></tr>
+<tr><td>프로그램 (메인)</td><td><code>YG<mark class="gno">##</mark>_MT2_04</code></td><td>Executable Program</td></tr><tr><td>Include</td><td><code>YG<mark class="gno">##</mark>_MT2_04_TOP</code> · <code>_SCR</code> · <code>_F01</code></td><td>전역변수 · 선택 화면 · FORM</td></tr><tr><td>Global Class</td><td><code>YCL_G<mark class="gno">##</mark>_MT2_ROUTE</code></td><td>Method <code>GET_CARRIER</code> (Static, Public)</td></tr><tr><td>버그 고치기</td><td><code>YG<mark class="gno">##</mark>_MT2_BUG</code> + Include 3개</td><td>마지막 문제</td></tr></table></div>
+</section>
+<section id="inc">
+<h2><span class="lv">먼저 읽기</span> Include 구조 읽는 법</h2>
+<p>Include는 <b>소스를 나눠 담는 Sub 프로그램</b>이에요. 혼자서는 실행할 수 없고, 메인 프로그램의 <code>INCLUDE</code> 줄 자리에 그 내용이 <b>그대로 끼워진다</b>고 생각하면 돼요. 프로그램이 길어지면 “변수는 어디, 화면은 어디, 계산은 어디”를 정해 두고 나눠야 찾기 쉬워서, 실무 프로그램은 거의 다 이렇게 나뉘어 있어요.</p>
+<div class="table-wrap"><table><tr><th>어디에</th><th>무엇을</th><th>강사님 코드</th></tr>
+<tr><td>메인 프로그램</td><td><code>INCLUDE</code> 줄 + <b>이벤트 블록</b>(<code>INITIALIZATION</code>, <code>AT SELECTION-SCREEN</code>, <code>START-OF-SELECTION</code>)</td><td><code>ZRVA1_G00_04</code></td></tr><tr><td><code>_TOP</code></td><td>전역 변수 (<code>GS_</code>, <code>GT_</code>, <code>GV_</code>)</td><td><code>GS_CARR</code>, <code>GS_PFLI</code>, <code>GT_PFLI</code>, <code>GV_COUNT</code></td></tr><tr><td><code>_SCR</code></td><td>선택 화면 (<code>PARAMETERS</code>, <code>SELECT-OPTIONS</code>)</td><td><code>PA_CAR</code>, <code>PA_TYPE</code>, <code>SO_…</code> 7개</td></tr><tr><td><code>_F01</code></td><td>FORM (Subroutine)</td><td><code>SELECT_SCARR</code>, <code>SELECT_SPFLI</code>, <code>WRITE_HEADER</code>, <code>WRITE_LINE</code></td></tr></table></div>
+<h4>꼭 알아야 할 네 가지</h4><ul>
+<li><b>Include 순서가 중요해요.</b> 끼워진 순서대로 위에서부터 읽기 때문에, 쓰는 쪽보다 <b>선언이 먼저</b> 와야 해요. <code>_SCR</code>의 <code>SELECT-OPTIONS … FOR GS_PFLI-CONNID</code>는 <code>_TOP</code>의 <code>GS_PFLI</code>를 쓰니까 <code>_TOP</code>이 먼저예요.</li>
+<li><b>실행 순서는 Include 순서가 아니라 이벤트가 정해요.</b> <code>INITIALIZATION</code>(초기값) → 선택 화면 → 실행 버튼 → <code>AT SELECTION-SCREEN</code>(입력 점검) → <code>START-OF-SELECTION</code> → 거기서 <code>PERFORM</code>으로 <code>_F01</code>의 FORM을 불러요. <code>_F01</code>이 위에 있어도 부르기 전엔 실행되지 않아요.</li>
+<li><b>만드는 법:</b> 메인에 <code>INCLUDE YG<mark class="gno">##</mark>_MT2_04_TOP.</code>을 쓰고 이름을 <b>더블클릭</b> → 만들겠냐고 물으면 Yes. FORM도 <code>PERFORM</code> 이름을 더블클릭하면 어느 Include에 만들지 물어봐요. 활성화할 때는 메인과 Include를 <b>같이</b> 골라서 활성화해요.<br><span class="sub">왜 같이? Include는 혼자서는 프로그램이 아니라서 메인에 끼워진 상태로 검사하는데, 이때 다른 Include는 <b>활성화된 버전</b>으로 봐요. 처음엔 전부 비활성이라 _F01만 활성화하면 “PA_CAR가 없다”가 떠요. 나중에도 _TOP에 새 변수를 넣고 _F01에서 쓰면 똑같이 안 돼요. Ctrl+F3 → 비활성 목록에서 <b>전부 체크</b>가 제일 안전해요.</span></li>
+<li><b>전역 변수와 지역 변수:</b> <code>_TOP</code>에 선언한 건 어디서나 쓰고, 선택 화면으로 돌아가도 값이 남아 있어요. FORM 안에서 선언한 <code>LV_</code>는 그 FORM 안에서만 쓰고, 부를 때마다 새로 시작해요. 그래서 시험 Task 5에서 “<code>write_line</code> 안에서 전역변수를 쓰지 말라”고 한 거예요.</li>
+</ul>
+<div class="code"><div class="cap">메인 프로그램 · 이벤트 블록과 INCLUDE 줄</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Report ZRVA1_G00_04</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; [RVA1-4] 항공사 노선 안내 G00</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">REPORT</span> ZRVA1_G00_04.
+
+<span class="tk-kw">INCLUDE</span> ZRVA1_G00_04_TOP. <span class="tk-cmt">" 전역변수</span>
+<span class="tk-kw">INCLUDE</span> ZRVA1_G00_04_SCR. <span class="tk-cmt">" Selection Screen</span>
+<span class="tk-kw">INCLUDE</span> ZRVA1_G00_04_F01. <span class="tk-cmt">" Subroutine</span>
+
+<span class="tk-kw">INITIALIZATION</span>.
+<span class="tk-cmt">* 프로그램 실행할 때 가장 먼저 딱 한번만 실행되는 이벤트 블록</span>
+<span class="tk-cmt">* Selection Screen 출력 전에 실행되기 때문에 초기값 설정에 적절하다.</span>
+  PA_CAR  = <span class="tk-str">&#x27;LH&#x27;</span>.
+  PA_TYPE = <span class="tk-str">&#x27;D&#x27;</span>.
+
+<span class="tk-kw">AT</span> <span class="tk-kw">SELECTION-SCREEN</span>.
+<span class="tk-cmt">* Selection Screen 에서 사용자가 Enter 또는 버튼 클릭 같은 Action이</span>
+<span class="tk-cmt">* 일어났을 때, 실행되는 이벤트 블록, 주로 입력값 or 권한 점검을 한다.</span>
+<span class="tk-cmt">* 실행버튼을 누르면 AT SELECTION-SCREEN 에서 오류메시지가 발생하지 않아야,</span>
+<span class="tk-cmt">* START-OF-SELECTION 으로 넘어가게 된다. 오류메시지 있으면 넘어가질 않는다.</span>
+  <span class="tk-kw">IF</span> PA_CAR <span class="tk-kw">IS</span> <span class="tk-kw">INITIAL</span>.
+    <span class="tk-kw">MESSAGE</span> E015(ZEXA1_MSG). <span class="tk-cmt">"항공사 ID를 입력하세요.</span>
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">START-OF-SELECTION</span>.
+<span class="tk-cmt">* Selection Screen 에서 실행버튼을 누르면 실행되는 이벤트 블록</span>
+  <span class="tk-kw">PERFORM</span> SELECT_SCARR.
+
+  <span class="tk-kw">IF</span> GS_CARR <span class="tk-kw">IS</span> <span class="tk-kw">INITIAL</span>. <span class="tk-cmt">" [멘토 추가] 항공사를 못 찾으면 여기서 끝 (문제지 Task 2)</span>
+    <span class="tk-kw">RETURN</span>.
+  <span class="tk-kw">ENDIF</span>.
+
+  <span class="tk-kw">PERFORM</span> SELECT_SPFLI.
+  <span class="tk-kw">PERFORM</span> WRITE_HEADER.
+
+  <span class="tk-kw">LOOP</span> <span class="tk-kw">AT</span> GT_PFLI <span class="tk-kw">INTO</span> GS_PFLI.
+    <span class="tk-kw">PERFORM</span> WRITE_LINE <span class="tk-kw">USING</span> GS_PFLI.
+  <span class="tk-kw">ENDLOOP</span>.
+
+  <span class="tk-kw">ULINE</span>.
+  <span class="tk-kw">WRITE</span>: / <span class="tk-str">&#x27;노선&#x27;</span>, GV_COUNT, <span class="tk-str">&#x27;건&#x27;</span>.</code></pre></div>
+<h4>Include 없이 한 파일로 만들면?</h4>
+<p>위 메인 프로그램의 <code>INCLUDE</code> 세 줄 자리에 각 Include 내용을 그대로 붙이면, 시험 때 만든 것 같은 <b>한 파일짜리 프로그램</b>이 돼요. 실행 결과는 완전히 같아요.</p>
+<div class="table-wrap"><table><tr><th></th><th>Include 버전</th><th>한 파일 버전</th></tr>
+<tr><td>메인 프로그램</td><td><b>43줄</b> · 흐름(이벤트와 PERFORM 순서)만</td><td><b>225줄</b> · 변수, 화면, FORM이 다 섞여 있음</td></tr><tr><td>Include</td><td>_TOP 14줄 · _SCR 14줄 · _F01 167줄</td><td>없음</td></tr><tr><td>전체 코드 양</td><td>거의 같음</td><td>거의 같음</td></tr><tr><td>“노선 구분 조건이 어디 있지?”</td><td>_F01의 <code>SELECT_SPFLI</code>로 바로</td><td>225줄 안에서 스크롤</td></tr></table></div>
+<p><b>코드 양은 줄지 않아요.</b> 메인이 짧아진 만큼 Include가 늘어난 거예요. 대신 메인만 읽으면 프로그램 흐름이 한눈에 보이고, 무엇이 어디 있는지 자리가 정해져 있어서 찾기 쉬워요. 실무 프로그램은 수천 줄이라 이 차이가 커요.</p>
+<div class="box"><div class="box-t">Include는 재사용 도구가 아니에요</div><p>다른 프로그램에 <code>INCLUDE ZRVA1_G00_04_F01.</code>을 써 넣을 수는 있지만, 그 FORM들이 <code>PA_CAR</code>, <code>GT_PFLI</code>, <code>GV_COUNT</code> 같은 전역 변수를 직접 쓰기 때문에 가져다 쓰는 프로그램에도 같은 변수와 선택 화면이 다 있어야 해요. 사실상 통째로 복사하는 거죠. 그리고 공유 Include를 고치면 쓰는 프로그램이 전부 같이 바뀌어요.<br>다른 프로그램에서 같은 기능을 쓰고 싶으면 입력·출력이 Parameter로 정해진 <b>FM이나 Class Method</b>로 만들어요. 다시 풀기 3의 <code>GET_CARRIER</code>가 바로 그 예예요. 참고로 FM을 만들 때 생긴 <b>Function Group도 사실 Include 묶음</b>이에요. SE80에서 열어 보면 <code>LZ…TOP</code>, <code>LZ…U01</code> 같은 Include가 보여요.</p></div>
+<details class="help ans"><summary>한 파일 버전 전체 보기 (225줄)</summary><div class="help-b"><div class="code"><div class="cap">Include 없이 한 파일로 (결과는 같음)</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Report ZRVA1_G00_04</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; [RVA1-4] 항공사 노선 안내 G00</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">REPORT</span> ZRVA1_G00_04.
+
+<span class="tk-cmt">* ---------- 전역변수 (원래 _TOP) ----------</span>
+<span class="tk-kw">DATA</span> GS_CARR <span class="tk-kw">TYPE</span> SCARR. <span class="tk-cmt">" DB Table SCARR 의 검색결과를 보관할 Structure 변수</span>
+<span class="tk-kw">DATA</span> GS_PFLI <span class="tk-kw">TYPE</span> SPFLI.
+<span class="tk-kw">DATA</span> GT_PFLI <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> SPFLI
+             <span class="tk-kw">WITH</span> <span class="tk-kw">NON-UNIQUE</span> <span class="tk-kw">KEY</span> CARRID
+                                 CONNID.
+<span class="tk-cmt">*             WITH EMPTY KEY.</span>
+<span class="tk-cmt">*             WITH DEFAULT KEY.</span>
+
+<span class="tk-kw">DATA</span> GV_COUNT     <span class="tk-kw">TYPE</span> <span class="tk-kw">I</span>.           <span class="tk-cmt">" 읽은 노선 수</span>
+<span class="tk-cmt">*DATA GV_UNIT_TEXT TYPE C LENGTH 10. " 단위명</span>
+
+<span class="tk-cmt">* ---------- Selection Screen (원래 _SCR) ----------</span>
+<span class="tk-kw">PARAMETERS</span> PA_CAR <span class="tk-kw">TYPE</span> SPFLI-CARRID.  <span class="tk-cmt">" 항공사 ID</span>
+<span class="tk-kw">PARAMETERS</span> PA_TYPE <span class="tk-kw">TYPE</span> C.            <span class="tk-cmt">" 노선 구분</span>
+
+<span class="tk-kw">SELECT-OPTIONS</span>: SO_CON   <span class="tk-kw">FOR</span> GS_PFLI-CONNID, <span class="tk-cmt">" FOR 뒤에는 항상 변수로 적어야 된다.</span>
+                SO_CTYFR <span class="tk-kw">FOR</span> GS_PFLI-COUNTRYFR,
+                SO_CITYF <span class="tk-kw">FOR</span> GS_PFLI-CITYFROM,
+                SO_AIRPF <span class="tk-kw">FOR</span> GS_PFLI-AIRPFROM,
+                SO_CTYTO <span class="tk-kw">FOR</span> GS_PFLI-COUNTRYTO,
+                SO_CITYT <span class="tk-kw">FOR</span> GS_PFLI-CITYTO,
+                SO_AIRPT <span class="tk-kw">FOR</span> GS_PFLI-AIRPTO.
+
+<span class="tk-kw">INITIALIZATION</span>.
+<span class="tk-cmt">* 프로그램 실행할 때 가장 먼저 딱 한번만 실행되는 이벤트 블록</span>
+<span class="tk-cmt">* Selection Screen 출력 전에 실행되기 때문에 초기값 설정에 적절하다.</span>
+  PA_CAR  = <span class="tk-str">&#x27;LH&#x27;</span>.
+  PA_TYPE = <span class="tk-str">&#x27;D&#x27;</span>.
+
+<span class="tk-kw">AT</span> <span class="tk-kw">SELECTION-SCREEN</span>.
+<span class="tk-cmt">* Selection Screen 에서 사용자가 Enter 또는 버튼 클릭 같은 Action이</span>
+<span class="tk-cmt">* 일어났을 때, 실행되는 이벤트 블록, 주로 입력값 or 권한 점검을 한다.</span>
+<span class="tk-cmt">* 실행버튼을 누르면 AT SELECTION-SCREEN 에서 오류메시지가 발생하지 않아야,</span>
+<span class="tk-cmt">* START-OF-SELECTION 으로 넘어가게 된다. 오류메시지 있으면 넘어가질 않는다.</span>
+  <span class="tk-kw">IF</span> PA_CAR <span class="tk-kw">IS</span> <span class="tk-kw">INITIAL</span>.
+    <span class="tk-kw">MESSAGE</span> E015(ZEXA1_MSG). <span class="tk-cmt">"항공사 ID를 입력하세요.</span>
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">START-OF-SELECTION</span>.
+<span class="tk-cmt">* Selection Screen 에서 실행버튼을 누르면 실행되는 이벤트 블록</span>
+  <span class="tk-kw">PERFORM</span> SELECT_SCARR.
+
+  <span class="tk-kw">IF</span> GS_CARR <span class="tk-kw">IS</span> <span class="tk-kw">INITIAL</span>. <span class="tk-cmt">" [멘토 추가] 항공사를 못 찾으면 여기서 끝 (문제지 Task 2)</span>
+    <span class="tk-kw">RETURN</span>.
+  <span class="tk-kw">ENDIF</span>.
+
+  <span class="tk-kw">PERFORM</span> SELECT_SPFLI.
+  <span class="tk-kw">PERFORM</span> WRITE_HEADER.
+
+  <span class="tk-kw">LOOP</span> <span class="tk-kw">AT</span> GT_PFLI <span class="tk-kw">INTO</span> GS_PFLI.
+    <span class="tk-kw">PERFORM</span> WRITE_LINE <span class="tk-kw">USING</span> GS_PFLI.
+  <span class="tk-kw">ENDLOOP</span>.
+
+  <span class="tk-kw">ULINE</span>.
+  <span class="tk-kw">WRITE</span>: / <span class="tk-str">&#x27;노선&#x27;</span>, GV_COUNT, <span class="tk-str">&#x27;건&#x27;</span>.
+
+<span class="tk-cmt">* ---------- Subroutine (원래 _F01) ----------</span>
+<span class="tk-kw">FORM</span> SELECT_SCARR .
+
+<span class="tk-cmt">*  SELECT SINGLE *</span>
+<span class="tk-cmt">*    FROM SCARR</span>
+<span class="tk-cmt">*    INTO GS_CARR</span>
+<span class="tk-cmt">*   WHERE CARRID EQ PA_CAR.</span>
+
+  <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> ZCL_RVA1_G00_ROUTE=&gt;GET_CARRIER
+    <span class="tk-kw">EXPORTING</span>
+      IV_CARRID = PA_CAR           <span class="tk-cmt">" 찾을 항공사 ID</span>
+    <span class="tk-kw">IMPORTING</span>
+      ES_SCARR  = GS_CARR          <span class="tk-cmt">" 찾은 항공사 한 건</span>
+    <span class="tk-kw">EXCEPTIONS</span>
+      NOT_FOUND = <span class="tk-num">1</span>                <span class="tk-cmt">" 항공사를 찾지 못함</span>
+      <span class="tk-kw">OTHERS</span>    = <span class="tk-num">2</span>.
+
+  <span class="tk-kw">IF</span> SY-SUBRC <span class="tk-kw">EQ</span> <span class="tk-num">0</span>. <span class="tk-cmt">" 데이터를 찾음</span>
+
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F01,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CARRID.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F02,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CARRNAME.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F03,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CURRCODE.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F04,<span class="tk-str">&#x27;:&#x27;</span>, (<span class="tk-num">50</span>) GS_CARR-URL.
+
+  <span class="tk-kw">ELSE</span>. <span class="tk-cmt">" 데이터를 못찾음</span>
+
+    <span class="tk-kw">CLEAR</span> GS_CARR. <span class="tk-cmt">" [멘토 추가] 이전 실행에서 찾은 항공사가 남아 있지 않게</span>
+
+    <span class="tk-kw">WRITE</span> <span class="tk-str">&#x27;입력한 항공사(&#x27;</span>.
+    <span class="tk-kw">WRITE</span> PA_CAR.
+    <span class="tk-kw">WRITE</span> <span class="tk-str">&#x27;)를 찾을 수 없습니다.&#x27;</span>.
+
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form SELECT_SPFLI</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> SELECT_SPFLI .
+
+  <span class="tk-kw">CASE</span> PA_TYPE. <span class="tk-cmt">" 노선 구분</span>
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;D&#x27;</span>. <span class="tk-cmt">" Domestic</span>
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT    <span class="tk-cmt">" 도착 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">EQ</span> SPFLI~COUNTRYTO. <span class="tk-cmt">" 출발국가 = 도착국가</span>
+
+      GV_COUNT = SY-DBCNT.
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;I&#x27;</span>. <span class="tk-cmt">" International</span>
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT    <span class="tk-cmt">" 도착 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">NE</span> SPFLI~COUNTRYTO. <span class="tk-cmt">" 출발국가 &lt;&gt; 도착국가</span>
+
+      GV_COUNT = SY-DBCNT.
+
+    <span class="tk-kw">WHEN</span>  <span class="tk-kw">OTHERS</span>.
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT.   <span class="tk-cmt">" 도착 공항</span>
+
+      GV_COUNT = SY-DBCNT.
+
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form WRITE_HEADER</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> WRITE_HEADER .
+
+  <span class="tk-kw">SKIP</span>.
+
+<span class="tk-cmt">*  WRITE 노선목록.</span>
+
+<span class="tk-cmt">*  Header 출력</span>
+  <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) <span class="tk-str">&#x27;항공편&#x27;</span>,
+          (<span class="tk-num">20</span>) <span class="tk-str">&#x27;출발도시&#x27;</span>,
+          (<span class="tk-num">12</span>) <span class="tk-str">&#x27;출발&#x27;</span>,
+          (<span class="tk-num">20</span>) <span class="tk-str">&#x27;도착도시&#x27;</span>,
+          (<span class="tk-num">12</span>) <span class="tk-str">&#x27;도착&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;거리&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;단위&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;예약건수&#x27;</span>.
+  <span class="tk-kw">ULINE</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form WRITE_LINE</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> WRITE_LINE <span class="tk-kw">USING</span> PS_PFLI <span class="tk-kw">TYPE</span> SPFLI.
+
+<span class="tk-cmt">* 이 Subroutine 안에서 변수를 선언하면, (변수명이랑 관련없음)</span>
+<span class="tk-cmt">* 무조건 이 Subroutine 에서만 쓸 수 있다.</span>
+<span class="tk-cmt">* 우리가 이렇게 특정 범위 안에서만 쓸 수 있는 변수를</span>
+<span class="tk-cmt">* 로컬변수 ( 지역변수 )라고 부른다.</span>
+
+  <span class="tk-kw">DATA</span> LV_UNIT_TEXT  <span class="tk-kw">TYPE</span> C <span class="tk-kw">LENGTH</span> <span class="tk-num">10</span>.
+  <span class="tk-kw">DATA</span> LV_BOOK_COUNT <span class="tk-kw">TYPE</span> <span class="tk-kw">I</span>.
+
+
+  <span class="tk-kw">CASE</span> PS_PFLI-DISTID.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;KM&#x27;</span>.      LV_UNIT_TEXT = <span class="tk-str">&#x27;킬로미터&#x27;</span>.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;MI&#x27;</span>.      LV_UNIT_TEXT = <span class="tk-str">&#x27;마일&#x27;</span>.
+    <span class="tk-kw">WHEN</span> <span class="tk-kw">OTHERS</span>.    LV_UNIT_TEXT = PS_PFLI-DISTID.
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-cmt">* 기존에 시험을 위해 미리 만들어져 있는 메소드를 호출해서 원하는 결과를 받아와 화면에 출력한다.</span>
+  <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> ZCL_EXA1_BOOK=&gt;GET_BOOK_COUNT
+    <span class="tk-kw">EXPORTING</span>
+      IV_CARRID = PS_PFLI-CARRID    <span class="tk-cmt">" Airline Code</span>
+      IV_CONNID = PS_PFLI-CONNID    <span class="tk-cmt">" Flight Connection Number</span>
+    <span class="tk-kw">IMPORTING</span>
+      EV_COUNT  = LV_BOOK_COUNT.    <span class="tk-cmt">" 예약 건수</span>
+
+
+  <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) PS_PFLI-CONNID,      <span class="tk-cmt">" 항공편 번호</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYFROM,    <span class="tk-cmt">" 출발 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-DEPTIME,     <span class="tk-cmt">" 출발 시간</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYTO,      <span class="tk-cmt">" 도착 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-ARRTIME,     <span class="tk-cmt">" 도착 시간</span>
+          (<span class="tk-num">10</span>) PS_PFLI-DISTANCE,    <span class="tk-cmt">" 비행 거리</span>
+          (<span class="tk-num">10</span>) LV_UNIT_TEXT,        <span class="tk-cmt">" 비행 단위</span>
+<span class="tk-cmt">*         (06) PS_PFLI-DISTID.      " 비행 단위</span>
+          (<span class="tk-num">10</span>) LV_BOOK_COUNT.       <span class="tk-cmt">" 예약 건수</span>
+
+<span class="tk-kw">ENDFORM</span>.</code></pre></div></div></details>
+</section>
+<section id="orig">
+<details class="fold">
+<summary><h2><span class="lv">원본</span> 강사님 리뷰 코드 전체</h2></summary>
+<p>강사님이 리뷰 때 보여 주신 코드예요. 아래 풀이 문제의 정답도 이 코드에서 가져왔어요. <b>[멘토 추가]</b> 표시가 있는 두 줄은 문제지 Task 2의 “항공사를 못 찾으면 중단”을 맞추려고 멘토가 더한 부분이에요.</p>
+<div class="code"><div class="cap">ZRVA1_G00_04_TOP · 전역변수</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          ZRVA1_G00_04_TOP</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-kw">DATA</span> GS_CARR <span class="tk-kw">TYPE</span> SCARR. <span class="tk-cmt">" DB Table SCARR 의 검색결과를 보관할 Structure 변수</span>
+<span class="tk-kw">DATA</span> GS_PFLI <span class="tk-kw">TYPE</span> SPFLI.
+<span class="tk-kw">DATA</span> GT_PFLI <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> SPFLI
+             <span class="tk-kw">WITH</span> <span class="tk-kw">NON-UNIQUE</span> <span class="tk-kw">KEY</span> CARRID
+                                 CONNID.
+<span class="tk-cmt">*             WITH EMPTY KEY.</span>
+<span class="tk-cmt">*             WITH DEFAULT KEY.</span>
+
+<span class="tk-kw">DATA</span> GV_COUNT     <span class="tk-kw">TYPE</span> <span class="tk-kw">I</span>.           <span class="tk-cmt">" 읽은 노선 수</span>
+<span class="tk-cmt">*DATA GV_UNIT_TEXT TYPE C LENGTH 10. " 단위명</span></code></pre></div>
+<div class="code"><div class="cap">ZRVA1_G00_04_SCR · Selection Screen</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          ZRVA1_G00_04_SCR</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-kw">PARAMETERS</span> PA_CAR <span class="tk-kw">TYPE</span> SPFLI-CARRID.  <span class="tk-cmt">" 항공사 ID</span>
+<span class="tk-kw">PARAMETERS</span> PA_TYPE <span class="tk-kw">TYPE</span> C.            <span class="tk-cmt">" 노선 구분</span>
+
+<span class="tk-kw">SELECT-OPTIONS</span>: SO_CON   <span class="tk-kw">FOR</span> GS_PFLI-CONNID, <span class="tk-cmt">" FOR 뒤에는 항상 변수로 적어야 된다.</span>
+                SO_CTYFR <span class="tk-kw">FOR</span> GS_PFLI-COUNTRYFR,
+                SO_CITYF <span class="tk-kw">FOR</span> GS_PFLI-CITYFROM,
+                SO_AIRPF <span class="tk-kw">FOR</span> GS_PFLI-AIRPFROM,
+                SO_CTYTO <span class="tk-kw">FOR</span> GS_PFLI-COUNTRYTO,
+                SO_CITYT <span class="tk-kw">FOR</span> GS_PFLI-CITYTO,
+                SO_AIRPT <span class="tk-kw">FOR</span> GS_PFLI-AIRPTO.</code></pre></div>
+<div class="code"><div class="cap">ZRVA1_G00_04_F01 · Subroutine</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          ZRVA1_G00_04_F01</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form SELECT_SCARR</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> SELECT_SCARR .
+
+<span class="tk-cmt">*  SELECT SINGLE *</span>
+<span class="tk-cmt">*    FROM SCARR</span>
+<span class="tk-cmt">*    INTO GS_CARR</span>
+<span class="tk-cmt">*   WHERE CARRID EQ PA_CAR.</span>
+
+  <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> ZCL_RVA1_G00_ROUTE=&gt;GET_CARRIER
+    <span class="tk-kw">EXPORTING</span>
+      IV_CARRID = PA_CAR           <span class="tk-cmt">" 찾을 항공사 ID</span>
+    <span class="tk-kw">IMPORTING</span>
+      ES_SCARR  = GS_CARR          <span class="tk-cmt">" 찾은 항공사 한 건</span>
+    <span class="tk-kw">EXCEPTIONS</span>
+      NOT_FOUND = <span class="tk-num">1</span>                <span class="tk-cmt">" 항공사를 찾지 못함</span>
+      <span class="tk-kw">OTHERS</span>    = <span class="tk-num">2</span>.
+
+  <span class="tk-kw">IF</span> SY-SUBRC <span class="tk-kw">EQ</span> <span class="tk-num">0</span>. <span class="tk-cmt">" 데이터를 찾음</span>
+
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F01,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CARRID.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F02,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CARRNAME.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F03,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CURRCODE.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F04,<span class="tk-str">&#x27;:&#x27;</span>, (<span class="tk-num">50</span>) GS_CARR-URL.
+
+  <span class="tk-kw">ELSE</span>. <span class="tk-cmt">" 데이터를 못찾음</span>
+
+    <span class="tk-kw">CLEAR</span> GS_CARR. <span class="tk-cmt">" [멘토 추가] 이전 실행에서 찾은 항공사가 남아 있지 않게</span>
+
+    <span class="tk-kw">WRITE</span> <span class="tk-str">&#x27;입력한 항공사(&#x27;</span>.
+    <span class="tk-kw">WRITE</span> PA_CAR.
+    <span class="tk-kw">WRITE</span> <span class="tk-str">&#x27;)를 찾을 수 없습니다.&#x27;</span>.
+
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form SELECT_SPFLI</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> SELECT_SPFLI .
+
+  <span class="tk-kw">CASE</span> PA_TYPE. <span class="tk-cmt">" 노선 구분</span>
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;D&#x27;</span>. <span class="tk-cmt">" Domestic</span>
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT    <span class="tk-cmt">" 도착 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">EQ</span> SPFLI~COUNTRYTO. <span class="tk-cmt">" 출발국가 = 도착국가</span>
+
+      GV_COUNT = SY-DBCNT.
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;I&#x27;</span>. <span class="tk-cmt">" International</span>
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT    <span class="tk-cmt">" 도착 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">NE</span> SPFLI~COUNTRYTO. <span class="tk-cmt">" 출발국가 &lt;&gt; 도착국가</span>
+
+      GV_COUNT = SY-DBCNT.
+
+    <span class="tk-kw">WHEN</span>  <span class="tk-kw">OTHERS</span>.
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT.   <span class="tk-cmt">" 도착 공항</span>
+
+      GV_COUNT = SY-DBCNT.
+
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form WRITE_HEADER</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> WRITE_HEADER .
+
+  <span class="tk-kw">SKIP</span>.
+
+<span class="tk-cmt">*  WRITE 노선목록.</span>
+
+<span class="tk-cmt">*  Header 출력</span>
+  <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) <span class="tk-str">&#x27;항공편&#x27;</span>,
+          (<span class="tk-num">20</span>) <span class="tk-str">&#x27;출발도시&#x27;</span>,
+          (<span class="tk-num">12</span>) <span class="tk-str">&#x27;출발&#x27;</span>,
+          (<span class="tk-num">20</span>) <span class="tk-str">&#x27;도착도시&#x27;</span>,
+          (<span class="tk-num">12</span>) <span class="tk-str">&#x27;도착&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;거리&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;단위&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;예약건수&#x27;</span>.
+  <span class="tk-kw">ULINE</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form WRITE_LINE</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> WRITE_LINE <span class="tk-kw">USING</span> PS_PFLI <span class="tk-kw">TYPE</span> SPFLI.
+
+<span class="tk-cmt">* 이 Subroutine 안에서 변수를 선언하면, (변수명이랑 관련없음)</span>
+<span class="tk-cmt">* 무조건 이 Subroutine 에서만 쓸 수 있다.</span>
+<span class="tk-cmt">* 우리가 이렇게 특정 범위 안에서만 쓸 수 있는 변수를</span>
+<span class="tk-cmt">* 로컬변수 ( 지역변수 )라고 부른다.</span>
+
+  <span class="tk-kw">DATA</span> LV_UNIT_TEXT  <span class="tk-kw">TYPE</span> C <span class="tk-kw">LENGTH</span> <span class="tk-num">10</span>.
+  <span class="tk-kw">DATA</span> LV_BOOK_COUNT <span class="tk-kw">TYPE</span> <span class="tk-kw">I</span>.
+
+
+  <span class="tk-kw">CASE</span> PS_PFLI-DISTID.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;KM&#x27;</span>.      LV_UNIT_TEXT = <span class="tk-str">&#x27;킬로미터&#x27;</span>.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;MI&#x27;</span>.      LV_UNIT_TEXT = <span class="tk-str">&#x27;마일&#x27;</span>.
+    <span class="tk-kw">WHEN</span> <span class="tk-kw">OTHERS</span>.    LV_UNIT_TEXT = PS_PFLI-DISTID.
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-cmt">* 기존에 시험을 위해 미리 만들어져 있는 메소드를 호출해서 원하는 결과를 받아와 화면에 출력한다.</span>
+  <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> ZCL_EXA1_BOOK=&gt;GET_BOOK_COUNT
+    <span class="tk-kw">EXPORTING</span>
+      IV_CARRID = PS_PFLI-CARRID    <span class="tk-cmt">" Airline Code</span>
+      IV_CONNID = PS_PFLI-CONNID    <span class="tk-cmt">" Flight Connection Number</span>
+    <span class="tk-kw">IMPORTING</span>
+      EV_COUNT  = LV_BOOK_COUNT.    <span class="tk-cmt">" 예약 건수</span>
+
+
+  <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) PS_PFLI-CONNID,      <span class="tk-cmt">" 항공편 번호</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYFROM,    <span class="tk-cmt">" 출발 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-DEPTIME,     <span class="tk-cmt">" 출발 시간</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYTO,      <span class="tk-cmt">" 도착 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-ARRTIME,     <span class="tk-cmt">" 도착 시간</span>
+          (<span class="tk-num">10</span>) PS_PFLI-DISTANCE,    <span class="tk-cmt">" 비행 거리</span>
+          (<span class="tk-num">10</span>) LV_UNIT_TEXT,        <span class="tk-cmt">" 비행 단위</span>
+<span class="tk-cmt">*         (06) PS_PFLI-DISTID.      " 비행 단위</span>
+          (<span class="tk-num">10</span>) LV_BOOK_COUNT.       <span class="tk-cmt">" 예약 건수</span>
+
+<span class="tk-kw">ENDFORM</span>.</code></pre></div>
+<div class="code"><div class="cap">Method GET_CARRIER (멘토 작성 예시)</div><button class="copy" type="button">복사</button><pre><code><span class="tk-kw">METHOD</span> GET_CARRIER.
+
+  <span class="tk-cmt">" Task 2의 SELECT SINGLE을 그대로 옮김</span>
+  <span class="tk-kw">SELECT</span> <span class="tk-kw">SINGLE</span> *
+    <span class="tk-kw">FROM</span> SCARR
+    <span class="tk-kw">INTO</span> ES_SCARR
+    <span class="tk-kw">WHERE</span> CARRID <span class="tk-kw">EQ</span> IV_CARRID.
+
+  <span class="tk-cmt">" 못 찾으면 Classic Exception으로 끝 → 부른 쪽 SY-SUBRC = 1</span>
+  <span class="tk-kw">IF</span> SY-SUBRC <span class="tk-kw">NE</span> <span class="tk-num">0</span>.
+    <span class="tk-kw">RAISE</span> NOT_FOUND.
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">ENDMETHOD</span>.</code></pre></div>
+</details>
+</section>
+<section id="q1">
+<h2><span class="lv">다시 풀기 1</span> 선택 화면과 이벤트 (Task 1) <span class="star">★☆☆</span></h2>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>Include를 나눠 만들고, 선택 화면과 이벤트 블록 채우기</b></span></div><div><span class="goal-k">연습</span><span><code>INCLUDE</code> 더블클릭으로 만들기 · <code>PARAMETERS</code> · <code>SELECT-OPTIONS … FOR</code> · <code>INITIALIZATION</code> · <code>AT SELECTION-SCREEN</code> + <code>MESSAGE E</code> · Selection Text</span></div></div>
+<div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>메인</dt><dd><code>YG<mark class="gno">##</mark>_MT2_04</code> · <code>INCLUDE</code> 3줄(_TOP, _SCR, _F01) → 더블클릭으로 만들기</dd><dt>_TOP</dt><dd><code>GS_PFLI TYPE SPFLI</code> (SELECT-OPTIONS의 FOR에 쓸 변수)</dd><dt>_SCR</dt><dd><code>PA_CAR</code>(SPFLI-CARRID), <code>PA_TYPE</code>(문자 1자리), <code>SO_CON</code> 외 SELECT-OPTIONS 7개</dd><dt>메인 이벤트</dt><dd><code>INITIALIZATION</code>: LH / D 초기값 · <code>AT SELECTION-SCREEN</code>: 항공사 ID가 비면 <code>ZEXA1_MSG</code>의 오류 메시지</dd><dt>Selection Text</dt><dd>9개 모두 <b>직접 입력</b> (Dictionary Ref. 체크하지 않음)</dd></dl></div>
+<h4>힌트</h4>
+<details class="help"><summary>힌트 1</summary><div class="help-b"><p>Include 순서는 <code>_TOP</code> → <code>_SCR</code> → <code>_F01</code>. <code>_SCR</code>이 <code>_TOP</code>의 변수를 쓰기 때문이에요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p><code>INITIALIZATION</code>은 선택 화면이 뜨기 <b>전에</b> 한 번 돌아요. 초기값은 여기서 넣어요. (<code>DEFAULT</code>를 써도 화면은 같지만, 문제는 이벤트 블록 연습이에요.)</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p><code>AT SELECTION-SCREEN</code>에서 <code>MESSAGE … TYPE E</code>(또는 <code>MESSAGE E015(…)</code>)가 나면 <code>START-OF-SELECTION</code>으로 넘어가지 않고 선택 화면에 머물러요.</p></div></details>
+<h4>확인할 것</h4>
+<ul class="check"><li><label><input type="checkbox"><span>첫 화면에 항공사 ID LH, 노선 구분 D가 들어가 있나요?</span></label></li><li><label><input type="checkbox"><span>변수 이름이 아니라 Selection Text 글자가 보이나요?</span></label></li><li><label><input type="checkbox"><span>항공사 ID를 지우고 실행하면 상태 표시줄에 오류 메시지가 나오고 화면에 머무나요?</span></label></li></ul>
+<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">_TOP</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          ZRVA1_G00_04_TOP</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-kw">DATA</span> GS_CARR <span class="tk-kw">TYPE</span> SCARR. <span class="tk-cmt">" DB Table SCARR 의 검색결과를 보관할 Structure 변수</span>
+<span class="tk-kw">DATA</span> GS_PFLI <span class="tk-kw">TYPE</span> SPFLI.
+<span class="tk-kw">DATA</span> GT_PFLI <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> SPFLI
+             <span class="tk-kw">WITH</span> <span class="tk-kw">NON-UNIQUE</span> <span class="tk-kw">KEY</span> CARRID
+                                 CONNID.
+<span class="tk-cmt">*             WITH EMPTY KEY.</span>
+<span class="tk-cmt">*             WITH DEFAULT KEY.</span>
+
+<span class="tk-kw">DATA</span> GV_COUNT     <span class="tk-kw">TYPE</span> <span class="tk-kw">I</span>.           <span class="tk-cmt">" 읽은 노선 수</span>
+<span class="tk-cmt">*DATA GV_UNIT_TEXT TYPE C LENGTH 10. " 단위명</span></code></pre></div><div class="code"><div class="cap">_SCR</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          ZRVA1_G00_04_SCR</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-kw">PARAMETERS</span> PA_CAR <span class="tk-kw">TYPE</span> SPFLI-CARRID.  <span class="tk-cmt">" 항공사 ID</span>
+<span class="tk-kw">PARAMETERS</span> PA_TYPE <span class="tk-kw">TYPE</span> C.            <span class="tk-cmt">" 노선 구분</span>
+
+<span class="tk-kw">SELECT-OPTIONS</span>: SO_CON   <span class="tk-kw">FOR</span> GS_PFLI-CONNID, <span class="tk-cmt">" FOR 뒤에는 항상 변수로 적어야 된다.</span>
+                SO_CTYFR <span class="tk-kw">FOR</span> GS_PFLI-COUNTRYFR,
+                SO_CITYF <span class="tk-kw">FOR</span> GS_PFLI-CITYFROM,
+                SO_AIRPF <span class="tk-kw">FOR</span> GS_PFLI-AIRPFROM,
+                SO_CTYTO <span class="tk-kw">FOR</span> GS_PFLI-COUNTRYTO,
+                SO_CITYT <span class="tk-kw">FOR</span> GS_PFLI-CITYTO,
+                SO_AIRPT <span class="tk-kw">FOR</span> GS_PFLI-AIRPTO.</code></pre></div><p>메인의 <code>INITIALIZATION</code>, <code>AT SELECTION-SCREEN</code>은 위 “Include 구조 읽는 법”의 메인 코드를 보세요.</p></div></details>
+</section>
+<section id="q2">
+<h2><span class="lv">다시 풀기 2</span> 조회와 출력을 FORM으로 (Task 2~5) <span class="star">★★☆</span></h2>
+<div class="goal"><div><span class="goal-k">목적</span><span><b><code>START-OF-SELECTION</code>은 순서만, 일은 <code>_F01</code>의 FORM이</b></span></div><div><span class="goal-k">연습</span><span><code>SELECT SINGLE</code> · <code>CASE</code>로 노선 구분별 <code>SELECT</code> (<code>SPFLI~COUNTRYTO</code> 비교) · <code>SY-DBCNT</code> · <code>WRITE_HEADER</code> / <code>WRITE_LINE USING</code> · 지역 변수</span></div></div>
+<div class="make"><div class="make-t"><span class="make-k">만들 FORM</span></div><dl><dt>SELECT_SCARR</dt><dd>SCARR 한 건 → 항공사 정보 4줄 출력. 못 찾으면 “입력한 항공사(ZZ)를 찾을 수 없습니다.” 출력 후 <b>중단</b></dd><dt>SELECT_SPFLI</dt><dd><code>PA_TYPE</code>가 D면 국내선(출발 국가 = 도착 국가), I면 국제선(다름), 그 밖에는 전체 · 끝나면 <code>GV_COUNT = SY-DBCNT</code></dd><dt>WRITE_HEADER</dt><dd>SKIP · 컬럼 제목 · ULINE</dd><dt>WRITE_LINE</dt><dd>노선 한 줄을 <code>USING</code>으로 받아 출력 · 거리 단위 KM → 킬로미터, MI → 마일 (<code>CASE</code>) · 전역 변수 쓰지 않기</dd><dt>메인</dt><dd>PERFORM 순서 · LOOP에서 <code>WRITE_LINE</code> · ULINE · “노선 n 건”</dd></dl></div>
+<h4>힌트</h4>
+<details class="help"><summary>힌트 1</summary><div class="help-b"><p>국내선·국제선은 WHERE 안에서 <b>두 칸을 직접 비교</b>해요. 구문법에서는 오른쪽 칸 앞에 테이블 이름을 붙여 <code>COUNTRYFR EQ SPFLI~COUNTRYTO</code>처럼 써요. 전부 읽고 IF로 골라 찍으면 부분 점수였어요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p><b>FORM 안의 <code>RETURN</code>은 그 FORM만 끝내요.</b> “못 찾으면 프로그램 중단”을 하려면 FORM이 끝난 뒤 메인(<code>START-OF-SELECTION</code>)에서 확인하고 <code>RETURN</code>해야 해요. 원본의 [멘토 추가] 두 줄을 보세요.</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p><code>WRITE_LINE</code>의 단위 변수는 FORM 안에서 <code>DATA LV_UNIT_TEXT</code>로 선언해요. 글자가 잘리지 않게 출력 폭(<code>(10)</code>)도 확인하세요. “킬로미”로 나오면 폭이 모자란 거예요.</p></div></details>
+<h4>확인할 것</h4>
+<ul class="check"><li><label><input type="checkbox"><span>LH로 실행하면 항공사 정보 4줄과 노선 목록, “노선 n 건”이 나오나요?</span></label></li><li><label><input type="checkbox"><span>ZZ로 실행하면 “찾을 수 없습니다”만 나오고 목록 머리글은 안 나오나요?</span></label></li><li><label><input type="checkbox"><span>LH + 노선 구분 D는 국내선만, I는 국제선만 나오나요?</span></label></li><li><label><input type="checkbox"><span>LH + 출발 도시 FRANKFURT처럼 SELECT-OPTIONS 조건이 먹나요?</span></label></li><li><label><input type="checkbox"><span>AA로 실행하면 단위가 “마일”로 나오나요?</span></label></li></ul>
+<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">_F01 · 강사님 코드</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          ZRVA1_G00_04_F01</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form SELECT_SCARR</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> SELECT_SCARR .
+
+<span class="tk-cmt">*  SELECT SINGLE *</span>
+<span class="tk-cmt">*    FROM SCARR</span>
+<span class="tk-cmt">*    INTO GS_CARR</span>
+<span class="tk-cmt">*   WHERE CARRID EQ PA_CAR.</span>
+
+  <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> ZCL_RVA1_G00_ROUTE=&gt;GET_CARRIER
+    <span class="tk-kw">EXPORTING</span>
+      IV_CARRID = PA_CAR           <span class="tk-cmt">" 찾을 항공사 ID</span>
+    <span class="tk-kw">IMPORTING</span>
+      ES_SCARR  = GS_CARR          <span class="tk-cmt">" 찾은 항공사 한 건</span>
+    <span class="tk-kw">EXCEPTIONS</span>
+      NOT_FOUND = <span class="tk-num">1</span>                <span class="tk-cmt">" 항공사를 찾지 못함</span>
+      <span class="tk-kw">OTHERS</span>    = <span class="tk-num">2</span>.
+
+  <span class="tk-kw">IF</span> SY-SUBRC <span class="tk-kw">EQ</span> <span class="tk-num">0</span>. <span class="tk-cmt">" 데이터를 찾음</span>
+
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F01,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CARRID.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F02,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CARRNAME.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F03,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CURRCODE.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F04,<span class="tk-str">&#x27;:&#x27;</span>, (<span class="tk-num">50</span>) GS_CARR-URL.
+
+  <span class="tk-kw">ELSE</span>. <span class="tk-cmt">" 데이터를 못찾음</span>
+
+    <span class="tk-kw">CLEAR</span> GS_CARR. <span class="tk-cmt">" [멘토 추가] 이전 실행에서 찾은 항공사가 남아 있지 않게</span>
+
+    <span class="tk-kw">WRITE</span> <span class="tk-str">&#x27;입력한 항공사(&#x27;</span>.
+    <span class="tk-kw">WRITE</span> PA_CAR.
+    <span class="tk-kw">WRITE</span> <span class="tk-str">&#x27;)를 찾을 수 없습니다.&#x27;</span>.
+
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form SELECT_SPFLI</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> SELECT_SPFLI .
+
+  <span class="tk-kw">CASE</span> PA_TYPE. <span class="tk-cmt">" 노선 구분</span>
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;D&#x27;</span>. <span class="tk-cmt">" Domestic</span>
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT    <span class="tk-cmt">" 도착 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">EQ</span> SPFLI~COUNTRYTO. <span class="tk-cmt">" 출발국가 = 도착국가</span>
+
+      GV_COUNT = SY-DBCNT.
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;I&#x27;</span>. <span class="tk-cmt">" International</span>
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT    <span class="tk-cmt">" 도착 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">NE</span> SPFLI~COUNTRYTO. <span class="tk-cmt">" 출발국가 &lt;&gt; 도착국가</span>
+
+      GV_COUNT = SY-DBCNT.
+
+    <span class="tk-kw">WHEN</span>  <span class="tk-kw">OTHERS</span>.
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT.   <span class="tk-cmt">" 도착 공항</span>
+
+      GV_COUNT = SY-DBCNT.
+
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form WRITE_HEADER</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> WRITE_HEADER .
+
+  <span class="tk-kw">SKIP</span>.
+
+<span class="tk-cmt">*  WRITE 노선목록.</span>
+
+<span class="tk-cmt">*  Header 출력</span>
+  <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) <span class="tk-str">&#x27;항공편&#x27;</span>,
+          (<span class="tk-num">20</span>) <span class="tk-str">&#x27;출발도시&#x27;</span>,
+          (<span class="tk-num">12</span>) <span class="tk-str">&#x27;출발&#x27;</span>,
+          (<span class="tk-num">20</span>) <span class="tk-str">&#x27;도착도시&#x27;</span>,
+          (<span class="tk-num">12</span>) <span class="tk-str">&#x27;도착&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;거리&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;단위&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;예약건수&#x27;</span>.
+  <span class="tk-kw">ULINE</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form WRITE_LINE</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> WRITE_LINE <span class="tk-kw">USING</span> PS_PFLI <span class="tk-kw">TYPE</span> SPFLI.
+
+<span class="tk-cmt">* 이 Subroutine 안에서 변수를 선언하면, (변수명이랑 관련없음)</span>
+<span class="tk-cmt">* 무조건 이 Subroutine 에서만 쓸 수 있다.</span>
+<span class="tk-cmt">* 우리가 이렇게 특정 범위 안에서만 쓸 수 있는 변수를</span>
+<span class="tk-cmt">* 로컬변수 ( 지역변수 )라고 부른다.</span>
+
+  <span class="tk-kw">DATA</span> LV_UNIT_TEXT  <span class="tk-kw">TYPE</span> C <span class="tk-kw">LENGTH</span> <span class="tk-num">10</span>.
+  <span class="tk-kw">DATA</span> LV_BOOK_COUNT <span class="tk-kw">TYPE</span> <span class="tk-kw">I</span>.
+
+
+  <span class="tk-kw">CASE</span> PS_PFLI-DISTID.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;KM&#x27;</span>.      LV_UNIT_TEXT = <span class="tk-str">&#x27;킬로미터&#x27;</span>.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;MI&#x27;</span>.      LV_UNIT_TEXT = <span class="tk-str">&#x27;마일&#x27;</span>.
+    <span class="tk-kw">WHEN</span> <span class="tk-kw">OTHERS</span>.    LV_UNIT_TEXT = PS_PFLI-DISTID.
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-cmt">* 기존에 시험을 위해 미리 만들어져 있는 메소드를 호출해서 원하는 결과를 받아와 화면에 출력한다.</span>
+  <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> ZCL_EXA1_BOOK=&gt;GET_BOOK_COUNT
+    <span class="tk-kw">EXPORTING</span>
+      IV_CARRID = PS_PFLI-CARRID    <span class="tk-cmt">" Airline Code</span>
+      IV_CONNID = PS_PFLI-CONNID    <span class="tk-cmt">" Flight Connection Number</span>
+    <span class="tk-kw">IMPORTING</span>
+      EV_COUNT  = LV_BOOK_COUNT.    <span class="tk-cmt">" 예약 건수</span>
+
+
+  <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) PS_PFLI-CONNID,      <span class="tk-cmt">" 항공편 번호</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYFROM,    <span class="tk-cmt">" 출발 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-DEPTIME,     <span class="tk-cmt">" 출발 시간</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYTO,      <span class="tk-cmt">" 도착 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-ARRTIME,     <span class="tk-cmt">" 도착 시간</span>
+          (<span class="tk-num">10</span>) PS_PFLI-DISTANCE,    <span class="tk-cmt">" 비행 거리</span>
+          (<span class="tk-num">10</span>) LV_UNIT_TEXT,        <span class="tk-cmt">" 비행 단위</span>
+<span class="tk-cmt">*         (06) PS_PFLI-DISTID.      " 비행 단위</span>
+          (<span class="tk-num">10</span>) LV_BOOK_COUNT.       <span class="tk-cmt">" 예약 건수</span>
+
+<span class="tk-kw">ENDFORM</span>.</code></pre></div><p><b>생각해 볼 것</b> <code>SELECT_SPFLI</code>의 SELECT 세 개는 마지막 줄만 다르고 나머지가 똑같아요. 조건 하나를 더하려면 세 군데를 다 고쳐야 하죠. 버그 고치기에서 이 점이 어떤 문제를 만드는지 보게 돼요.</p></div></details>
+</section>
+<section id="q3">
+<h2><span class="lv">다시 풀기 3</span> Global Class의 Static Method (Task 6) <span class="star">★★☆</span></h2>
+<div class="goal"><div><span class="goal-k">목적</span><span><b><code>SELECT SINGLE</code>을 Class Method로 옮기고 불러 쓰기</b></span></div><div><span class="goal-k">연습</span><span>SE80에서 Class 만들기 · Static Method · Importing/Exporting · Classic Exception <code>RAISE</code> · <code>CALL METHOD 클래스=>메소드</code> · 미리 만든 Method 불러 쓰기</span></div></div>
+<div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>Class</dt><dd><code>YCL_G<mark class="gno">##</mark>_MT2_ROUTE</code> (Public, Local Object)</dd><dt>Method</dt><dd><code>GET_CARRIER</code> · Static · Public</dd><dt>Parameter</dt><dd><code>IV_CARRID</code> Importing <code>S_CARR_ID</code> · <code>ES_SCARR</code> Exporting <code>SCARR</code></dd><dt>Exception</dt><dd><code>NOT_FOUND</code> (Exception Classes 체크하지 않음)</dd><dt>프로그램</dt><dd><code>SELECT_SCARR</code>의 <code>SELECT SINGLE</code>을 주석 처리하고 <code>CALL METHOD</code>로 바꾸기 · <code>WRITE_LINE</code>에서 <code>ZCL_EXA1_BOOK=>GET_BOOK_COUNT</code>로 예약 건수 붙이기</dd></dl></div>
+<h4>힌트</h4>
+<details class="help"><summary>힌트 1</summary><div class="help-b"><p>FM과 거의 같아요. FM의 Import/Export/Exception이 Method의 Importing/Exporting/Exception이 되고, 부를 때 <code>CALL FUNCTION</code> 대신 <code>CALL METHOD 클래스이름=>메소드이름</code>을 써요. Pattern 버튼의 ABAP Objects Patterns로 넣을 수 있어요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>Static Method는 객체를 만들지 않고 <code>=></code>로 바로 불러요. ALV에서 쓴 <code>GO_ALV->…</code>(객체의 Method)와 화살표 모양이 다른 이유예요.</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p>미리 만든 <code>GET_BOOK_COUNT</code>가 어떤 Parameter를 받는지는 SE24에서 Class를 열어 확인하세요. 남이 만든 걸 열어서 쓰는 법을 아는 게 실무에서 더 자주 필요해요.</p></div></details>
+<h4>확인할 것</h4>
+<ul class="check"><li><label><input type="checkbox"><span>Class Builder 테스트(F8)에서 IV_CARRID = LH를 넣으면 SCARR 한 건이 나오나요?</span></label></li><li><label><input type="checkbox"><span>ZZ를 넣으면 NOT_FOUND가 나오나요?</span></label></li><li><label><input type="checkbox"><span>프로그램 결과가 Method로 바꾸기 전과 같나요?</span></label></li><li><label><input type="checkbox"><span>노선 줄 맨 끝에 예약 건수가 나오나요?</span></label></li></ul>
+<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">GET_CARRIER</div><button class="copy" type="button">복사</button><pre><code><span class="tk-kw">METHOD</span> GET_CARRIER.
+
+  <span class="tk-cmt">" Task 2의 SELECT SINGLE을 그대로 옮김</span>
+  <span class="tk-kw">SELECT</span> <span class="tk-kw">SINGLE</span> *
+    <span class="tk-kw">FROM</span> SCARR
+    <span class="tk-kw">INTO</span> ES_SCARR
+    <span class="tk-kw">WHERE</span> CARRID <span class="tk-kw">EQ</span> IV_CARRID.
+
+  <span class="tk-cmt">" 못 찾으면 Classic Exception으로 끝 → 부른 쪽 SY-SUBRC = 1</span>
+  <span class="tk-kw">IF</span> SY-SUBRC <span class="tk-kw">NE</span> <span class="tk-num">0</span>.
+    <span class="tk-kw">RAISE</span> NOT_FOUND.
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">ENDMETHOD</span>.</code></pre></div><p>프로그램 쪽 호출은 원본 <code>_F01</code>의 <code>SELECT_SCARR</code>, <code>WRITE_LINE</code>을 보세요. Class 이름만 <code>YCL_G<mark class="gno">##</mark>_MT2_ROUTE</code>로 바꾸면 돼요.</p></div></details>
+</section>
+<section id="bug">
+<h2><span class="lv">버그 고치기</span> 고장 난 노선 안내 <span class="star">★★★</span></h2>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>Include로 나뉜 남의 코드에서 버그 찾아 고치기</b></span></div><div><span class="goal-k">연습</span><span>1단계: Include 순서 · 2단계: FORM 안 <code>RETURN</code>과 중단, WHERE 비교 방향, 복사한 SELECT의 빠진 조건, <code>SY-DBCNT</code></span></div></div>
+<h3 class="step">1단계 · 활성화되게 하기</h3>
+<div class="req"><div class="req-h"><b>요청서</b><span>개발팀 · 인수인계 받은 프로그램</span></div><div class="req-b">전임자가 만든 노선 안내 프로그램을 받았는데 <b>활성화가 안 돼요.</b> Include 네 개짜리인데 어디가 문제인지 모르겠어요.</div></div>
+<p>메인 <b>YG<mark class="gno">##</mark>_MT2_BUG</b>를 만들고, 아래 코드의 <code>INCLUDE</code> 줄을 더블클릭해서 Include 세 개를 만든 다음 각각 붙여넣으세요. 텍스트 기호 F01~F04도 만들어 두세요. 그다음 활성화해 보세요.</p>
+<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT2_BUG · 메인</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Report YG<mark class="gno">##</mark>_MT2_BUG</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; 항공사 노선 안내 (버그 고치기)</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">REPORT</span> YG<mark class="gno">##</mark>_MT2_BUG.
+
+<span class="tk-kw">INCLUDE</span> YG<mark class="gno">##</mark>_MT2_BUG_SCR. <span class="tk-cmt">" Selection Screen</span>
+<span class="tk-kw">INCLUDE</span> YG<mark class="gno">##</mark>_MT2_BUG_TOP. <span class="tk-cmt">" 전역변수</span>
+<span class="tk-kw">INCLUDE</span> YG<mark class="gno">##</mark>_MT2_BUG_F01. <span class="tk-cmt">" Subroutine</span>
+
+<span class="tk-kw">INITIALIZATION</span>.
+<span class="tk-cmt">* 프로그램 실행할 때 가장 먼저 딱 한번만 실행되는 이벤트 블록</span>
+<span class="tk-cmt">* Selection Screen 출력 전에 실행되기 때문에 초기값 설정에 적절하다.</span>
+  PA_CAR  = <span class="tk-str">&#x27;LH&#x27;</span>.
+  PA_TYPE = <span class="tk-str">&#x27;D&#x27;</span>.
+
+<span class="tk-kw">AT</span> <span class="tk-kw">SELECTION-SCREEN</span>.
+<span class="tk-cmt">* Selection Screen 에서 사용자가 Enter 또는 버튼 클릭 같은 Action이</span>
+<span class="tk-cmt">* 일어났을 때, 실행되는 이벤트 블록, 주로 입력값 or 권한 점검을 한다.</span>
+<span class="tk-cmt">* 실행버튼을 누르면 AT SELECTION-SCREEN 에서 오류메시지가 발생하지 않아야,</span>
+<span class="tk-cmt">* START-OF-SELECTION 으로 넘어가게 된다. 오류메시지 있으면 넘어가질 않는다.</span>
+  <span class="tk-kw">IF</span> PA_CAR <span class="tk-kw">IS</span> <span class="tk-kw">INITIAL</span>.
+    <span class="tk-kw">MESSAGE</span> E015(ZEXA1_MSG). <span class="tk-cmt">"항공사 ID를 입력하세요.</span>
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">START-OF-SELECTION</span>.
+<span class="tk-cmt">* Selection Screen 에서 실행버튼을 누르면 실행되는 이벤트 블록</span>
+  <span class="tk-kw">PERFORM</span> SELECT_SCARR.
+
+  <span class="tk-kw">PERFORM</span> SELECT_SPFLI.
+  <span class="tk-kw">PERFORM</span> WRITE_HEADER.
+
+  <span class="tk-kw">LOOP</span> <span class="tk-kw">AT</span> GT_PFLI <span class="tk-kw">INTO</span> GS_PFLI.
+    <span class="tk-kw">PERFORM</span> WRITE_LINE <span class="tk-kw">USING</span> GS_PFLI.
+  <span class="tk-kw">ENDLOOP</span>.
+
+  <span class="tk-kw">ULINE</span>.
+  <span class="tk-kw">WRITE</span>: / <span class="tk-str">&#x27;노선&#x27;</span>, GV_COUNT, <span class="tk-str">&#x27;건&#x27;</span>.</code></pre></div>
+<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT2_BUG_TOP</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          YG<mark class="gno">##</mark>_MT2_BUG_TOP</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-kw">DATA</span> GS_CARR <span class="tk-kw">TYPE</span> SCARR. <span class="tk-cmt">" DB Table SCARR 의 검색결과를 보관할 Structure 변수</span>
+<span class="tk-kw">DATA</span> GS_PFLI <span class="tk-kw">TYPE</span> SPFLI.
+<span class="tk-kw">DATA</span> GT_PFLI <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> SPFLI
+             <span class="tk-kw">WITH</span> <span class="tk-kw">NON-UNIQUE</span> <span class="tk-kw">KEY</span> CARRID
+                                 CONNID.
+<span class="tk-cmt">*             WITH EMPTY KEY.</span>
+<span class="tk-cmt">*             WITH DEFAULT KEY.</span>
+
+<span class="tk-kw">DATA</span> GV_COUNT     <span class="tk-kw">TYPE</span> <span class="tk-kw">I</span>.           <span class="tk-cmt">" 읽은 노선 수</span>
+<span class="tk-cmt">*DATA GV_UNIT_TEXT TYPE C LENGTH 10. " 단위명</span></code></pre></div>
+<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT2_BUG_SCR</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          YG<mark class="gno">##</mark>_MT2_BUG_SCR</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-kw">PARAMETERS</span> PA_CAR <span class="tk-kw">TYPE</span> SPFLI-CARRID.  <span class="tk-cmt">" 항공사 ID</span>
+<span class="tk-kw">PARAMETERS</span> PA_TYPE <span class="tk-kw">TYPE</span> C.            <span class="tk-cmt">" 노선 구분</span>
+
+<span class="tk-kw">SELECT-OPTIONS</span>: SO_CON   <span class="tk-kw">FOR</span> GS_PFLI-CONNID, <span class="tk-cmt">" FOR 뒤에는 항상 변수로 적어야 된다.</span>
+                SO_CTYFR <span class="tk-kw">FOR</span> GS_PFLI-COUNTRYFR,
+                SO_CITYF <span class="tk-kw">FOR</span> GS_PFLI-CITYFROM,
+                SO_AIRPF <span class="tk-kw">FOR</span> GS_PFLI-AIRPFROM,
+                SO_CTYTO <span class="tk-kw">FOR</span> GS_PFLI-COUNTRYTO,
+                SO_CITYT <span class="tk-kw">FOR</span> GS_PFLI-CITYTO,
+                SO_AIRPT <span class="tk-kw">FOR</span> GS_PFLI-AIRPTO.</code></pre></div>
+<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT2_BUG_F01</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          YG<mark class="gno">##</mark>_MT2_BUG_F01</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form SELECT_SCARR</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> SELECT_SCARR .
+
+  <span class="tk-kw">SELECT</span> <span class="tk-kw">SINGLE</span> *
+    <span class="tk-kw">FROM</span> SCARR
+    <span class="tk-kw">INTO</span> GS_CARR
+   <span class="tk-kw">WHERE</span> CARRID <span class="tk-kw">EQ</span> PA_CAR.
+
+  <span class="tk-kw">IF</span> SY-SUBRC <span class="tk-kw">EQ</span> <span class="tk-num">0</span>. <span class="tk-cmt">" 데이터를 찾음</span>
+
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F01,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CARRID.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F02,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CARRNAME.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F03,<span class="tk-str">&#x27;:&#x27;</span>,      GS_CARR-CURRCODE.
+    <span class="tk-kw">WRITE</span> : /(<span class="tk-num">10</span>) TEXT-F04,<span class="tk-str">&#x27;:&#x27;</span>, (<span class="tk-num">50</span>) GS_CARR-URL.
+
+  <span class="tk-kw">ELSE</span>. <span class="tk-cmt">" 데이터를 못찾음</span>
+
+    <span class="tk-kw">WRITE</span> <span class="tk-str">&#x27;입력한 항공사(&#x27;</span>.
+    <span class="tk-kw">WRITE</span> PA_CAR.
+    <span class="tk-kw">WRITE</span> <span class="tk-str">&#x27;)를 찾을 수 없습니다.&#x27;</span>.
+
+  <span class="tk-kw">ENDIF</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form SELECT_SPFLI</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> SELECT_SPFLI .
+
+  <span class="tk-kw">CASE</span> PA_TYPE. <span class="tk-cmt">" 노선 구분</span>
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;D&#x27;</span>. <span class="tk-cmt">" Domestic</span>
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT    <span class="tk-cmt">" 도착 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">NE</span> SPFLI~COUNTRYTO. <span class="tk-cmt">" 출발국가 &lt;&gt; 도착국가</span>
+
+      GV_COUNT = SY-DBCNT.
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;I&#x27;</span>. <span class="tk-cmt">" International</span>
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> CONNID    <span class="tk-kw">IN</span> SO_CON      <span class="tk-cmt">" 항공편 번호</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT    <span class="tk-cmt">" 도착 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">EQ</span> SPFLI~COUNTRYTO. <span class="tk-cmt">" 출발국가 = 도착국가</span>
+
+      GV_COUNT = SY-DBCNT.
+
+    <span class="tk-kw">WHEN</span>  <span class="tk-kw">OTHERS</span>.
+
+      <span class="tk-kw">SELECT</span> *
+        <span class="tk-kw">FROM</span> SPFLI
+
+        <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_PFLI            <span class="tk-cmt">" 검색결과</span>
+
+       <span class="tk-kw">WHERE</span> CARRID    <span class="tk-kw">EQ</span> PA_CAR      <span class="tk-cmt">" 항공사 ID</span>
+         <span class="tk-kw">AND</span> COUNTRYFR <span class="tk-kw">IN</span> SO_CTYFR    <span class="tk-cmt">" 출발 국가</span>
+         <span class="tk-kw">AND</span> CITYFROM  <span class="tk-kw">IN</span> SO_CITYF    <span class="tk-cmt">" 출발 도시</span>
+         <span class="tk-kw">AND</span> AIRPFROM  <span class="tk-kw">IN</span> SO_AIRPF    <span class="tk-cmt">" 출발 공항</span>
+         <span class="tk-kw">AND</span> COUNTRYTO <span class="tk-kw">IN</span> SO_CTYTO    <span class="tk-cmt">" 도착 국가</span>
+         <span class="tk-kw">AND</span> CITYTO    <span class="tk-kw">IN</span> SO_CITYT    <span class="tk-cmt">" 도착 도시</span>
+         <span class="tk-kw">AND</span> AIRPTO    <span class="tk-kw">IN</span> SO_AIRPT.   <span class="tk-cmt">" 도착 공항</span>
+
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form WRITE_HEADER</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> WRITE_HEADER .
+
+  <span class="tk-kw">SKIP</span>.
+
+<span class="tk-cmt">*  WRITE 노선목록.</span>
+
+<span class="tk-cmt">*  Header 출력</span>
+  <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) <span class="tk-str">&#x27;항공편&#x27;</span>,
+          (<span class="tk-num">20</span>) <span class="tk-str">&#x27;출발도시&#x27;</span>,
+          (<span class="tk-num">12</span>) <span class="tk-str">&#x27;출발&#x27;</span>,
+          (<span class="tk-num">20</span>) <span class="tk-str">&#x27;도착도시&#x27;</span>,
+          (<span class="tk-num">12</span>) <span class="tk-str">&#x27;도착&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;거리&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;단위&#x27;</span>,
+          (<span class="tk-num">10</span>) <span class="tk-str">&#x27;예약건수&#x27;</span>.
+  <span class="tk-kw">ULINE</span>.
+
+<span class="tk-kw">ENDFORM</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Form WRITE_LINE</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">FORM</span> WRITE_LINE <span class="tk-kw">USING</span> PS_PFLI <span class="tk-kw">TYPE</span> SPFLI.
+
+<span class="tk-cmt">* 이 Subroutine 안에서 변수를 선언하면, (변수명이랑 관련없음)</span>
+<span class="tk-cmt">* 무조건 이 Subroutine 에서만 쓸 수 있다.</span>
+<span class="tk-cmt">* 우리가 이렇게 특정 범위 안에서만 쓸 수 있는 변수를</span>
+<span class="tk-cmt">* 로컬변수 ( 지역변수 )라고 부른다.</span>
+
+  <span class="tk-kw">DATA</span> LV_UNIT_TEXT  <span class="tk-kw">TYPE</span> C <span class="tk-kw">LENGTH</span> <span class="tk-num">10</span>.
+  <span class="tk-kw">DATA</span> LV_BOOK_COUNT <span class="tk-kw">TYPE</span> <span class="tk-kw">I</span>.
+
+
+  <span class="tk-kw">CASE</span> PS_PFLI-DISTID.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;KM&#x27;</span>.      LV_UNIT_TEXT = <span class="tk-str">&#x27;킬로미터&#x27;</span>.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;MI&#x27;</span>.      LV_UNIT_TEXT = <span class="tk-str">&#x27;마일&#x27;</span>.
+    <span class="tk-kw">WHEN</span> <span class="tk-kw">OTHERS</span>.    LV_UNIT_TEXT = PS_PFLI-DISTID.
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-cmt">* 기존에 시험을 위해 미리 만들어져 있는 메소드를 호출해서 원하는 결과를 받아와 화면에 출력한다.</span>
+  <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> ZCL_EXA1_BOOK=&gt;GET_BOOK_COUNT
+    <span class="tk-kw">EXPORTING</span>
+      IV_CARRID = PS_PFLI-CARRID    <span class="tk-cmt">" Airline Code</span>
+      IV_CONNID = PS_PFLI-CONNID    <span class="tk-cmt">" Flight Connection Number</span>
+    <span class="tk-kw">IMPORTING</span>
+      EV_COUNT  = LV_BOOK_COUNT.    <span class="tk-cmt">" 예약 건수</span>
+
+
+  <span class="tk-kw">WRITE</span>: /(<span class="tk-num">08</span>) PS_PFLI-CONNID,      <span class="tk-cmt">" 항공편 번호</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYFROM,    <span class="tk-cmt">" 출발 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-DEPTIME,     <span class="tk-cmt">" 출발 시간</span>
+          (<span class="tk-num">20</span>) PS_PFLI-CITYTO,      <span class="tk-cmt">" 도착 도시</span>
+          (<span class="tk-num">12</span>) PS_PFLI-ARRTIME,     <span class="tk-cmt">" 도착 시간</span>
+          (<span class="tk-num">10</span>) PS_PFLI-DISTANCE,    <span class="tk-cmt">" 비행 거리</span>
+          (<span class="tk-num">10</span>) LV_UNIT_TEXT,        <span class="tk-cmt">" 비행 단위</span>
+<span class="tk-cmt">*         (06) PS_PFLI-DISTID.      " 비행 단위</span>
+          (<span class="tk-num">10</span>) LV_BOOK_COUNT.       <span class="tk-cmt">" 예약 건수</span>
+
+<span class="tk-kw">ENDFORM</span>.</code></pre></div>
+<h4>힌트</h4>
+<details class="help"><summary>힌트 1</summary><div class="help-b"><p>오류 메시지가 가리키는 Include와 줄 번호를 먼저 보세요. 그 줄에서 모른다고 하는 이름이 어느 Include에 선언돼 있나요?</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>메인 프로그램에서 Include가 끼워지는 <b>순서</b>를 확인하세요.</p></div></details>
+<details class="help ans"><summary>1단계 정답 보기</summary><div class="help-b"><div class="table-wrap"><table><tr><th>오류</th><th>원인</th><th>고치는 법</th></tr>
+<tr><td><code>GS_PFLI</code>를 모른다 (<code>_SCR</code>)</td><td><code>_SCR</code>이 <code>_TOP</code>보다 먼저 끼워져서, <code>SELECT-OPTIONS … FOR GS_PFLI-…</code>를 읽는 순간 <code>GS_PFLI</code>가 아직 선언되지 않았어요.</td><td>메인에서 <code>INCLUDE …_TOP.</code>을 <code>…_SCR.</code> 위로</td></tr></table></div></div></details>
+<label class="gate"><input type="checkbox" id="q5-gate"><span><b>1단계 해결</b> · 활성화되고 선택 화면이 나와요</span></label>
+<div id="q5-step2" hidden>
+<h3 class="step">2단계 · 쓰다 보니 생긴 문제들</h3>
+<div class="req"><div class="req-h"><b>요청서</b><span>운영 문의 · 현업 4건 접수</span></div><div class="req-b">이제 실행은 되는데, 써 보니 이상해요.<ol class="tickets"><li>“없는 항공사 <b>ZZ</b>를 넣으면 ‘찾을 수 없습니다’ 다음에 <b>목록 머리글과 노선 0 건까지</b> 나와요.” (LH로 한 번 실행한 뒤 ZZ로 해 보세요)</li><li>“노선 구분 <b>D(국내선)</b>를 넣었는데 <b>국제선만</b> 나와요. I는 반대로 국내선만 나와요.”</li><li>“노선 구분을 <b>비우면 항공편 NO 조건이 안 먹어요.</b> 400을 넣어도 전부 나와요.”</li><li>“노선 구분을 <b>비우면 ‘노선 n 건’ 숫자가 이상</b>해요. 목록 줄 수와 안 맞아요.”</li></ol></div></div>
+<p><b>1단계에서 고친 코드 그대로</b> 이어서 하세요. <b>디버거로 원인을 확인한 다음에</b> 고치는 게 규칙이에요.</p>
+<h4>힌트</h4>
+<details class="help"><summary>힌트 3</summary><div class="help-b"><p>문의 1: <code>SELECT_SCARR</code>가 못 찾았을 때 <code>GS_CARR</code>에는 무엇이 들어 있나요? 그리고 FORM이 끝난 뒤 메인은 그 사실을 알고 멈추나요? FORM 안에서 <code>RETURN</code>하면 FORM만 끝나요.</p></div></details><details class="help"><summary>힌트 4</summary><div class="help-b"><p>문의 2: <code>WHEN 'D'</code> 옆 주석(Domestic)과 실제 WHERE의 비교(<code>EQ</code>/<code>NE</code>)를 나란히 읽어 보세요.</p></div></details><details class="help"><summary>힌트 5</summary><div class="help-b"><p>문의 3·4: 세 SELECT를 나란히 놓고 한 줄씩 비교해 보세요. 복사해서 만든 코드는 한 군데만 빠지기 쉬워요. 4번은 <code>GV_COUNT</code>를 Watch에 걸고 따라가 보세요.</p></div></details>
+<details class="help ans"><summary>2단계 원인과 정답 보기</summary><div class="help-b"><div class="table-wrap"><table><tr><th>문의</th><th>원인</th><th>고치는 법</th></tr>
+<tr><td>1. ZZ인데 목록까지 나옴</td><td>못 찾아도 메인이 그대로 다음 PERFORM으로 넘어가요. 게다가 <code>SELECT SINGLE</code>이 실패하면 <code>GS_CARR</code>에 <b>이전 실행의 LH 값이 남아</b> 있어서, “비었는지”로 확인해도 안 걸려요.</td><td><code>SELECT_SCARR</code>의 ELSE에 <code>CLEAR GS_CARR.</code> + 메인에서 <code>IF GS_CARR IS INITIAL. RETURN. ENDIF.</code></td></tr><tr><td>2. D/I 반대</td><td>D에 <code>NE</code>, I에 <code>EQ</code>가 들어가 있어요. 주석과 코드가 달라요.</td><td>D는 <code>COUNTRYFR EQ SPFLI~COUNTRYTO</code>, I는 <code>NE</code></td></tr><tr><td>3. 항공편 조건 무시</td><td><code>WHEN OTHERS</code>의 SELECT에만 <code>AND CONNID IN SO_CON</code>이 빠져 있어요.</td><td>한 줄 추가</td></tr><tr><td>4. 건수 이상</td><td><code>WHEN OTHERS</code>에만 <code>GV_COUNT = SY-DBCNT.</code>가 빠져서, 이전 실행의 값이 그대로 남아요.</td><td>SELECT 바로 다음 줄에 추가</td></tr></table></div><p>3·4번은 같은 SELECT를 세 번 복사해 쓰다가 한 군데만 빠진 경우예요. 에러 없이 <b>조용히 틀린 결과</b>가 나와서 실무에서 가장 늦게 발견돼요. 1번은 전역 변수가 선택 화면으로 돌아가도 남아 있다는 걸 모르면 원인을 찾기 어려워요.</p></div></details>
+</div>
+</section>
+<section id="mentor">
+<h2>멘토용 메모</h2><ul>
+<li><b>1시간 반</b> Include 구조 읽기(15분) → 다시 풀기 1(15분) → 다시 풀기 2(25분) → 버그 고치기 1단계(10분) → 2단계 문의 1·2(15분), 마무리(10분). 다시 풀기 3은 숙제.</li>
+<li><b>2시간</b> 위에 다시 풀기 3(20분), 버그 2단계 문의 3·4(10분)를 더해요.</li>
+<li><b>Include 설명이 핵심</b> 리뷰 때 Include 구조를 다들 잘 못 따라왔을 거예요. 처음 15분은 강사님 코드를 화면에 띄워 놓고 “메인 → 이벤트 → PERFORM → F01의 FORM” 순서로 F5 디버깅을 한 번 같이 따라가 주세요. 실행 순서와 Include 순서가 다르다는 게 바로 보여요.</li>
+<li><b>[멘토 추가] 두 줄</b> 강사님 코드는 ZZ일 때 “찾을 수 없습니다” 뒤에 목록 머리글과 “노선 0 건”까지 나와요. 문제지 Task 2·3은 여기서 중단해야 해서, 원본에 두 줄을 더하고 표시해 뒀어요. 조원들에게도 “FORM 안 RETURN은 FORM만 끝난다”는 예로 설명하면 좋아요.</li>
+<li><b>미리 확인할 것</b> ① 메시지 <code>E015</code>가 맞는지, ② 버그 1단계에서 실제로 <code>GS_PFLI</code> 관련 오류가 나는지, ③ <code>ZCL_EXA1_BOOK=>GET_BOOK_COUNT</code>를 멘티 계정에서도 부를 수 있는지.</li>
+<li><b>리뷰 때 물어볼 것</b> “이 FORM은 언제 실행돼?”, “이 변수는 어느 Include에 있어?”, “FORM 안에서 RETURN하면 어디로 가?”</li>
+</ul></section>
 </main>
+<footer class="foot"><p>원본: SAP CODE ABAP1 평가시험 문제 4, 강사님 리뷰 코드(ZRVA1_G00_04). [멘토 추가] 표시 줄과 GET_CARRIER 소스, 버그 고치기 코드는 멘토링용으로 만든 예시예요.</p></footer>
+</div>
+<script>
+(function(){
+  var inp=document.getElementById('gno');
+  var marks=[].slice.call(document.querySelectorAll('mark.gno'));
+  function apply(){
+    var v=(inp.value||'').replace(/[^0-9A-Za-z]/g,'').toUpperCase();
+    marks.forEach(function(m){
+      var lower=m.closest('pre') && /[a-z]/.test((m.previousSibling&&m.previousSibling.textContent||'').slice(-3));
+      m.textContent=v? (lower? v.toLowerCase(): v) : '##';
+    });
+    try{localStorage.setItem('bc400-gno',v);}catch(e){}
+  }
+  try{inp.value=localStorage.getItem('bc400-gno')||'';}catch(e){}
+  inp.addEventListener('input',apply); apply();
+  var gate=document.getElementById('q5-gate'), step2=document.getElementById('q5-step2');
+  if(gate&&step2){
+    gate.addEventListener('change',function(){ step2.hidden=!gate.checked; if(gate.checked) step2.scrollIntoView({behavior:'smooth',block:'start'}); });
+    window.addEventListener('beforeprint',function(){ step2.hidden=false; });
+  }
+  var fold=document.querySelector('#orig > details.fold');
+  function openOrig(){ if(location.hash==='#orig') fold.open=true; }
+  openOrig(); window.addEventListener('hashchange',openOrig);
+  document.querySelectorAll('a[href="#orig"]').forEach(function(a){
+    a.addEventListener('click',function(){ fold.open=true; });
+  });
+  window.addEventListener('beforeprint',function(){ fold.open=true; });
+  document.querySelectorAll('.code .copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.parentNode.querySelector('pre').innerText;
+      var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1200);};
+      try{navigator.clipboard.writeText(t).then(done,function(){b.textContent='복사 안 됨';});}catch(e){b.textContent='복사 안 됨';}
+    });
+  });
+})();
+</script>
 <script src="weeks.js"></script>
+<button class="to-top" type="button" aria-label="맨 위로">▲ 맨 위로</button>
+<script>
+(function(){
+  document.querySelectorAll('details.fold, details.help.ans').forEach(function(d){
+    var wrap=document.createElement('div'); wrap.className='fold-end';
+    var b=document.createElement('button'); b.type='button'; b.textContent='▲ 접기';
+    b.addEventListener('click',function(){
+      d.open=false;
+      var s=d.querySelector('summary'); var y=s.getBoundingClientRect().top+window.pageYOffset-16;
+      window.scrollTo({top:y});
+    });
+    wrap.appendChild(b);
+    var host=d.querySelector(':scope > .help-b')||d; host.appendChild(wrap);
+  });
+  var t=document.querySelector('.to-top');
+  t.addEventListener('click',function(){ window.scrollTo({top:0}); });
+  function chk(){ t.classList.toggle('show', window.pageYOffset>900); }
+  window.addEventListener('scroll',chk,{passive:true}); chk();
+})();
+</script>
 </body>
 </html>
