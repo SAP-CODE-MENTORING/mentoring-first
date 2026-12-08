@@ -774,6 +774,8 @@ details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline
 #orig .lv,
 #rule .lv,
 #review .lv,
+#mp .lv,
+#hw .lv,
 #ex .lv { background: var(--note); }
 .star { font-size: 0.9rem; color: var(--warn); letter-spacing: 0.05em; margin-left: auto; }
 .req { margin: 1rem 0; border: 1.5px solid var(--quiz); border-radius: 12px; background: var(--paper); overflow: hidden; }
@@ -807,6 +809,9 @@ table.tel td { padding: 0.15rem 0.3rem; }
 .xref { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-color: var(--accent); cursor: pointer; border-radius: 3px; }
 .xref:hover { background: var(--accent-soft); }
 .xline { border-radius: 3px; transition: background 0.3s; }
+.xbox.on, .xblock.on { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cap .xback { float: right; margin: 0 4.2rem 0 0.5rem; }
+.box-t .xback { float: right; margin-left: 0.5rem; }
 .xline.on, .xref.on { background: color-mix(in srgb, var(--accent) 22%, transparent); outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .xback { margin-left: 0.8rem; font: 600 0.74rem var(--font-body); color: var(--accent); background: var(--paper); border: 1px solid var(--accent); border-radius: 999px; padding: 0.05rem 0.6rem; cursor: pointer; vertical-align: 1px; }
 .xback:hover { background: var(--accent-soft); }
@@ -848,6 +853,28 @@ table.tel td { padding: 0.15rem 0.3rem; }
 .lamp { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
 .lamp.g { background: #2e9d4c; } .lamp.y { background: #e8b416; } .lamp.r { background: #d43c32; }
 .sp-status { border-top: 1px solid var(--gui-frame); background: var(--gui-bar); padding: 0.3rem 0.7rem; font-size: 0.76rem; color: #2e7d32; font-weight: 600; }
+.shot { margin: 0.6rem 0 1rem; }
+.shot img { display: block; width: 100%; max-width: 54rem; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.shot figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+.smap { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 0.8rem; align-items: center; margin: 0.5rem 0; }
+@media (max-width: 760px) { .smap { grid-template-columns: 1fr; } }
+.snode { background: var(--gui-bg); border: 1px solid var(--gui-frame); border-radius: 8px; overflow: hidden; font-size: 0.8rem; }
+.snode-h { background: var(--gui-head); color: var(--gui-head-fg); font-weight: 600; padding: 0.35rem 0.7rem; }
+.snode-b { padding: 0.6rem 0.7rem; display: grid; gap: 0.45rem; }
+.sfield .in, .sfield .out { font-family: var(--font-code); font-size: 0.74rem; border: 1px solid var(--gui-frame); background: var(--gui-field); padding: 0.05rem 0.4rem; margin-left: 0.3rem; }
+.sfield .out { color: var(--muted); }
+.sbtns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.sb { background: var(--gui-bar); border: 1px solid var(--gui-frame); border-radius: 4px; padding: 0.1rem 0.6rem; font-weight: 600; }
+.sb code { font-size: 0.7rem; font-weight: 500; }
+.sinfo { font-size: 0.72rem; color: var(--muted); }
+.sarrows { display: grid; gap: 0.5rem; font-size: 0.76rem; text-align: center; }
+.sa { border-radius: 8px; padding: 0.35rem 0.6rem; border: 1px solid var(--line); background: var(--paper); }
+.sa.r { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.sa.l { color: var(--fg); }
+.sa.s { color: var(--muted); font-size: 0.72rem; }
+.must, .opt { display: inline-block; font-size: 0.72rem; font-weight: 700; border-radius: 999px; padding: 0.1rem 0.6rem; margin-left: 0.4rem; vertical-align: 2px; }
+.must { background: #d43c32; color: #fff; }
+.opt { background: var(--note-soft); color: var(--muted); border: 1px solid var(--line); }
 .loc { display: inline-block; font-size: 0.82rem; background: var(--note-soft); border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.55rem; margin: 0 0.3rem 0.3rem 0; }
 .loc .ln { color: var(--muted); }
 .sub { display: block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted); }
@@ -865,25 +892,33 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <header class="cover">
 <div class="eyebrow">ABAP1 평가시험 6번 · ALV · Screen · Include · 멘토링</div>
 <h1>3주차 · 좌석 현황 ALV 코드 리뷰</h1>
-<p class="lead">시험 6번 좌석 현황 ALV의 완성 코드를 <b>먼저 같이 읽고</b>(코드 리뷰), 요청서대로 고쳐 본 다음(변형 1~3), 마지막에 고장 난 프로그램을 디버거로 고쳐요. 코드는 지난주처럼 Include로 나눠 두었고, Screen 100의 PBO·PAI가 언제 도는지가 이번 주의 핵심이에요.</p>
+<p class="lead">시험 6번 좌석 현황 ALV의 완성 코드를 <b>먼저 같이 읽고</b>(코드 리뷰), 시험 7번 앞부분으로 <b>모듈풀 화면 이동</b>을 같이 만들어 본 다음, 마지막에 고장 난 프로그램을 디버거로 고쳐요. Screen의 PBO·PAI가 언제 돌고, 화면끼리 어떻게 오가는지가 이번 주의 핵심이에요.</p>
 <div class="cover-bar">
-<nav class="toc"><ol><li><a href="#rule">시작 전에 · 준비</a></li><li><a href="#orig">원본 코드</a></li><li><a href="#review">코드 리뷰</a></li><li><a href="#q1">변형 1 · 잔여율 컬럼</a></li><li><a href="#q2">변형 2 · 10석 이하만</a></li><li><a href="#q3">변형 3 · 정렬 버튼</a></li><li><a href="#bug">버그 고치기</a></li><li><a href="#mentor">멘토용 메모</a></li></ol></nav>
+<nav class="toc"><ol><li><a href="#rule">시작 전에 · 준비</a></li><li><a href="#orig">원본 코드</a></li><li><a href="#review">코드 리뷰</a></li><li><a href="#mp">모듈풀 맛보기</a></li><li><a href="#bug">버그 고치기</a></li><li><a href="#hw">숙제 · 변형 문제</a></li><li><a href="#mentor">멘토용 메모</a></li></ol></nav>
 <div class="no-box"><label for="gno">내 번호</label><input id="gno" maxlength="2" placeholder="##" autocomplete="off"><span class="muted small">코드 속 ## 이 바뀌어요</span></div>
 </div>
 </header>
 <main>
 <section id="rule">
 <h2><span class="lv">시작 전에</span> 이번 주 진행 방식과 준비</h2>
-<p>이번 주는 시험 6번 <b>비행일정 좌석 현황 ALV</b>를 다뤄요. 순서는 <b>① 코드 리뷰</b>로 완성 코드를 처음부터 끝까지 같이 읽고, <b>② 변형 문제</b>로 요청서대로 고쳐 본 다음, <b>③ 버그 고치기</b>로 마무리해요. 리뷰 코드는 지난주처럼 Include로 나누고, START-OF-SELECTION의 일도 FORM으로 나눠 둬서 메인 프로그램만 보면 흐름이 보이게 했어요.</p>
-<div class="box"><div class="box-t">⚠ 시험 오브젝트는 건드리지 않기</div><p><code>ZEXA1_G<mark class="gno">##</mark>_…</code>로 만든 시험 프로그램·Structure·Table Type은 시험이 끝난 뒤 고치면 그 문제가 무효예요. 오늘은 Structure와 Table Type을 <b>복사</b>해서 <code>YG<mark class="gno">##</mark>_MT3_…</code> 이름으로 쓰고, 그것만 고쳐요. Data Element와 Domain은 가져다 쓰기만 해요.</p></div>
+<p>이번 주는 시험 6번 <b>비행일정 좌석 현황 ALV</b>와 <b>화면 이동</b>을 다뤄요. 순서는 <b>① 코드 리뷰</b>로 6번 완성 코드를 처음부터 끝까지 같이 읽고, <b>② 모듈풀 맛보기</b>로 시험 7번 앞부분(Screen 100 ↔ 200)을 같이 만들어 본 다음, <b>③ 버그 고치기</b>로 마무리해요. 6번은 멘토링 시간에 코드 리뷰로만 보고, 직접 만드는 건 혼자 해 보기로 남겨 뒀어요. 버그 고치기는 같이 실습해요. 변형 문제는 맨 아래 숙제로 뒀어요. 리뷰 코드는 지난주처럼 Include로 나누고, START-OF-SELECTION의 일도 FORM으로 나눠 둬서 메인 프로그램만 보면 흐름이 보이게 했어요.</p>
+<div class="box"><div class="box-t">이번 주는 Dictionary부터 새로 만들어요</div><p>ALV에 보여 줄 한 줄의 모양을 Dictionary에 먼저 만들어요. <b>Domain → Data Element → Structure → Table Type</b> 순서로 이번 주 이름(<code>YG<mark class="gno">##</mark>_MT3_…</code>)으로 직접 만들고 시작해요. ALV 컬럼 제목이 어디서 오는지 알려면 꼭 필요한 부분이에요.</p></div>
 <div class="table-wrap"><table><tr><th>대상</th><th>이번 주 이름</th><th>비고</th></tr>
-<tr><td>프로그램 (리뷰·변형)</td><td><code>YG<mark class="gno">##</mark>_MT3_ALV</code> + Include 5개</td><td><code>_TOP</code> · <code>_SCR</code> · <code>_F01</code> · <code>_O01</code> · <code>_I01</code></td></tr><tr><td>Screen</td><td><code>YG<mark class="gno">##</mark>_MT3_ALV</code>의 <code>0100</code></td><td>Custom Control <code>CCON</code>, 뒤로 버튼 <code>BACK</code></td></tr><tr><td>Structure</td><td><code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code></td><td>시험 6번 Task 2의 <code>ZEXA1_G<mark class="gno">##</mark>_S_SEAT</code>를 복사</td></tr><tr><td>Table Type</td><td><code>YG<mark class="gno">##</mark>_MT3_T_SEAT</code></td><td><code>ZEXA1_G<mark class="gno">##</mark>_T_SEAT</code>를 복사하고 Line Type만 바꾸기</td></tr><tr><td>Data Element (변형 1)</td><td><code>YG<mark class="gno">##</mark>_MT_E_FREE_PCT</code></td><td>새로 만들기</td></tr><tr><td>프로그램 (버그 고치기)</td><td><code>YG<mark class="gno">##</mark>_MT3_BUG</code></td><td>Include 없이 한 프로그램</td></tr></table></div>
-<h3 class="step">준비 · 리뷰 코드를 내 이름으로 세팅하기 (멘토링 전에 해 오면 좋아요)</h3>
-<ol class="road"><li><b>준비 1</b>SE11 → Data Type <code>ZEXA1_G<mark class="gno">##</mark>_S_SEAT</code> → <b>Copy</b> → <code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code> (Local Object) → 활성화</li><li><b>준비 2</b>SE11 → <code>ZEXA1_G<mark class="gno">##</mark>_T_SEAT</code> → <b>Copy</b> → <code>YG<mark class="gno">##</mark>_MT3_T_SEAT</code> → Line Type을 <code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code>로 바꾸고 활성화</li><li><b>준비 3</b>SE38 → <code>YG<mark class="gno">##</mark>_MT3_ALV</code> 새로 만들기 (Executable, Local Object) → 아래 원본의 메인 코드 붙여넣기 → <code>INCLUDE</code> 줄 5개를 하나씩 <b>더블클릭</b>해서 만들고 각 Include 코드 붙여넣기</li><li><b>준비 4</b>메인의 <code>CALL SCREEN 100</code>의 <code>100</code>을 더블클릭해서 Screen 만들기 → Layout에 Custom Control <code>CCON</code>(화면 가득), Push Button “뒤로”(Function Code <code>BACK</code>) → Element List의 OK 칸에 <code>OK_CODE</code> → Flow Logic은 원본 코드 붙여넣기</li><li><b>준비 5</b>Selection Text 넣기 (아래 표) → <b>Ctrl+F3</b>에서 메인·Include·Screen을 <b>전부 체크</b>해서 한 번에 활성화 → 실행해서 시험 6번과 같은 ALV가 나오는지 확인</li></ol>
+<tr><td>Domain</td><td><code>YG<mark class="gno">##</mark>_MT3_RATIO</code></td><td>비율 (DEC 5,2)</td></tr><tr><td>Data Element 6개</td><td><code>YG<mark class="gno">##</mark>_MT3_TOT_MAX</code> 외</td><td>총 좌석 · 총 예약 · 총 잔여 · 비율 3개</td></tr><tr><td>Structure</td><td><code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code></td><td>ALV 한 줄 (Component 11개)</td></tr><tr><td>Table Type</td><td><code>YG<mark class="gno">##</mark>_MT3_T_SEAT</code></td><td>Line Type = <code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code></td></tr><tr><td>프로그램 (리뷰·변형)</td><td><code>YG<mark class="gno">##</mark>_MT3_ALV</code> + Include 5개</td><td><code>_TOP</code> · <code>_SCR</code> · <code>_F01</code> · <code>_O01</code> · <code>_I01</code></td></tr><tr><td>Screen</td><td><code>YG<mark class="gno">##</mark>_MT3_ALV</code>의 <code>0100</code></td><td>Custom Control <code>CCON</code>, 뒤로 버튼 <code>BACK</code></td></tr><tr><td>모듈풀 프로그램</td><td><code>SAPMYG<mark class="gno">##</mark>_MT3</code> + <code>MYG<mark class="gno">##</mark>_MT3TOP</code> · <code>O01</code> · <code>I01</code></td><td>Screen <code>0100</code> · <code>0200</code></td></tr><tr><td>Transaction</td><td><code>YG<mark class="gno">##</mark>_MT3</code></td><td>모듈풀 실행용</td></tr><tr><td>Data Element (숙제 변형 1)</td><td><code>YG<mark class="gno">##</mark>_MT3_FREE_PCT</code></td><td>숙제할 때 만들기</td></tr><tr><td>프로그램 (버그 고치기)</td><td><code>YG<mark class="gno">##</mark>_MT3_BUG</code></td><td>Include 없이 한 프로그램</td></tr></table></div>
+<h3 class="step">준비 1~3 · Dictionary 만들기 <span class="must">멘토링 전에 꼭 해 오기</span></h3>
+<p>버그 고치기 실습 프로그램이 이 Structure와 Table Type을 써요. 없으면 활성화가 안 되니 <b>멘토링 전에 꼭</b> 만들어 오세요. (20~30분)</p>
+<ol class="road"><li><b>준비 1</b>SE11 Domain <code>YG<mark class="gno">##</mark>_MT3_RATIO</code> 만들기 → 활성화 (아래 표 ①)</li><li><b>준비 2</b>SE11 Data Element 6개 만들기 → 각각 활성화 (아래 표 ②)</li><li><b>준비 3</b>SE11 Structure <code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code> → Table Type <code>YG<mark class="gno">##</mark>_MT3_T_SEAT</code> 만들기 → 활성화 (아래 표 ③ ④)</li></ol>
+<details class="help ans"><summary>Dictionary 만들 값 (준비 1~3)</summary><div class="help-b"><h4>① Domain</h4><div class="table-wrap"><table><tr><th>항목</th><th>값</th></tr>
+<tr><td>Domain</td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_RATIO</button></td></tr><tr><td>Short Description</td><td><button type="button" class="tcopy">[MT3] 비율 G<mark class="gno">##</mark></button></td></tr><tr><td>Data Type</td><td>DEC</td></tr><tr><td>No. Characters</td><td>5</td></tr><tr><td>Decimal Places</td><td>2</td></tr><tr><td>Sign</td><td>체크 안 함</td></tr></table></div><h4>② Data Element 6개</h4><p class="sub">Field Label은 Short · Medium · Long · Heading <b>네 칸 모두</b> 같은 글자로 넣어요. 이 글자가 ALV 컬럼 제목이 돼요. Domain 칸이 “SEATSMAX의 Domain”, “SEATSOCC의 Domain”인 것은 새로 만들지 말고, SE11에서 테이블 <code>SFLIGHT</code>를 열고 <code>SEATSMAX</code>(총 좌석·총 잔여용), <code>SEATSOCC</code>(총 예약용)의 Data Element를 더블클릭해서 나오는 SAP 표준 Domain 이름을 그대로 넣으세요. 둘이 같은 Domain이어도 괜찮아요.</p><div class="table-wrap"><table><tr><th>Data Element</th><th>Short Description</th><th>Domain</th><th>Field Label</th></tr>
+<tr><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_TOT_MAX</button></td><td><button type="button" class="tcopy">[MT3] 총 좌석 G<mark class="gno">##</mark></button></td><td>SEATSMAX의 Domain</td><td><button type="button" class="tcopy">Max Seats</button></td></tr><tr><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_TOT_OCC</button></td><td><button type="button" class="tcopy">[MT3] 총 예약 G<mark class="gno">##</mark></button></td><td>SEATSOCC의 Domain</td><td><button type="button" class="tcopy">Occ. Seats</button></td></tr><tr><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_TOT_FREE</button></td><td><button type="button" class="tcopy">[MT3] 총 잔여 G<mark class="gno">##</mark></button></td><td>SEATSMAX의 Domain</td><td><button type="button" class="tcopy">Free Seats</button></td></tr><tr><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_RATIO_Y</button></td><td><button type="button" class="tcopy">[MT3] 이코노미 비율 G<mark class="gno">##</mark></button></td><td><code>YG<mark class="gno">##</mark>_MT3_RATIO</code></td><td><button type="button" class="tcopy">Economy %</button></td></tr><tr><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_RATIO_C</button></td><td><button type="button" class="tcopy">[MT3] 비즈니스 비율 G<mark class="gno">##</mark></button></td><td><code>YG<mark class="gno">##</mark>_MT3_RATIO</code></td><td><button type="button" class="tcopy">Business %</button></td></tr><tr><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_RATIO_F</button></td><td><button type="button" class="tcopy">[MT3] 퍼스트 비율 G<mark class="gno">##</mark></button></td><td><code>YG<mark class="gno">##</mark>_MT3_RATIO</code></td><td><button type="button" class="tcopy">First %</button></td></tr></table></div><p class="sub">비율 Data Element를 하나만 만들면 ALV 비율 컬럼 제목 세 개가 다 같아져서 세 개로 나눠요.</p><h4>③ Structure <code>YG##_MT3_S_SEAT</code> (Short Description: [MT3] 좌석 현황 Structure G##)</h4><p class="sub">Component 이름은 표와 똑같이 써요. 프로그램이 이 이름으로 값을 채워요.</p><div class="table-wrap"><table><tr><th></th><th>Component</th><th>Component Type</th></tr>
+<tr><td>1</td><td><button type="button" class="tcopy">ICON</button></td><td><button type="button" class="tcopy">ICON_D</button></td></tr><tr><td>2</td><td><button type="button" class="tcopy">CARRID</button></td><td><button type="button" class="tcopy">S_CARR_ID</button></td></tr><tr><td>3</td><td><button type="button" class="tcopy">CARRNAME</button></td><td><button type="button" class="tcopy">S_CARRNAME</button></td></tr><tr><td>4</td><td><button type="button" class="tcopy">CONNID</button></td><td><button type="button" class="tcopy">S_CONN_ID</button></td></tr><tr><td>5</td><td><button type="button" class="tcopy">FLDATE</button></td><td><button type="button" class="tcopy">S_DATE</button></td></tr><tr><td>6</td><td><button type="button" class="tcopy">TOT_MAX</button></td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_TOT_MAX</button></td></tr><tr><td>7</td><td><button type="button" class="tcopy">TOT_OCC</button></td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_TOT_OCC</button></td></tr><tr><td>8</td><td><button type="button" class="tcopy">TOT_FREE</button></td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_TOT_FREE</button></td></tr><tr><td>9</td><td><button type="button" class="tcopy">RATIO_Y</button></td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_RATIO_Y</button></td></tr><tr><td>10</td><td><button type="button" class="tcopy">RATIO_C</button></td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_RATIO_C</button></td></tr><tr><td>11</td><td><button type="button" class="tcopy">RATIO_F</button></td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_RATIO_F</button></td></tr></table></div><p class="sub">Structure를 활성화할 때 Enhancement Category 경고가 나오면 메뉴 Extras → Enhancement Category에서 <b>Can Be Enhanced (Deep)</b>을 고르고 다시 활성화해요.</p><h4>④ Table Type</h4><div class="table-wrap"><table><tr><th>항목</th><th>값</th></tr>
+<tr><td>Table Type</td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_T_SEAT</button></td></tr><tr><td>Short Description</td><td><button type="button" class="tcopy">[MT3] 좌석 현황 Table Type G<mark class="gno">##</mark></button></td></tr><tr><td>Line Type</td><td><button type="button" class="tcopy">YG<mark class="gno">##</mark>_MT3_S_SEAT</button></td></tr></table></div><p class="sub">칸을 누르면 글자가 복사돼요. <code>##</code>은 본인 번호로 바꿔서 붙여넣으세요.</p></div></details>
+<h3 class="step">준비 4~6 · 6번 프로그램 직접 띄워 보기 <span class="opt">혼자 해 보기 · 선택</span></h3>
+<p>멘토링 시간에는 코드 리뷰로만 봐요. 리뷰한 코드가 실제로 어떻게 도는지 직접 띄워 보고 싶으면 아래대로 해 보세요.</p>
+<ol class="road"><li><b>준비 4</b>SE38 → <code>YG<mark class="gno">##</mark>_MT3_ALV</code> 새로 만들기 (Executable, Local Object) → 아래 원본의 메인 코드 붙여넣기 → <code>INCLUDE</code> 줄 5개를 하나씩 <b>더블클릭</b>해서 만들고 각 Include 코드 붙여넣기</li><li><b>준비 5</b>메인의 <code>CALL SCREEN 100</code>의 <code>100</code>을 더블클릭해서 Screen 만들기 → Layout에 Custom Control <code>CCON</code>(화면 가득), Push Button “뒤로”(Function Code <code>BACK</code>) → Element List의 OK 칸에 <code>OK_CODE</code> → Flow Logic은 원본 코드 붙여넣기 (아래 그림)</li><li><b>준비 6</b>Selection Text 넣기 (아래 표) → <b>Ctrl+F3</b>에서 메인·Include·Screen을 <b>전부 체크</b>해서 한 번에 활성화 → 실행해서 ALV가 나오는지 확인</li></ol>
 <h4>Screen 100 예상 모습</h4><p class="sub">시험 6번 문제지와 리뷰 코드를 보고 그린 예상 그림이에요. 위치와 크기는 달라도 되고, ①②③의 <b>이름</b>만 정확히 맞으면 돼요.</p><div class="sp-pair"><div class="sp"><div class="sp-head">Screen Painter · Layout · <b>YG<mark class="gno">##</mark>_MT3_ALV</b> Screen <b>0100</b></div><div class="sp-canvas"><div class="sp-btn">뒤로<span class="sp-tag t1">①</span></div><div class="sp-cc"><span class="sp-cc-l">CCON</span><span class="sp-tag t2">②</span><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i></div></div><div class="sp-el">Element List · 맨 아래 <b>OK</b> 줄 Name: <span class="sp-ok">OK_CODE</span><span class="sp-tag t3">③</span></div></div><div class="sp run"><div class="sp-head">실행하면 · 좌석 현황 ALV <span class="muted">(예시 데이터)</span></div><div class="run-body"><div class="sp-btn static">뒤로</div><div class="alv"><div class="alv-tb"><span></span><span></span><span></span><span></span><span></span></div><div class="alv-wrap"><table class="alv-t"><tr><th></th><th>ID</th><th>Airline</th><th>Flight No.</th><th>Date</th><th>Max Seats</th><th>Occ. Seats</th><th>Free Seats</th><th>Economy %</th><th>Business %</th><th>First %</th></tr><tr><td><i class="lamp y"></i></td><td>LH</td><td>Lufthansa</td><td>0400</td><td>2026.12.10</td><td class="n">382</td><td class="n">366</td><td class="n">16</td><td class="n">87.43</td><td class="n">7.65</td><td class="n">4.92</td></tr><tr><td><i class="lamp g"></i></td><td>LH</td><td>Lufthansa</td><td>0400</td><td>2026.12.17</td><td class="n">382</td><td class="n">155</td><td class="n">227</td><td class="n">90.32</td><td class="n">7.74</td><td class="n">1.94</td></tr><tr><td><i class="lamp r"></i></td><td>LH</td><td>Lufthansa</td><td>0402</td><td>2026.12.12</td><td class="n">312</td><td class="n">307</td><td class="n">5</td><td class="n">89.58</td><td class="n">7.17</td><td class="n">3.26</td></tr><tr><td><i class="lamp g"></i></td><td>LH</td><td>Lufthansa</td><td>0402</td><td>2026.12.19</td><td class="n">312</td><td class="n">0</td><td class="n">312</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td></tr></table></div></div></div><div class="sp-status">✔ 4건의 항공편을 찾았습니다.</div></div></div><div class="table-wrap"><table><tr><th></th><th>요소</th><th>이름 · 속성</th><th>어디서 쓰나</th></tr>
 <tr><td>①</td><td>Push Button</td><td>Name <code>BTN_BACK</code> · Text <code>뒤로</code> · <b>Function Code <code>BACK</code></b></td><td>누르면 PAI → <code>ok_code</code>에 <code>BACK</code>이 들어옴 (<code>_I01</code>)</td></tr><tr><td>②</td><td>Custom Control</td><td>Name <b><code>CCON</code></b> · 화면 대부분을 차지하게 크게 (Resizing 세로·가로 체크하면 창 크기에 맞춰 늘어나요)</td><td><code>container_name = 'CCON'</code> (<code>_O01</code>) · 이름이 다르면 빈 화면</td></tr><tr><td>③</td><td>OK 필드</td><td>Element List 맨 아래 <b>OK</b> 줄의 이름 칸에 <code>OK_CODE</code></td><td>프로그램의 <code>DATA ok_code TYPE sy-ucomm</code>과 이름이 같아야 값이 들어와요 (<code>_TOP</code>)</td></tr></table></div><p class="sub">컬럼 제목은 Structure의 Data Element Field Label에서 와요. 위 제목은 시험 6번 표의 Label과 표준 Data Element를 보고 예상한 거라, 실제 화면과 조금 다를 수 있어요.</p>
 <div class="tel-box"><div class="tel-t">Selection Texts <span>칸을 누르면 그 글자가 복사돼요</span></div><div class="table-wrap"><table class="tel"><tr><th>Name</th><th>Text</th><th>Dictionary Ref.</th></tr><tr><td>PA_CHK</td><td><button type="button" class="tcopy">잔여석 있는 항공편만</button></td><td>체크 안 함</td></tr><tr><td>SO_CAR</td><td class="muted">(자동)</td><td><b>체크</b></td></tr><tr><td>SO_CON</td><td class="muted">(자동)</td><td><b>체크</b></td></tr><tr><td>SO_FDT</td><td class="muted">(자동)</td><td><b>체크</b></td></tr></table></div></div>
-<div class="box"><div class="box-t">시험 6번 Task 1·2를 못 했다면</div><p>복사할 Structure가 없으니, 시험 6번 문제지의 표대로 Domain → Data Element 6개 → Structure → Table Type을 만들되 이름만 <code>ZEXA1_G<mark class="gno">##</mark>_</code> 대신 <code>YG<mark class="gno">##</mark>_MT3_</code>로 바꿔서 만들어 오세요. (Domain <code>YG<mark class="gno">##</mark>_MT3_RATIO</code>, Data Element <code>YG<mark class="gno">##</mark>_MT3_TOT_MAX</code> …)</p></div>
 </section>
 <section id="orig">
 <details class="fold">
@@ -897,11 +932,11 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-kw">REPORT</span> yg&#35;&#35;_mt3_alv.</span>
 <span class="cl"></span>
-<span class="cl"><span class="tk-kw">INCLUDE</span> yg&#35;&#35;_mt3_alv_top. <span class="tk-cmt">" 전역 변수 · 타입</span></span>
-<span class="cl"><span class="tk-kw">INCLUDE</span> yg&#35;&#35;_mt3_alv_scr. <span class="tk-cmt">" Selection Screen</span></span>
-<span class="cl"><span class="tk-kw">INCLUDE</span> yg&#35;&#35;_mt3_alv_f01. <span class="tk-cmt">" Subroutine (FORM)</span></span>
-<span class="cl"><span class="tk-kw">INCLUDE</span> yg&#35;&#35;_mt3_alv_o01. <span class="tk-cmt">" PBO Module (Screen 100)</span></span>
-<span class="cl"><span class="tk-kw">INCLUDE</span> yg&#35;&#35;_mt3_alv_i01. <span class="tk-cmt">" PAI Module (Screen 100)</span></span>
+<span class="cl"><span class="tk-kw">INCLUDE</span> <a href="#xr-inctop-to" class="xref" id="xr-inctop-from" data-xref="inctop" title="누르면 이 Include 코드로 이동">yg&#35;&#35;_mt3_alv_top</a>. <span class="tk-cmt">" 전역 변수 · 타입</span></span>
+<span class="cl"><span class="tk-kw">INCLUDE</span> <a href="#xr-incscr-to" class="xref" id="xr-incscr-from" data-xref="incscr" title="누르면 이 Include 코드로 이동">yg&#35;&#35;_mt3_alv_scr</a>. <span class="tk-cmt">" Selection Screen</span></span>
+<span class="cl"><span class="tk-kw">INCLUDE</span> <a href="#xr-incf01-to" class="xref" id="xr-incf01-from" data-xref="incf01" title="누르면 이 Include 코드로 이동">yg&#35;&#35;_mt3_alv_f01</a>. <span class="tk-cmt">" Subroutine (FORM)</span></span>
+<span class="cl"><span class="tk-kw">INCLUDE</span> <a href="#xr-inco01-to" class="xref" id="xr-inco01-from" data-xref="inco01" title="누르면 이 Include 코드로 이동">yg&#35;&#35;_mt3_alv_o01</a>. <span class="tk-cmt">" PBO Module (Screen 100)</span></span>
+<span class="cl"><span class="tk-kw">INCLUDE</span> <a href="#xr-inci01-to" class="xref" id="xr-inci01-from" data-xref="inci01" title="누르면 이 Include 코드로 이동">yg&#35;&#35;_mt3_alv_i01</a>. <span class="tk-cmt">" PAI Module (Screen 100)</span></span>
 <span class="cl"></span>
 <span class="cl"></span>
 <span class="cl"><span class="tk-cmt">*--------------------------------------------------------------------*</span></span>
@@ -932,7 +967,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl"><span class="tk-cmt">* 5. ALV에 출력할 데이터 건수 저장.</span></span>
 <span class="cl"><span class="tk-cmt">* SELECT문으로 조회한 건수가 아닌,</span></span>
 <span class="cl"><span class="tk-cmt">* 출력용 Internal Table에 담긴 데이터 건수를 저장한다.</span></span>
-<span class="cl">  <span class="tk-kw">DESCRIBE</span> <span class="tk-kw">TABLE</span> <span class="xuse" data-v="gt_seat">gt_seat</span> <span class="tk-kw">LINES</span> <span class="xuse" data-v="gv_cnt">gv_cnt</span>.</span>
+<span class="cl">  <a href="#xr-desc-to" class="xref" id="xr-desc-from" data-xref="desc" title="누르면 DESCRIBE TABLE 설명으로 이동"><span class="tk-kw">DESCRIBE</span></a> <span class="tk-kw">TABLE</span> <span class="xuse" data-v="gt_seat">gt_seat</span> <span class="tk-kw">LINES</span> <span class="xuse" data-v="gv_cnt">gv_cnt</span>.</span>
 <span class="cl"></span>
 <span class="cl"></span>
 <span class="cl"><span class="tk-cmt">* 6. 건수 메시지 출력.</span></span>
@@ -944,7 +979,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl"></span>
 <span class="cl"><span class="tk-cmt">* 7. ALV Grid가 존재하는 Screen 100 호출.</span></span>
 <span class="cl">  <span class="tk-kw">CALL</span> <span class="tk-kw">SCREEN</span> <span class="tk-num">100</span>.</span></code></pre></div>
-<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT3_ALV_TOP · 전역 변수 · 타입</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
+<div id="xr-inctop-to" class="xblock code"><div class="cap"><button type="button" class="xback" data-xref="inctop" hidden>↩ 원래 위치로</button>YG<mark class="gno">##</mark>_MT3_ALV_TOP · 전역 변수 · 타입</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; Include          YG&#35;&#35;_MT3_ALV_TOP</span></span>
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; 전역 변수 · 타입 (SELECT-OPTIONS가 쓰는 변수도 여기)</span></span>
@@ -1011,7 +1046,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl"></span>
 <span class="cl"><span class="tk-cmt">* ALV의 출력 형태를 설정하기 위한 Structure 변수 선언.</span></span>
 <span class="cl"><span class="tk-kw">DATA</span> <a href="#" class="xvar" data-v="gs_layout" title="누르면 이 변수를 쓰는 곳으로 이동">gs_layout</a> <span class="tk-kw">TYPE</span> lvc_s_layo.</span></code></pre></div>
-<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT3_ALV_SCR · Selection Screen</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
+<div id="xr-incscr-to" class="xblock code"><div class="cap"><button type="button" class="xback" data-xref="incscr" hidden>↩ 원래 위치로</button>YG<mark class="gno">##</mark>_MT3_ALV_SCR · Selection Screen</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; Include          YG&#35;&#35;_MT3_ALV_SCR</span></span>
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; Selection Screen</span></span>
@@ -1024,7 +1059,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl"></span>
 <span class="cl"><span class="tk-cmt">* 잔여 좌석이 있는 항공편만 출력하기 위한 Checkbox 선언.</span></span>
 <span class="cl"><span class="tk-kw">PARAMETERS</span> pa_chk <span class="tk-kw">AS</span> <span class="tk-kw">CHECKBOX</span>.</span></code></pre></div>
-<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT3_ALV_F01 · Subroutine</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
+<div id="xr-incf01-to" class="xblock code"><div class="cap"><button type="button" class="xback" data-xref="incf01" hidden>↩ 원래 위치로</button>YG<mark class="gno">##</mark>_MT3_ALV_F01 · Subroutine</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; Include          YG&#35;&#35;_MT3_ALV_F01</span></span>
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; Subroutine</span></span>
@@ -1201,7 +1236,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl">  <span class="tk-kw">ENDIF</span>.</span>
 <span class="cl"></span>
 <span class="cl"><span class="tk-kw">ENDFORM</span>.</span></code></pre></div>
-<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT3_ALV_O01 · PBO Module</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
+<div id="xr-inco01-to" class="xblock code"><div class="cap"><button type="button" class="xback" data-xref="inco01" hidden>↩ 원래 위치로</button>YG<mark class="gno">##</mark>_MT3_ALV_O01 · PBO Module</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; Include          YG&#35;&#35;_MT3_ALV_O01</span></span>
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; PBO Module</span></span>
@@ -1250,7 +1285,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl">  <span class="tk-kw">ENDIF</span>.</span>
 <span class="cl"></span>
 <span class="cl"><span class="tk-kw">ENDMODULE</span>.</span></code></pre></div>
-<div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT3_ALV_I01 · PAI Module</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
+<div id="xr-inci01-to" class="xblock code"><div class="cap"><button type="button" class="xback" data-xref="inci01" hidden>↩ 원래 위치로</button>YG<mark class="gno">##</mark>_MT3_ALV_I01 · PAI Module</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; Include          YG&#35;&#35;_MT3_ALV_I01</span></span>
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; PAI Module</span></span>
@@ -1320,104 +1355,171 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <h3 class="step">리뷰 5 · 건수 메시지</h3>
 <p><span class="loc"><b>메인</b> · DESCRIBE TABLE · MESSAGE · <span class="ln">43~48줄</span></span></p>
 <ul><li><code>sy-dbcnt</code>는 SELECT로 <b>읽은</b> 줄 수, <code>DESCRIBE TABLE gt_seat LINES</code>는 ALV에 <b>보여 줄</b> 줄 수예요. Checkbox로 건너뛴 줄이 있으면 둘이 달라요.</li><li>메시지는 <code>S</code>(상태 표시줄)라서 <code>CALL SCREEN 100</code> 다음 화면 아래에 보여요.</li></ul>
-<div class="box"><div class="box-t">처음 보는 구문 · DESCRIBE TABLE … LINES</div><p><code>DESCRIBE TABLE gt_seat LINES gv_cnt.</code>는 Internal Table <code>gt_seat</code>에 <b>지금 몇 줄이 들어 있는지</b> 세서 <code>gv_cnt</code>(<code>TYPE i</code>)에 넣어요. 테이블 내용은 바뀌지 않고 줄 수만 알려 줘요.</p><div class="table-wrap"><table><tr><th></th><th>세는 것</th><th>값이 정해지는 때</th></tr><tr><td><code>sy-dbcnt</code></td><td>SELECT로 DB에서 <b>읽은</b> 줄 수</td><td>SELECT 직후 · 다음 SELECT를 하면 바뀜</td></tr><tr><td><code>DESCRIBE TABLE … LINES</code></td><td>Internal Table에 <b>지금 들어 있는</b> 줄 수</td><td>이 줄을 실행하는 순간</td></tr></table></div><p>그래서 <code>make_seat_data</code>가 끝난 <b>뒤에</b> 세야 Checkbox로 건너뛴 줄이 빠진, ALV에 보이는 줄 수가 나와요. 같은 일을 배운 문법으로 하면 LOOP 전에 <code>CLEAR gv_cnt</code>, <code>APPEND</code> 바로 다음에 <code>gv_cnt = gv_cnt + 1.</code>로 한 줄씩 세면 돼요. 결과는 같아요.</p><p class="sub">참고: 신문법에서는 <code>gv_cnt = lines( gt_seat ).</code>처럼 함수로도 써요.</p></div>
+<div class="box xbox" id="xr-desc-to"><div class="box-t">처음 보는 구문 · DESCRIBE TABLE … LINES <button type="button" class="xback" data-xref="desc" hidden>↩ 원래 위치로</button></div><p><code>DESCRIBE TABLE gt_seat LINES gv_cnt.</code>는 Internal Table <code>gt_seat</code>에 <b>지금 몇 줄이 들어 있는지</b> 세서 <code>gv_cnt</code>(<code>TYPE i</code>)에 넣어요. 테이블 내용은 바뀌지 않고 줄 수만 알려 줘요.</p><div class="table-wrap"><table><tr><th></th><th>세는 것</th><th>값이 정해지는 때</th></tr><tr><td><code>sy-dbcnt</code></td><td>SELECT로 DB에서 <b>읽은</b> 줄 수</td><td>SELECT 직후 · 다음 SELECT를 하면 바뀜</td></tr><tr><td><code>DESCRIBE TABLE … LINES</code></td><td>Internal Table에 <b>지금 들어 있는</b> 줄 수</td><td>이 줄을 실행하는 순간</td></tr></table></div><p>그래서 <code>make_seat_data</code>가 끝난 <b>뒤에</b> 세야 Checkbox로 건너뛴 줄이 빠진, ALV에 보이는 줄 수가 나와요. 같은 일을 배운 문법으로 하면 LOOP 전에 <code>CLEAR gv_cnt</code>, <code>APPEND</code> 바로 다음에 <code>gv_cnt = gv_cnt + 1.</code>로 한 줄씩 세면 돼요. 결과는 같아요.</p><p class="sub">참고: 신문법에서는 <code>gv_cnt = lines( gt_seat ).</code>처럼 함수로도 써요.</p></div>
 <h3 class="step">리뷰 6 · Screen 100과 ALV</h3>
 <p><span class="loc"><b>Screen 100</b> · Layout · Element List · Flow Logic</span> <span class="loc"><b>_O01</b> · MODULE status_0100 · <span class="ln">12~49줄</span></span> <span class="loc"><b>_I01</b> · MODULE user_command_0100 · <span class="ln">12~37줄</span></span></p>
 <div class="table-wrap"><table><tr><th>때</th><th>도는 것</th><th>하는 일</th></tr>
 <tr><td>화면이 뜨기 직전</td><td>PBO <code>status_0100</code></td><td>처음 한 번만(<code>IF go_container IS INITIAL</code>) Container → ALV Grid → Layout → <code>set_table_for_first_display</code></td></tr><tr><td>버튼을 누른 뒤</td><td>PAI <code>user_command_0100</code></td><td><code>ok_code</code>가 <code>BACK</code>이면 객체 해제(<code>free</code>) → 변수 <code>CLEAR</code> → <code>LEAVE TO SCREEN 0</code></td></tr><tr><td>PAI가 끝나고 같은 화면이면</td><td>PBO 다시</td><td>이미 객체가 있으니 <code>IF</code> 안을 건너뜀</td></tr></table></div>
-<ul><li><code>container_name = 'CCON'</code>은 Screen Layout의 Custom Control <b>이름과 정확히 같아야</b> 해요. 다르면 에러 없이 빈 화면이 나와요.</li><li><code>i_structure_name</code>에 Structure 이름을 주면 ALV가 그 Structure의 Data Element에서 <b>컬럼 제목</b>을 가져와요. 그래서 Field Label을 시험 때 만든 거예요.</li><li><code>it_outtab</code>에는 데이터를 <b>복사해서 주는 게 아니라 Internal Table 자체</b>를 넘겨요. 나중에 <code>gt_seat</code>를 바꾸고 “다시 그려”라고만 하면 돼요. 변형 3에서 써요.</li><li>버튼의 Function Code가 <code>ok_code</code>에 들어오려면 Element List의 OK 칸에 <code>OK_CODE</code>가 있어야 해요.</li><li>화면 모양은 <a href="#rule">시작 전에</a>의 “Screen 100 예상 모습”을 보세요.</li></ul>
+<ul><li><code>container_name = 'CCON'</code>은 Screen Layout의 Custom Control <b>이름과 정확히 같아야</b> 해요. 다르면 에러 없이 빈 화면이 나와요.</li><li><code>i_structure_name</code>에 Structure 이름을 주면 ALV가 그 Structure의 Data Element에서 <b>컬럼 제목</b>을 가져와요. 그래서 준비 2에서 Field Label을 정성 들여 넣은 거예요.</li><li><code>it_outtab</code>에는 데이터를 <b>복사해서 주는 게 아니라 Internal Table 자체</b>를 넘겨요. 나중에 <code>gt_seat</code>를 바꾸고 “다시 그려”라고만 하면 돼요. 숙제 변형 3에서 써요.</li><li>버튼의 Function Code가 <code>ok_code</code>에 들어오려면 Element List의 OK 칸에 <code>OK_CODE</code>가 있어야 해요.</li><li>화면 모양은 <a href="#rule">시작 전에</a>의 “Screen 100 예상 모습”을 보세요.</li></ul>
 <details class="help"><summary>질문 · PBO의 <code>IF go_container IS INITIAL</code>을 빼면?</summary><div class="help-b"><p>PBO는 화면이 다시 그려질 때마다 돌아서, 그때마다 Container와 ALV가 <b>새로 만들어져요.</b> 버튼 하나 누를 때마다 객체가 쌓이고 설정도 처음으로 돌아가요.</p></div></details><details class="help"><summary>질문 · BACK에서 <code>free</code>와 <code>CLEAR</code>를 안 하면?</summary><div class="help-b"><p>선택 화면으로 돌아가도 전역 변수 <code>go_container</code>에 값이 남아 있어요. 다시 실행하면 PBO가 “이미 있다”고 보고 <code>IF</code> 안을 건너뛰어서, <b>조건을 바꿔도 처음 표가 그대로</b> 보여요. 버그 고치기에서 만나요.</p></div></details><details class="help"><summary>질문 · <code>LEAVE TO SCREEN 0</code>은 어디로 가요?</summary><div class="help-b"><p><code>CALL SCREEN 100</code>을 부른 곳으로 돌아가요. 여기서는 START-OF-SELECTION이 끝나고 선택 화면으로 가요.</p></div></details>
 <h3 class="step">리뷰 7 · 더 읽기 좋게 하려면</h3>
 <p>동작에는 문제가 없지만, 남이 읽을 코드라면 고려해 볼 만한 것들이에요. 실무 코드 리뷰에서 자주 나오는 이야기예요.</p>
 <div class="table-wrap"><table><tr><th>어디</th><th>지금</th><th>이렇게 하면</th></tr>
 <tr><td>_O01</td><td>PBO Module 이름이 <code>status_0100</code>인데 하는 일은 ALV 만들기</td><td><code>STATUS_</code>는 보통 <code>SET PF-STATUS</code>용 이름이에요. <code>init_alv_0100</code>처럼 하는 일이 보이는 이름이 찾기 쉬워요.</td></tr><tr><td>_I01</td><td><code>CLEAR ok_code</code>가 BACK 안과 CASE 뒤에 두 번</td><td>CASE 뒤 한 번이면 충분해요.</td></tr><tr><td>메인 · _F01</td><td>주석 번호 1 → 2 → 4 → 5 …</td><td>3이 빠져 있어요. 번호를 붙였다면 맞춰 두는 게 좋아요.</td></tr><tr><td>_SCR</td><td>Checkbox 이름 <code>pa_chk</code></td><td>무슨 체크인지 이름만으로는 몰라요. <code>pa_avail</code>(시험 문제지 이름)처럼 뜻이 보이게.</td></tr></table></div>
 </section>
-<section id="q1">
-<h2><span class="lv">변형 1</span> 잔여율 컬럼 추가 <span class="star">★☆☆</span></h2>
-<div class="goal"><div><span class="goal-k">목적</span><span><b>ALV에 컬럼 하나 추가하기 (Dictionary → 값 채우기)</b></span></div><div><span class="goal-k">연습</span><span>Data Element 만들기 · Structure에 Component 추가 · 있는 FORM 다시 쓰기 · ALV 코드는 그대로</span></div></div>
-<div class="req"><div class="req-h"><b>요청서</b><span>영업팀 · 좌석 현황</span></div><div class="req-b">총 잔여 옆에 <b>잔여율(%)</b>도 같이 보여 주세요. 총 좌석 가운데 아직 남은 좌석이 몇 %인지 보고 싶어요.</div></div>
-<div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>Data Element</dt><dd><code>YG<mark class="gno">##</mark>_MT_E_FREE_PCT</code> · Domain은 시험의 <code>ZEXA1_G<mark class="gno">##</mark>_RATIO</code> · Field Label 4칸 모두 “Free %”</dd><dt>Structure</dt><dd><code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code>의 <code>TOT_FREE</code> 바로 아래에 Component <code>FREE_RATIO</code> 추가</dd><dt>프로그램</dt><dd><code>YG<mark class="gno">##</mark>_MT3_ALV</code> · 잔여율 = 100 × 총 잔여 ÷ 총 좌석</dd></dl></div>
-<h4>힌트</h4>
-<details class="help"><summary>힌트 1</summary><div class="help-b"><p>Structure에 칸을 넣을 때는 Component 줄을 선택하고 <b>Insert Row</b>로 끼워 넣어요. 활성화하면 Table Type도 따라와요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>계산은 이미 있는 <code>calc_ratio</code>를 한 번 더 부르면 돼요. “부분 × 100 ÷ 전체”라서 넘기는 값만 바꾸면 돼요. 어느 FORM 안에서 불러야 할까요?</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p>ALV 코드(<code>_O01</code>)는 고치지 마세요. <code>i_structure_name</code>으로 Structure 이름을 넘기고 있어서, Structure에 칸이 생기면 ALV에도 컬럼이 생겨요.</p></div></details>
-<h4>확인할 것</h4>
-<ul class="check"><li><label><input type="checkbox"><span>ALV에 “Free %” 컬럼이 총 잔여 옆에 생겼나요?</span></label></li><li><label><input type="checkbox"><span>한 줄 골라서 총 잔여 ÷ 총 좌석 × 100과 값이 같나요?</span></label></li><li><label><input type="checkbox"><span><code>_O01</code>은 하나도 안 고쳤나요?</span></label></li></ul>
-<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">바뀐 부분</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">" [_TOP] 잔여율을 담을 변수 추가</span>
-<span class="tk-kw">DATA</span> gv_ratio_free <span class="tk-kw">TYPE</span> ty_ratio. <span class="tk-cmt">" 잔여율.</span>
+<section id="mp">
+<h2><span class="lv">모듈풀 맛보기</span> 화면끼리 오가기 (시험 7번 Task 1~3)</h2>
+<p>지금까지 만든 건 F8로 실행하는 <b>Executable Program</b>이었어요. 선택 화면은 SAP가 만들어 주고, 흐름은 INITIALIZATION → START-OF-SELECTION 순서였죠. <b>Module Pool</b>은 화면을 전부 직접 만들고, 흐름은 <b>화면 → 버튼 → PAI → 다음 화면</b>으로 이어져요. 위 리뷰에서 본 Screen 100의 PBO·PAI가 프로그램 전체가 된다고 생각하면 돼요.</p>
+<div class="table-wrap"><table><tr><th></th><th>Executable Program (지금까지)</th><th>Module Pool (오늘)</th></tr>
+<tr><td>실행</td><td>F8, SE38</td><td><b>Transaction</b>으로만 (F8 안 됨)</td></tr><tr><td>첫 화면</td><td><code>PARAMETERS</code> · <code>SELECT-OPTIONS</code>로 자동</td><td>Screen 100을 <b>직접</b> 그림</td></tr><tr><td>흐름</td><td>INITIALIZATION → START-OF-SELECTION</td><td>각 화면의 PBO → (버튼) → PAI → 다음 화면</td></tr><tr><td>이름</td><td><code>YG<mark class="gno">##</mark>_…</code></td><td><code>SAPMYG<mark class="gno">##</mark>_MT3</code> · Include는 <code>MYG<mark class="gno">##</mark>_MT3TOP</code> 식</td></tr></table></div>
+<h3 class="step">Screen 지도</h3>
+<div class="smap"><div class="snode"><div class="snode-h">Screen 100 · 고객 입력</div><div class="snode-b"><div class="sfield">고객 번호 <span class="in">SCUSTOM-ID</span></div><div class="sbtns"><span class="sb">조회 <code>CUST</code></span><span class="sb">종료 <code>EXIT</code></span></div><div class="sinfo">일자 · 시간 · 사용자 (읽기 전용)</div></div></div><div class="sarrows"><div class="sa r">조회 + 고객 있음<br><code>CALL SCREEN 200</code> →</div><div class="sa l">← 뒤로<br><code>LEAVE TO SCREEN 0</code></div><div class="sa s">고객 없음 → I 메시지, 100에 머묾</div></div><div class="snode"><div class="snode-h">Screen 200 · 고객 정보</div><div class="snode-b"><div class="sfield">고객 정보 8칸 (번호 · 이름 · 도시 …) <span class="out">읽기 전용</span></div><div class="sbtns"><span class="sb">뒤로 <code>BACK</code></span><span class="sb">종료 <code>EXIT</code></span></div><div class="sinfo">일자 · 시간 · 사용자 (읽기 전용)</div></div></div></div><p class="sub">어느 화면에서든 <b>종료</b>는 <code>LEAVE PROGRAM</code>으로 프로그램을 끝내요. 시험 7번은 여기에 Screen 300(예약 상세)과 Screen 200의 예약 ALV가 더 붙어요.</p>
+<h3 class="step">예시 화면 (시험 7번 문제지)</h3>
+<figure class="shot"><img src="img/w3_screen100.png" alt="Screen 100 예시: 검색조건 Box 안 고객 번호 입력 칸과 고객 조회 버튼, 종료 버튼, 일자·시간·사용자" loading="lazy"><figcaption><b>Screen 100</b> · 오늘은 이 화면을 그대로 만들어요.</figcaption></figure>
+<figure class="shot"><img src="img/w3_screen200.png" alt="Screen 200 예시: 고객 정보 Box, 예약 조회 칸과 버튼, 뒤로·종료 버튼, 일자·시간·사용자" loading="lazy"><figcaption><b>Screen 200</b> · 오늘은 <b>고객 정보 Box · 뒤로 · 종료 · 일자·시간·사용자</b>까지만 만들어요. 예약 조회 칸과 버튼(Task 5)은 숙제예요.</figcaption></figure>
+<h3 class="step">만들기 (같이 따라 하기 · 약 30분)</h3>
+<ol class="road"><li><b>1</b>SE80 → Program <code>SAPMYG<mark class="gno">##</mark>_MT3</code> 만들기 → <b>With TOP INCL.</b> 체크 → TOP Include 이름 <code>MYG<mark class="gno">##</mark>_MT3TOP</code> → Type <b>Module Pool</b> → Local Object</li><li><b>2</b>메인 프로그램을 아래 코드로 바꾸고 <code>INCLUDE</code> 줄을 더블클릭해서 <code>O01</code> · <code>I01</code> 만들기 → TOP · O01 · I01에 아래 코드 붙여넣기</li><li><b>3</b>Screen <code>0100</code> 만들기 (Short Description “고객 입력”) → Layout은 아래 표 → Element List OK 칸 <code>OK_CODE</code> → Flow Logic 붙여넣기</li><li><b>4</b>Screen <code>0200</code> 만들기 (Short Description “고객 정보”) → 같은 방법</li><li><b>5</b>SE93 → Transaction <code>YG<mark class="gno">##</mark>_MT3</code> → <b>Program and screen (dialog transaction)</b> → Program <code>SAPMYG<mark class="gno">##</mark>_MT3</code>, Screen <code>100</code>, GUI support 세 개 모두 체크</li><li><b>6</b>Ctrl+F3에서 전부 체크해 활성화 → 명령 칸에 <code>/nYG<mark class="gno">##</mark>_MT3</code> 로 실행 → 고객 <code>4</code> 조회 → 뒤로 → <code>99999999</code> 조회 → 종료</li></ol>
+<div class="table-wrap"><table><tr><th>Screen</th><th>요소</th><th>이름 · 속성</th></tr>
+<tr><td>100</td><td>입력 칸 (Box “검색조건” 안)</td><td><b>Get from Dictionary</b> → Table <code>SCUSTOM</code> → <code>ID</code> 선택 (프로그램의 <code>TABLES scustom</code>과 연결)</td></tr><tr><td>100</td><td>Push Button</td><td>조회 · Function Code <code>CUST</code> / 종료 · Function Code <code>EXIT</code></td></tr><tr><td>100 · 200</td><td>출력 칸</td><td><b>Get from Program</b> → <code>GV_DATE</code> · <code>GV_TIME</code> · <code>GV_USER</code> → Attributes에서 <b>Output Only</b> (프로그램을 먼저 활성화해야 목록에 보여요)</td></tr><tr><td>200</td><td>출력 칸 (Box “고객 정보”)</td><td>Get from Dictionary → <code>SCUSTOM</code>의 <code>ID</code> · <code>NAME</code> · <code>CITY</code> · <code>TELEPHONE</code> · <code>FORM</code> · <code>CUSTTYPE</code> · <code>COUNTRY</code> · <code>EMAIL</code> → Output Only</td></tr><tr><td>200</td><td>Push Button</td><td>뒤로 · <code>BACK</code> / 종료 · <code>EXIT</code></td></tr><tr><td>100 · 200</td><td>Element List</td><td>맨 아래 OK 줄 Name <code>OK_CODE</code></td></tr></table></div>
+<details class="help ans"><summary>코드 보기 · 붙여넣기용 (메인 · TOP · O01 · I01 · Flow Logic)</summary><div class="help-b">
+<div class="code"><div class="cap">SAPMYG<mark class="gno">##</mark>_MT3 · 메인</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Module Pool      SAPMYG&#35;&#35;_MT3</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; 고객 조회 (모듈풀 맛보기)</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
 
-<span class="tk-cmt">" [_F01 · make_seat_data] 등급별 비율 계산 바로 아래</span>
-<span class="tk-cmt">" 같은 FORM을 한 번 더 부른다. (부분 = 총 잔여, 전체 = 총 좌석)</span>
-    <span class="tk-kw">PERFORM</span> calc_ratio <span class="tk-kw">USING</span>    gv_free
-                                gv_max
-                       <span class="tk-kw">CHANGING</span> gv_ratio_free.
+<span class="tk-kw">INCLUDE</span> myg&#35;&#35;_mt3top.  <span class="tk-cmt">" 전역 변수</span>
+<span class="tk-kw">INCLUDE</span> myg&#35;&#35;_mt3o01.  <span class="tk-cmt">" PBO Module</span>
+<span class="tk-kw">INCLUDE</span> myg&#35;&#35;_mt3i01.  <span class="tk-cmt">" PAI Module</span></code></pre></div>
+<div class="code"><div class="cap">MYG<mark class="gno">##</mark>_MT3TOP · 전역 변수</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include MYG&#35;&#35;_MT3TOP          - Module Pool      SAPMYG&#35;&#35;_MT3</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">PROGRAM</span> sapmyg&#35;&#35;_mt3.
 
-<span class="tk-cmt">" [_F01 · make_seat_data] 등급별 비율 기록 아래</span>
-    gs_seat-free_ratio = gv_ratio_free.
+<span class="tk-cmt">* Screen의 고객 칸(SCUSTOM-ID, SCUSTOM-NAME …)과 이름이 같은 Work Area.</span>
+<span class="tk-cmt">* Screen에서 Get from Dictionary로 가져온 칸은 이 변수와 값을 주고받는다.</span>
+TABLES scustom.
 
-<span class="tk-cmt">" [_O01] ALV 코드는 하나도 안 고침</span></code></pre></div><p><b>생각해 볼 것</b> 시험 5번처럼 WRITE 목록이었다면 컬럼 하나 추가할 때 제목 줄, 출력 줄, 칸 폭까지 같이 맞춰야 했어요. ALV + Dictionary는 Structure 한 곳과 값 채우는 줄만 고치면 돼요.</p></div></details>
-</section>
-<section id="q2">
-<h2><span class="lv">변형 2</span> “10석 이하만” 체크박스 <span class="star">★☆☆</span></h2>
-<div class="goal"><div><span class="goal-k">목적</span><span><b>선택 화면에 조건 하나 추가하기</b></span></div><div><span class="goal-k">연습</span><span><code>PARAMETERS … AS CHECKBOX</code> · Selection Text · <code>CONTINUE</code>로 건너뛰기 · 어느 Include를 고칠지 찾기</span></div></div>
-<div class="req"><div class="req-h"><b>요청서</b><span>예약팀 · 마감 임박 확인</span></div><div class="req-b">매일 아침 곧 마감되는 일정만 따로 보고 싶어요. <b>잔여석이 10석 이하인 일정만</b> 볼 수 있는 체크박스를 하나 더 만들어 주세요. 기존 “잔여석 있는 항공편만”이랑 같이 체크할 수도 있어요.</div></div>
-<div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>선택 화면</dt><dd><code>pa_low</code> Checkbox · Selection Text “10석 이하만”</dd><dt>동작</dt><dd>체크하면 총 잔여가 10석을 넘는 줄은 건너뜀</dd></dl></div>
-<h4>힌트</h4>
-<details class="help"><summary>힌트 1</summary><div class="help-b"><p>선택 화면은 어느 Include에 있었죠? 건너뛰는 로직은 어느 FORM에 있었죠? 리뷰 1의 표를 다시 보세요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>이미 <code>pa_chk</code>로 같은 일을 하고 있어요. 그 아래에 <code>IF</code>를 하나 더 두면 돼요.</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p>건너뛴 줄은 <code>gt_seat</code>에 안 들어가니까 건수 메시지도 저절로 줄어요. 리뷰 5에서 본 <code>DESCRIBE TABLE</code> 덕분이에요.</p></div></details>
-<h4>확인할 것</h4>
-<ul class="check"><li><label><input type="checkbox"><span>둘 다 체크 안 하면 원본과 같은 결과인가요?</span></label></li><li><label><input type="checkbox"><span>“10석 이하만”만 체크하면 빨간 신호등 줄만 나오나요?</span></label></li><li><label><input type="checkbox"><span>둘 다 체크하면 잔여 1~10석인 줄만 나오나요?</span></label></li><li><label><input type="checkbox"><span>선택 화면에 <code>PA_LOW</code>가 아니라 “10석 이하만”이 보이나요?</span></label></li></ul>
-<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">바뀐 부분</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">" [_SCR] Checkbox 하나 추가</span>
-<span class="tk-kw">PARAMETERS</span> pa_chk <span class="tk-kw">AS</span> <span class="tk-kw">CHECKBOX</span>. <span class="tk-cmt">" 잔여석 있는 항공편만</span>
-<span class="tk-kw">PARAMETERS</span> pa_low <span class="tk-kw">AS</span> <span class="tk-kw">CHECKBOX</span>. <span class="tk-cmt">" 10석 이하만</span>
+<span class="tk-cmt">* 버튼의 Function Code를 받는 변수. Element List의 OK 칸 이름과 같아야 한다.</span>
+<span class="tk-kw">DATA</span> ok_code <span class="tk-kw">TYPE</span> sy-ucomm.
 
-<span class="tk-cmt">" [_F01 · make_seat_data] 기존 CONTINUE 바로 아래</span>
-    <span class="tk-kw">IF</span> pa_chk = <span class="tk-str">&#x27;X&#x27;</span> <span class="tk-kw">AND</span> gv_free = <span class="tk-num">0</span>.
-      <span class="tk-kw">CONTINUE</span>.
-    <span class="tk-kw">ENDIF</span>.
+<span class="tk-cmt">* OK_CODE를 옮겨 담을 변수.</span>
+<span class="tk-kw">DATA</span> gv_code <span class="tk-kw">TYPE</span> sy-ucomm.
 
-    <span class="tk-cmt">" 새 조건: 체크했으면 잔여 10석 초과인 줄은 건너뛴다.</span>
-    <span class="tk-kw">IF</span> pa_low = <span class="tk-str">&#x27;X&#x27;</span> <span class="tk-kw">AND</span> gv_free &gt; <span class="tk-num">10</span>.
-      <span class="tk-kw">CONTINUE</span>.
-    <span class="tk-kw">ENDIF</span>.</code></pre></div><p><b>생각해 볼 것</b> 두 <code>IF</code>를 <code>OR</code>로 하나로 합칠 수도 있어요. 나중에 조건이 더 늘어나면 어느 쪽이 고치기 쉬울까요?</p></div></details>
-</section>
-<section id="q3">
-<h2><span class="lv">변형 3</span> ALV 화면에 정렬 버튼 <span class="star">★★☆</span></h2>
-<div class="goal"><div><span class="goal-k">목적</span><span><b>화면 버튼으로 ALV 내용 바꾸기</b></span></div><div><span class="goal-k">연습</span><span>Screen Layout에 Push Button · Function Code · PAI에서 <code>CASE</code> · Internal Table <code>SORT</code> · PBO에서 <code>refresh_table_display</code></span></div></div>
-<div class="req"><div class="req-h"><b>요청서</b><span>예약팀 · 화면 개선</span></div><div class="req-b">표를 볼 때 <b>잔여석 적은 순</b>으로 봤다가 다시 <b>날짜 순</b>으로 돌아왔다가 하고 싶어요. 화면 위에 버튼 두 개만 달아 주세요.</div></div>
-<div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>Screen 100</dt><dd>Push Button 2개: “잔여석 적은 순”(<code>SORT_FREE</code>), “날짜 순”(<code>SORT_DATE</code>)</dd><dt>_I01</dt><dd>두 버튼 처리 추가 · 잔여석 적은 순: 총 잔여 → 비행일자 / 날짜 순: 비행일자 → 항공사 → 항공편</dd><dt>_O01</dt><dd>이미 만들어진 ALV를 새로 그리게 하기</dd></dl></div>
-<h4>힌트</h4>
-<details class="help"><summary>힌트 1</summary><div class="help-b"><p>ALV를 정렬하는 게 아니라, ALV에 넘긴 <b>Internal Table <code>gt_seat</code></b>를 정렬해요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>정렬만 하고 실행하면 버튼을 눌러도 화면이 안 바뀔 거예요. 버튼을 누르면 PAI가 돌고, 끝나면 PBO가 <b>다시</b> 돌아요. 그때 <code>status_0100</code>의 어느 줄을 지나는지 디버거로 따라가 보세요. (리뷰 6의 표 세 번째 줄)</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p>이미 있는 ALV에게 “Internal Table이 바뀌었으니 다시 그려”라고 말하는 Method가 <code>refresh_table_display</code>예요.</p></div></details><details class="help"><summary>힌트 4</summary><div class="help-b"><p>버튼이 반응이 없으면 Function Code 대소문자, Element List의 <code>OK_CODE</code>, 화면 활성화를 확인하세요.</p></div></details>
-<h4>확인할 것</h4>
-<ul class="check"><li><label><input type="checkbox"><span>“잔여석 적은 순”을 누르면 빨간 신호등이 위로 오나요?</span></label></li><li><label><input type="checkbox"><span>“날짜 순”을 누르면 다시 날짜 순서로 돌아오나요?</span></label></li><li><label><input type="checkbox"><span>뒤로 → 다시 실행해도 정상인가요?</span></label></li></ul>
-<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">_I01 · user_command_0100</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">" [_I01 · user_command_0100] CASE에 두 버튼 추가</span>
-  <span class="tk-kw">CASE</span> ok_code.
+<span class="tk-cmt">* 화면 아래쪽 일자 · 시간 · 사용자 표시용.</span>
+<span class="tk-kw">DATA</span>: gv_date <span class="tk-kw">TYPE</span> sy-datum,
+      gv_time <span class="tk-kw">TYPE</span> sy-uzeit,
+      gv_user <span class="tk-kw">TYPE</span> sy-uname.
+
+<span class="tk-cmt">* 메시지 문장을 만들 변수.</span>
+<span class="tk-kw">DATA</span> gv_msg <span class="tk-kw">TYPE</span> string.</code></pre></div>
+<div class="code"><div class="cap">MYG<mark class="gno">##</mark>_MT3O01 · PBO Module</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          MYG&#35;&#35;_MT3O01</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Module SET_INFO OUTPUT</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; 화면이 뜰 때마다 지금 일자 · 시간 · 사용자를 넣는다.</span>
+<span class="tk-cmt">*&amp; Screen 100과 200이 같이 쓴다.</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">MODULE</span> set_info <span class="tk-kw">OUTPUT</span>.
+
+  gv_date = sy-datum.
+  gv_time = sy-uzeit.
+  gv_user = sy-uname.
+
+<span class="tk-kw">ENDMODULE</span>.</code></pre></div>
+<div class="code"><div class="cap">MYG<mark class="gno">##</mark>_MT3I01 · PAI Module</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Include          MYG&#35;&#35;_MT3I01</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp;      Module  USER_COMMAND_0100  INPUT</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*       Screen 100 : 고객 번호 입력 화면</span>
+<span class="tk-cmt">*----------------------------------------------------------------------*</span>
+<span class="tk-kw">MODULE</span> user_command_0100 <span class="tk-kw">INPUT</span>.
+
+<span class="tk-cmt">* OK_CODE는 옮겨 담고 바로 지운다.</span>
+<span class="tk-cmt">* 안 지우면 다음에 Enter만 눌러도 이전 버튼이 또 눌린 것처럼 동작한다.</span>
+  gv_code = ok_code.
+  <span class="tk-kw">CLEAR</span> ok_code.
+
+  <span class="tk-kw">CASE</span> gv_code.
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;EXIT&#x27;</span>.
+<span class="tk-cmt">* 어느 화면에서든 프로그램을 끝낸다.</span>
+      <span class="tk-kw">LEAVE</span> <span class="tk-kw">PROGRAM</span>.
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;CUST&#x27;</span>.
+<span class="tk-cmt">* 화면에 입력한 고객 번호(scustom-id)로 고객 한 명을 읽는다.</span>
+      <span class="tk-kw">SELECT</span> <span class="tk-kw">SINGLE</span> *
+        <span class="tk-kw">FROM</span> scustom
+        <span class="tk-kw">INTO</span> scustom
+        <span class="tk-kw">WHERE</span> id = scustom-id.
+
+      <span class="tk-kw">IF</span> <span class="tk-kw">sy-subrc</span> = <span class="tk-num">0</span>.
+        CONCATENATE <span class="tk-str">&#x27;고객&#x27;</span> scustom-id <span class="tk-str">&#x27;을(를) 찾았습니다.&#x27;</span>
+               <span class="tk-kw">INTO</span> gv_msg SEPARATED <span class="tk-kw">BY</span> space.
+
+<span class="tk-cmt">* S 메시지를 CALL SCREEN 앞에 두면 Screen 200의 상태 표시줄에 나온다.</span>
+        <span class="tk-kw">MESSAGE</span> gv_msg <span class="tk-kw">TYPE</span> <span class="tk-str">&#x27;S&#x27;</span>.
+        <span class="tk-kw">CALL</span> <span class="tk-kw">SCREEN</span> <span class="tk-num">200</span>.
+
+      <span class="tk-kw">ELSE</span>.
+        CONCATENATE <span class="tk-str">&#x27;고객&#x27;</span> scustom-id <span class="tk-str">&#x27;이(가) 없습니다.&#x27;</span>
+               <span class="tk-kw">INTO</span> gv_msg SEPARATED <span class="tk-kw">BY</span> space.
+
+<span class="tk-cmt">* I 메시지는 팝업. 확인을 누르면 Screen 100에 그대로 머문다.</span>
+        <span class="tk-kw">MESSAGE</span> gv_msg <span class="tk-kw">TYPE</span> <span class="tk-str">&#x27;I&#x27;</span>.
+      <span class="tk-kw">ENDIF</span>.
+
+  <span class="tk-kw">ENDCASE</span>.
+
+<span class="tk-kw">ENDMODULE</span>.
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp;      Module  USER_COMMAND_0200  INPUT</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*       Screen 200 : 고객 정보 화면</span>
+<span class="tk-cmt">*----------------------------------------------------------------------*</span>
+<span class="tk-kw">MODULE</span> user_command_0200 <span class="tk-kw">INPUT</span>.
+
+  gv_code = ok_code.
+  <span class="tk-kw">CLEAR</span> ok_code.
+
+  <span class="tk-kw">CASE</span> gv_code.
 
     <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;BACK&#x27;</span>.
-      ...                                  <span class="tk-cmt">" (원래 코드 그대로)</span>
+<span class="tk-cmt">* 나를 부른 곳(Screen 100의 CALL SCREEN 200 다음 줄)으로 돌아간다.</span>
+      <span class="tk-kw">LEAVE</span> <span class="tk-kw">TO</span> <span class="tk-kw">SCREEN</span> <span class="tk-num">0</span>.
 
-    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;SORT_FREE&#x27;</span>.
-<span class="tk-cmt">* ALV가 아니라, ALV에 넘긴 Internal Table을 정렬한다.</span>
-      <span class="tk-kw">SORT</span> gt_seat <span class="tk-kw">BY</span> tot_free fldate.
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;EXIT&#x27;</span>.
+      <span class="tk-kw">LEAVE</span> <span class="tk-kw">PROGRAM</span>.
 
-    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;SORT_DATE&#x27;</span>.
-      <span class="tk-kw">SORT</span> gt_seat <span class="tk-kw">BY</span> fldate carrid connid.
+  <span class="tk-kw">ENDCASE</span>.
 
-  <span class="tk-kw">ENDCASE</span>.</code></pre></div><div class="code"><div class="cap">_O01 · status_0100</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">" [_O01 · status_0100] IF go_container IS INITIAL. … 의 ENDIF 바로 앞에 ELSE 추가</span>
-  <span class="tk-kw">IF</span> go_container <span class="tk-kw">IS</span> <span class="tk-kw">INITIAL</span>.
+<span class="tk-kw">ENDMODULE</span>.</code></pre></div>
+<div class="code"><div class="cap">Screen 100 · Flow Logic</div><button class="copy" type="button">복사</button><pre><code><span class="tk-kw">PROCESS</span> <span class="tk-kw">BEFORE</span> <span class="tk-kw">OUTPUT</span>.
+  <span class="tk-kw">MODULE</span> set_info.
 
-    ...                                    <span class="tk-cmt">" (객체 생성 · 첫 출력, 원래 코드 그대로)</span>
+<span class="tk-kw">PROCESS</span> <span class="tk-kw">AFTER</span> <span class="tk-kw">INPUT</span>.
+  <span class="tk-kw">MODULE</span> user_command_0100.</code></pre></div>
+<div class="code"><div class="cap">Screen 200 · Flow Logic</div><button class="copy" type="button">복사</button><pre><code><span class="tk-kw">PROCESS</span> <span class="tk-kw">BEFORE</span> <span class="tk-kw">OUTPUT</span>.
+  <span class="tk-kw">MODULE</span> set_info.
 
-  <span class="tk-kw">ELSE</span>.
-<span class="tk-cmt">* 이미 만들어진 ALV는 다시 만들지 않고,</span>
-<span class="tk-cmt">* 바뀐 Internal Table 내용으로 화면만 새로 그린다.</span>
-    <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> go_alv_grid-&gt;refresh_table_display.
-
-  <span class="tk-kw">ENDIF</span>.</code></pre></div><p><b>생각해 볼 것</b> 원본 코드는 다시 조회할 때 객체를 지우고 새로 만드는 방식이라 <code>refresh_table_display</code>가 필요 없었어요. 같은 화면에 머무르면서 내용만 바뀌는 경우에는 새로고침이 꼭 필요해요.</p></div></details>
+<span class="tk-kw">PROCESS</span> <span class="tk-kw">AFTER</span> <span class="tk-kw">INPUT</span>.
+  <span class="tk-kw">MODULE</span> user_command_0200.</code></pre></div>
+</div></details>
+<h4>같이 짚을 것</h4>
+<details class="help"><summary>질문 · <code>ok_code</code>를 <code>gv_code</code>에 옮기고 바로 <code>CLEAR</code>하는 이유는?</summary><div class="help-b"><p><code>ok_code</code>는 화면과 이어진 변수라 지우지 않으면 값이 남아 있어요. 다음에 Enter만 눌러도 PAI가 돌면서 <b>이전 버튼이 또 눌린 것처럼</b> 동작할 수 있어요. 옮겨 담고 바로 지우는 게 시험 7번의 규칙이기도 해요.</p></div></details><details class="help"><summary>질문 · Screen 200의 뒤로에서 <code>LEAVE TO SCREEN 100</code>을 쓰면 안 되나요?</summary><div class="help-b"><p>화면은 보이지만 <b>돌아간 게 아니라 100을 새로 띄운 것</b>이에요. 100 → 200 → 100 → 200을 반복하면 화면이 계속 쌓여서, 나중에 뒤로를 눌러도 엉뚱한 화면으로 가요. <code>CALL SCREEN</code>으로 왔으면 <code>LEAVE TO SCREEN 0</code>으로 <b>부른 곳으로 돌아가는</b> 게 맞아요. 6번 리뷰 코드의 뒤로와 같은 원리예요.</p></div></details><details class="help"><summary>질문 · 고객 번호 칸에 4를 넣었는데 디버거에서는 <code>00000004</code>예요.</summary><div class="help-b"><p><code>SCUSTOM-ID</code>는 NUMC(숫자 문자) 8자리라 앞을 0으로 채워서 담아요. 화면에서는 4로 보여도 WHERE 조건에는 <code>00000004</code>로 들어가서 잘 찾아요.</p></div></details><details class="help"><summary>질문 · <code>TABLES scustom</code>은 뭐예요?</summary><div class="help-b"><p>DB 테이블과 같은 이름의 Work Area를 만들어요. 화면에서 Get from Dictionary로 가져온 <code>SCUSTOM-ID</code> 칸은 <b>이름이 같은 프로그램 변수</b>와 값을 주고받아서, 사용자가 입력한 값이 PAI에서 <code>scustom-id</code>에 들어와 있어요.</p></div></details><details class="help"><summary>질문 · F8로 실행하면?</summary><div class="help-b"><p>Module Pool은 F8로 실행할 수 없어요. 첫 화면 번호를 정해 주는 Transaction이 있어야 해요.</p></div></details>
+<div class="box"><div class="box-t">시험 7번의 나머지 (Task 4~8)</div><p>Screen 200에 예약 입력 칸 · Screen 300(예약 상세) · SBOOK+SPFLI Database View · Screen 200 아래 예약 목록 ALV(두 번째부터 <code>REFRESH_TABLE_DISPLAY</code>) · Debugger로 <code>OK_CODE</code> 확인이 남아 있어요. 오늘 만든 화면 이동과 위의 6번 ALV를 합친 모양이라, 시간 날 때 문제지를 보며 이어서 만들어 보세요.</p></div>
 </section>
 <section id="bug">
 <h2><span class="lv">버그 고치기</span> 고장 난 좌석 현황 ALV <span class="star">★★★</span></h2>
 <div class="goal"><div><span class="goal-k">목적</span><span><b>남의 코드에서 버그 찾아 고치기 (디버거로 원인 확인)</b></span></div><div><span class="goal-k">연습</span><span>1단계: 화면과 코드의 이름 맞추기 · 2단계: <code>sy-subrc</code> 조건, 객체 해제, LOOP 전 <code>CLEAR</code>, 0으로 나누기, 건수 기준</span></div></div>
 <h3 class="step">1단계 · 표가 보이게 하기</h3>
 <div class="req"><div class="req-h"><b>요청서</b><span>예약팀 · 새 프로그램이 이상해요</span></div><div class="req-b">다른 개발자가 만들어 둔 좌석 현황 프로그램인데, 실행하면 <b>건수 메시지는 뜨는데 표가 안 보여요.</b> 하얀 화면에 뒤로 버튼만 있어요.</div></div>
-<p>SE38에서 <b>YG<mark class="gno">##</mark>_MT3_BUG</b>를 새로 만들고 아래 코드를 붙여넣으세요. 이번에는 Include 없이 한 프로그램이에요. 그다음 Screen 100을 준비 4와 똑같이 만들고(Custom Control <code>CCON</code>, 뒤로 버튼 <code>BACK</code>, OK 칸 <code>OK_CODE</code>), Selection Text도 넣고 활성화해서 실행해 보세요.</p>
+<div class="box"><div class="box-t">⚠ 준비 1~3을 먼저</div><p>이 프로그램도 리뷰 코드와 같은 <code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code> · <code>YG<mark class="gno">##</mark>_MT3_T_SEAT</code>를 써요. <a href="#rule">시작 전에</a>의 <b>준비 1~3</b>(Dictionary)을 해 두지 않으면 “<code>YG<mark class="gno">##</mark>_MT3_T_SEAT</code> 타입이 없다”는 오류로 활성화가 안 돼요. 이건 이번 문제의 버그가 아니에요.</p></div>
+<p>SE38에서 <b>YG<mark class="gno">##</mark>_MT3_BUG</b>를 새로 만들고 아래 코드를 붙여넣으세요. 이번에는 Include 없이 한 프로그램이에요. 그다음 Screen 100을 준비 5와 똑같이 만들고(Custom Control <code>CCON</code>, 뒤로 버튼 <code>BACK</code>, OK 칸 <code>OK_CODE</code>), Selection Text도 넣고 활성화해서 실행해 보세요.</p>
 <div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT3_BUG · 고장 난 코드</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
 <span class="tk-cmt">*&amp; Report YG<mark class="gno">##</mark>_MT3_BUG</span>
 <span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
@@ -1760,14 +1862,101 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <tr><td>1. 항공사명이 전부 빔</td><td><b>FORM make_seat_data</b><br>READ TABLE 바로 아래 IF<br><span class="sub">215줄</span></td><td><code>IF sy-subrc = 0</code>이라서 <b>찾았을 때</b> 지우고 있어요. 주석은 “없는 경우”라고 하는데 코드가 반대예요.</td><td><code>IF sy-subrc &lt;&gt; 0.</code></td></tr><tr><td>2. 다시 실행해도 그대로</td><td><b>MODULE user_command_0100</b><br>WHEN 'BACK' 안<br><span class="sub">317~320줄</span></td><td>뒤로 갈 때 객체를 해제하지 않아서 <code>go_container</code>가 남아 있어요. 다음 실행의 PBO가 <code>IF</code> 안을 건너뛰고 처음 만든 ALV를 그대로 보여 줘요.</td><td><code>LEAVE TO SCREEN 0</code> 앞에 두 객체를 <code>free</code>하고 변수를 <code>CLEAR</code><br><span class="sub">원본 <code>_I01</code> 21~27줄과 같게</span></td></tr><tr><td>3. 줄이 계속 늘어남</td><td><b>FORM make_seat_data</b><br>LOOP 바로 앞<br><span class="sub">153줄 위</span></td><td>LOOP 전에 <code>gt_seat</code>를 비우지 않아서 이전 결과 뒤에 계속 <code>APPEND</code>돼요. 2번 때문에 화면이 안 바뀌어서 가려져 있던 버그예요.</td><td>LOOP 앞에 <code>CLEAR gt_seat.</code></td></tr><tr><td>4. ZERODIVIDE 덤프</td><td><b>FORM calc_ratio</b><br>IF 다음 나누기 줄<br><span class="sub">264~269줄</span></td><td>0이면 0을 넣지만 <code>ENDIF</code> 뒤의 나누기가 <b>그래도 실행</b>돼요.</td><td>나누기 줄을<br><code>ELSE</code> 안으로</td></tr><tr><td>5. 건수가 더 많음</td><td><b>FORM get_data</b><br>SFLIGHT SELECT 바로 아래<br><span class="sub">129줄</span><br><b>메인 START-OF-SELECTION</b><br>PERFORM make_seat_data 다음<br><span class="sub">103줄 뒤</span></td><td><code>gv_cnt = sy-dbcnt</code>는 SELECT로 <b>읽은</b> 줄 수예요. Checkbox로 건너뛴 줄까지 세요.</td><td>129줄 지우고, 메인 <code>MESSAGE</code> 앞에<br><code>DESCRIBE TABLE</code><br><code>&nbsp;&nbsp;gt_seat</code><br><code>&nbsp;&nbsp;LINES gv_cnt.</code></td></tr></table></div><p>1·3·5번은 덤프나 에러 없이 <b>조용히 틀린 결과</b>가 나와요. 특히 3번은 2번에 가려져 있다가, 2번을 고치고 나서야 보여요. 실무에서도 하나를 고치면 숨어 있던 다른 문제가 드러나는 일이 많아요.</p></div></details>
 </div>
 </section>
+<section id="hw">
+<details class="fold">
+<summary><h2><span class="lv">숙제</span> 변형 문제 3개 (선택)</h2></summary>
+<p>이번 주 멘토링 시간에는 하지 않아요. 리뷰 코드(<code>YG##_MT3_ALV</code>)를 요청서대로 고쳐 보는 연습이에요. 해 오면 다음 시간에 같이 봐요.</p>
+<section id="q1">
+<h2><span class="lv">변형 1</span> 잔여율 컬럼 추가 <span class="star">★☆☆</span></h2>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>ALV에 컬럼 하나 추가하기 (Dictionary → 값 채우기)</b></span></div><div><span class="goal-k">연습</span><span>Data Element 만들기 · Structure에 Component 추가 · 있는 FORM 다시 쓰기 · ALV 코드는 그대로</span></div></div>
+<div class="req"><div class="req-h"><b>요청서</b><span>영업팀 · 좌석 현황</span></div><div class="req-b">총 잔여 옆에 <b>잔여율(%)</b>도 같이 보여 주세요. 총 좌석 가운데 아직 남은 좌석이 몇 %인지 보고 싶어요.</div></div>
+<div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>Data Element</dt><dd><code>YG<mark class="gno">##</mark>_MT3_FREE_PCT</code> · Domain은 준비 1의 <code>YG<mark class="gno">##</mark>_MT3_RATIO</code> · Field Label 4칸 모두 “Free %”</dd><dt>Structure</dt><dd><code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code>의 <code>TOT_FREE</code> 바로 아래에 Component <code>FREE_RATIO</code> 추가</dd><dt>프로그램</dt><dd><code>YG<mark class="gno">##</mark>_MT3_ALV</code> · 잔여율 = 100 × 총 잔여 ÷ 총 좌석</dd></dl></div>
+<h4>힌트</h4>
+<details class="help"><summary>힌트 1</summary><div class="help-b"><p>Structure에 칸을 넣을 때는 Component 줄을 선택하고 <b>Insert Row</b>로 끼워 넣어요. 활성화하면 Table Type도 따라와요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>계산은 이미 있는 <code>calc_ratio</code>를 한 번 더 부르면 돼요. “부분 × 100 ÷ 전체”라서 넘기는 값만 바꾸면 돼요. 어느 FORM 안에서 불러야 할까요?</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p>ALV 코드(<code>_O01</code>)는 고치지 마세요. <code>i_structure_name</code>으로 Structure 이름을 넘기고 있어서, Structure에 칸이 생기면 ALV에도 컬럼이 생겨요.</p></div></details>
+<h4>확인할 것</h4>
+<ul class="check"><li><label><input type="checkbox"><span>ALV에 “Free %” 컬럼이 총 잔여 옆에 생겼나요?</span></label></li><li><label><input type="checkbox"><span>한 줄 골라서 총 잔여 ÷ 총 좌석 × 100과 값이 같나요?</span></label></li><li><label><input type="checkbox"><span><code>_O01</code>은 하나도 안 고쳤나요?</span></label></li></ul>
+<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">바뀐 부분</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">" [_TOP] 잔여율을 담을 변수 추가</span>
+<span class="tk-kw">DATA</span> gv_ratio_free <span class="tk-kw">TYPE</span> ty_ratio. <span class="tk-cmt">" 잔여율.</span>
+
+<span class="tk-cmt">" [_F01 · make_seat_data] 등급별 비율 계산 바로 아래</span>
+<span class="tk-cmt">" 같은 FORM을 한 번 더 부른다. (부분 = 총 잔여, 전체 = 총 좌석)</span>
+    <span class="tk-kw">PERFORM</span> calc_ratio <span class="tk-kw">USING</span>    gv_free
+                                gv_max
+                       <span class="tk-kw">CHANGING</span> gv_ratio_free.
+
+<span class="tk-cmt">" [_F01 · make_seat_data] 등급별 비율 기록 아래</span>
+    gs_seat-free_ratio = gv_ratio_free.
+
+<span class="tk-cmt">" [_O01] ALV 코드는 하나도 안 고침</span></code></pre></div><p><b>생각해 볼 것</b> 시험 5번처럼 WRITE 목록이었다면 컬럼 하나 추가할 때 제목 줄, 출력 줄, 칸 폭까지 같이 맞춰야 했어요. ALV + Dictionary는 Structure 한 곳과 값 채우는 줄만 고치면 돼요.</p></div></details>
+</section>
+<section id="q2">
+<h2><span class="lv">변형 2</span> “10석 이하만” 체크박스 <span class="star">★☆☆</span></h2>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>선택 화면에 조건 하나 추가하기</b></span></div><div><span class="goal-k">연습</span><span><code>PARAMETERS … AS CHECKBOX</code> · Selection Text · <code>CONTINUE</code>로 건너뛰기 · 어느 Include를 고칠지 찾기</span></div></div>
+<div class="req"><div class="req-h"><b>요청서</b><span>예약팀 · 마감 임박 확인</span></div><div class="req-b">매일 아침 곧 마감되는 일정만 따로 보고 싶어요. <b>잔여석이 10석 이하인 일정만</b> 볼 수 있는 체크박스를 하나 더 만들어 주세요. 기존 “잔여석 있는 항공편만”이랑 같이 체크할 수도 있어요.</div></div>
+<div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>선택 화면</dt><dd><code>pa_low</code> Checkbox · Selection Text “10석 이하만”</dd><dt>동작</dt><dd>체크하면 총 잔여가 10석을 넘는 줄은 건너뜀</dd></dl></div>
+<h4>힌트</h4>
+<details class="help"><summary>힌트 1</summary><div class="help-b"><p>선택 화면은 어느 Include에 있었죠? 건너뛰는 로직은 어느 FORM에 있었죠? 리뷰 1의 표를 다시 보세요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>이미 <code>pa_chk</code>로 같은 일을 하고 있어요. 그 아래에 <code>IF</code>를 하나 더 두면 돼요.</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p>건너뛴 줄은 <code>gt_seat</code>에 안 들어가니까 건수 메시지도 저절로 줄어요. 리뷰 5에서 본 <code>DESCRIBE TABLE</code> 덕분이에요.</p></div></details>
+<h4>확인할 것</h4>
+<ul class="check"><li><label><input type="checkbox"><span>둘 다 체크 안 하면 원본과 같은 결과인가요?</span></label></li><li><label><input type="checkbox"><span>“10석 이하만”만 체크하면 빨간 신호등 줄만 나오나요?</span></label></li><li><label><input type="checkbox"><span>둘 다 체크하면 잔여 1~10석인 줄만 나오나요?</span></label></li><li><label><input type="checkbox"><span>선택 화면에 <code>PA_LOW</code>가 아니라 “10석 이하만”이 보이나요?</span></label></li></ul>
+<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">바뀐 부분</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">" [_SCR] Checkbox 하나 추가</span>
+<span class="tk-kw">PARAMETERS</span> pa_chk <span class="tk-kw">AS</span> <span class="tk-kw">CHECKBOX</span>. <span class="tk-cmt">" 잔여석 있는 항공편만</span>
+<span class="tk-kw">PARAMETERS</span> pa_low <span class="tk-kw">AS</span> <span class="tk-kw">CHECKBOX</span>. <span class="tk-cmt">" 10석 이하만</span>
+
+<span class="tk-cmt">" [_F01 · make_seat_data] 기존 CONTINUE 바로 아래</span>
+    <span class="tk-kw">IF</span> pa_chk = <span class="tk-str">&#x27;X&#x27;</span> <span class="tk-kw">AND</span> gv_free = <span class="tk-num">0</span>.
+      <span class="tk-kw">CONTINUE</span>.
+    <span class="tk-kw">ENDIF</span>.
+
+    <span class="tk-cmt">" 새 조건: 체크했으면 잔여 10석 초과인 줄은 건너뛴다.</span>
+    <span class="tk-kw">IF</span> pa_low = <span class="tk-str">&#x27;X&#x27;</span> <span class="tk-kw">AND</span> gv_free &gt; <span class="tk-num">10</span>.
+      <span class="tk-kw">CONTINUE</span>.
+    <span class="tk-kw">ENDIF</span>.</code></pre></div><p><b>생각해 볼 것</b> 두 <code>IF</code>를 <code>OR</code>로 하나로 합칠 수도 있어요. 나중에 조건이 더 늘어나면 어느 쪽이 고치기 쉬울까요?</p></div></details>
+</section>
+<section id="q3">
+<h2><span class="lv">변형 3</span> ALV 화면에 정렬 버튼 <span class="star">★★☆</span></h2>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>화면 버튼으로 ALV 내용 바꾸기</b></span></div><div><span class="goal-k">연습</span><span>Screen Layout에 Push Button · Function Code · PAI에서 <code>CASE</code> · Internal Table <code>SORT</code> · PBO에서 <code>refresh_table_display</code></span></div></div>
+<div class="req"><div class="req-h"><b>요청서</b><span>예약팀 · 화면 개선</span></div><div class="req-b">표를 볼 때 <b>잔여석 적은 순</b>으로 봤다가 다시 <b>날짜 순</b>으로 돌아왔다가 하고 싶어요. 화면 위에 버튼 두 개만 달아 주세요.</div></div>
+<div class="make"><div class="make-t"><span class="make-k">만들 것</span></div><dl><dt>Screen 100</dt><dd>Push Button 2개: “잔여석 적은 순”(<code>SORT_FREE</code>), “날짜 순”(<code>SORT_DATE</code>)</dd><dt>_I01</dt><dd>두 버튼 처리 추가 · 잔여석 적은 순: 총 잔여 → 비행일자 / 날짜 순: 비행일자 → 항공사 → 항공편</dd><dt>_O01</dt><dd>이미 만들어진 ALV를 새로 그리게 하기</dd></dl></div>
+<h4>힌트</h4>
+<details class="help"><summary>힌트 1</summary><div class="help-b"><p>ALV를 정렬하는 게 아니라, ALV에 넘긴 <b>Internal Table <code>gt_seat</code></b>를 정렬해요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>정렬만 하고 실행하면 버튼을 눌러도 화면이 안 바뀔 거예요. 버튼을 누르면 PAI가 돌고, 끝나면 PBO가 <b>다시</b> 돌아요. 그때 <code>status_0100</code>의 어느 줄을 지나는지 디버거로 따라가 보세요. (리뷰 6의 표 세 번째 줄)</p></div></details><details class="help"><summary>힌트 3</summary><div class="help-b"><p>이미 있는 ALV에게 “Internal Table이 바뀌었으니 다시 그려”라고 말하는 Method가 <code>refresh_table_display</code>예요.</p></div></details><details class="help"><summary>힌트 4</summary><div class="help-b"><p>버튼이 반응이 없으면 Function Code 대소문자, Element List의 <code>OK_CODE</code>, 화면 활성화를 확인하세요.</p></div></details>
+<h4>확인할 것</h4>
+<ul class="check"><li><label><input type="checkbox"><span>“잔여석 적은 순”을 누르면 빨간 신호등이 위로 오나요?</span></label></li><li><label><input type="checkbox"><span>“날짜 순”을 누르면 다시 날짜 순서로 돌아오나요?</span></label></li><li><label><input type="checkbox"><span>뒤로 → 다시 실행해도 정상인가요?</span></label></li></ul>
+<details class="help ans"><summary>모범 답안 보기</summary><div class="help-b"><div class="code"><div class="cap">_I01 · user_command_0100</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">" [_I01 · user_command_0100] CASE에 두 버튼 추가</span>
+  <span class="tk-kw">CASE</span> ok_code.
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;BACK&#x27;</span>.
+      ...                                  <span class="tk-cmt">" (원래 코드 그대로)</span>
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;SORT_FREE&#x27;</span>.
+<span class="tk-cmt">* ALV가 아니라, ALV에 넘긴 Internal Table을 정렬한다.</span>
+      <span class="tk-kw">SORT</span> gt_seat <span class="tk-kw">BY</span> tot_free fldate.
+
+    <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;SORT_DATE&#x27;</span>.
+      <span class="tk-kw">SORT</span> gt_seat <span class="tk-kw">BY</span> fldate carrid connid.
+
+  <span class="tk-kw">ENDCASE</span>.</code></pre></div><div class="code"><div class="cap">_O01 · status_0100</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">" [_O01 · status_0100] IF go_container IS INITIAL. … 의 ENDIF 바로 앞에 ELSE 추가</span>
+  <span class="tk-kw">IF</span> go_container <span class="tk-kw">IS</span> <span class="tk-kw">INITIAL</span>.
+
+    ...                                    <span class="tk-cmt">" (객체 생성 · 첫 출력, 원래 코드 그대로)</span>
+
+  <span class="tk-kw">ELSE</span>.
+<span class="tk-cmt">* 이미 만들어진 ALV는 다시 만들지 않고,</span>
+<span class="tk-cmt">* 바뀐 Internal Table 내용으로 화면만 새로 그린다.</span>
+    <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> go_alv_grid-&gt;refresh_table_display.
+
+  <span class="tk-kw">ENDIF</span>.</code></pre></div><p><b>생각해 볼 것</b> 원본 코드는 다시 조회할 때 객체를 지우고 새로 만드는 방식이라 <code>refresh_table_display</code>가 필요 없었어요. 같은 화면에 머무르면서 내용만 바뀌는 경우에는 새로고침이 꼭 필요해요.</p></div></details>
+</section>
+</details>
+</section>
 <section id="mentor">
 <h2>멘토용 메모</h2><ul>
-<li><b>미리 공지</b> 디스코드로 “준비 1~5 해 오기”를 공지하세요. 해 오면 15~20분이 그대로 남아요. 시험 오브젝트(<code>ZEXA1_G<mark class="gno">##</mark>_…</code>)는 복사만 하고 절대 고치지 말라고 꼭 같이 적어 주세요.</li>
-<li><b>1시간 반</b> 준비 확인(10분) → 코드 리뷰 1~6(30분) → 변형 1·2(20분) → 버그 고치기 1단계(10분) → 2단계 문의 1·2(15분) → 마무리(5분). 변형 3은 숙제.</li>
-<li><b>2시간</b> 위에 변형 3(20분), 버그 2단계 문의 3~5(10분)를 더하고 리뷰 7은 시간 나는 대로.</li>
+<li><b>미리 공지 (오늘)</b> 디스코드로 “준비 1~3(Dictionary) 꼭 해 오기”를 공지하세요. 버그 고치기 프로그램이 이걸 써서, 안 해 오면 실습을 시작할 수 없어요. 준비 4~6은 선택이에요.</li>
+<li><b>2시간</b> Dictionary 확인(5분) → 6번 코드 리뷰(40분, 실습 없이) → 모듈풀 맛보기(25분) → 버그 고치기 실습: 프로그램·Screen 만들기(10분) + 1단계 + 2단계 문의 1·2(30분) → 마무리(10분). 버그 3~5와 변형은 숙제.</li>
+<li><b>시간이 모자라면</b> 리뷰 2·3·5·7은 페이지로 넘기고, 리뷰 6(PBO·PAI)은 꼭 하세요. 모듈풀과 버그 2번이 다 리뷰 6에 기대요.</li>
+<li><b>모듈풀 맛보기</b> 멘토가 화면을 띄워 놓고 한 단계씩 같이 만드세요. 처음 보는 사람은 Get from Dictionary/Program, Output Only, SE93 화면에서 많이 헤매요. 끝나면 “뒤로를 <code>LEAVE TO SCREEN 100</code>으로 바꾸면?”을 직접 해 보게 하면 화면이 쌓이는 걸 눈으로 볼 수 있어요. 메시지는 메시지 클래스 대신 <code>CONCATENATE</code> + <code>MESSAGE … TYPE</code>로 만들어 뒀어요. <code>ZEXA1_MSG</code>의 고객 메시지 번호를 알면 그걸로 바꿔도 돼요.</li>
 <li><b>코드 리뷰 진행</b> 리뷰 1에서 메인만 띄워 놓고 “이 프로그램이 뭘 하는지 말해 봐”부터 시작하세요. 그다음 F5로 <code>get_data</code> → <code>make_seat_data</code> 한 바퀴 → <code>CALL SCREEN</code> → PBO → 뒤로 → PAI까지 디버깅으로 한 번 같이 따라가면 리뷰 6이 바로 이해돼요. 질문은 먼저 멘티에게 묻고 나서 펼치세요.</li>
 <li><b>버그 고치기는 같이</b> 1단계를 다 같이 끝내고 동시에 체크하게 하세요. 2단계 3번은 2번을 고쳐야 보이니 순서대로 가는 게 좋아요.</li>
-<li><b>미리 확인할 것</b> ① 메시지 <code>s000(zrva1_msg)</code>를 멘티 계정에서도 쓸 수 있는지(안 되면 <code>ZEXA1_MSG</code>의 건수 메시지로 바꾸기), ② Custom Control 이름이 틀리면 정말 에러 없이 빈 화면인지, ③ 멘티 세 명 모두 시험 6번 Structure·Table Type이 있는지.</li>
+<li><b>미리 확인할 것</b> ① 메시지 <code>s000(zrva1_msg)</code>를 멘티 계정에서도 쓸 수 있는지(안 되면 <code>ZEXA1_MSG</code>의 건수 메시지로 바꾸기), ② Custom Control 이름이 틀리면 정말 에러 없이 빈 화면인지, ③ Structure 활성화 때 Enhancement Category 경고가 실제로 나오는지(안내 문구가 맞는지).</li>
 <li><b>리뷰 때 물어볼 것</b> “PBO는 언제 다시 돌아?”, “선택 화면으로 돌아가면 전역 변수가 지워져?”, “ALV를 정렬한 거야, Internal Table을 정렬한 거야?”</li>
 </ul></section>
 </main>
@@ -1834,7 +2023,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
   // 코드 안 링크: 상태값 xrefState = 지금 이동해 있는 링크 이름 (없으면 null)
   var xrefState=null;
   function openParents(el){ var d=el.closest('details'); while(d){ d.open=true; d=d.parentElement?d.parentElement.closest('details'):null; } }
-  function go(el){ var r=el.getBoundingClientRect(); window.scrollTo({top: r.top+window.pageYOffset-window.innerHeight/2+r.height/2}); }
+  function go(el){ var r=el.getBoundingClientRect(); var off=r.height>window.innerHeight*0.6 ? 110 : window.innerHeight/2-r.height/2; window.scrollTo({top: r.top+window.pageYOffset-off}); }
   function flash(el){ el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); },1600); }
   function xreset(){
     if(!xrefState) return;
