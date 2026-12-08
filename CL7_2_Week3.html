@@ -1236,6 +1236,12 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl">  <span class="tk-kw">ENDIF</span>.</span>
 <span class="cl"></span>
 <span class="cl"><span class="tk-kw">ENDFORM</span>.</span></code></pre></div>
+<div class="code"><div class="cap">Screen 100 · Flow Logic</div><button class="copy" type="button">복사</button><pre><code><span class="tk-kw">PROCESS</span> <span class="tk-kw">BEFORE</span> <span class="tk-kw">OUTPUT</span>.
+  <span class="tk-kw">MODULE</span> <a href="#xr-pbo-to" class="xref" id="xr-pbo-from" data-xref="pbo" title="누르면 이 Module 코드로 이동">status_0100</a>.
+
+<span class="tk-kw">PROCESS</span> <span class="tk-kw">AFTER</span> <span class="tk-kw">INPUT</span>.
+  <span class="tk-kw">MODULE</span> <a href="#xr-pai-to" class="xref" id="xr-pai-from" data-xref="pai" title="누르면 이 Module 코드로 이동">user_command_0100</a>.</code></pre></div>
+<p class="sub">Flow Logic의 <code>MODULE status_0100.</code> · <code>MODULE user_command_0100.</code> 이름을 <b>더블클릭</b>하면 Module을 만들 Include를 물어봐요. (여기서는 Module 이름을 누르면 그 코드로 이동해요.) 여기서 <code>_O01</code> · <code>_I01</code>을 고르면 아래 두 Include에 Module이 생겨요.</p>
 <div id="xr-inco01-to" class="xblock code"><div class="cap"><button type="button" class="xback" data-xref="inco01" hidden>↩ 원래 위치로</button>YG<mark class="gno">##</mark>_MT3_ALV_O01 · PBO Module</div><button class="copy" type="button">복사</button><pre><code><span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp; Include          YG&#35;&#35;_MT3_ALV_O01</span></span>
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
@@ -1247,7 +1253,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*&amp;</span></span>
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
-<span class="cl"><span class="tk-kw">MODULE</span> status_0100 <span class="tk-kw">OUTPUT</span>.</span>
+<span class="cl"><span class="xline" id="xr-pbo-to"><span class="tk-kw">MODULE</span> status_0100 <span class="tk-kw">OUTPUT</span>.</span><button type="button" class="xback" data-xref="pbo" hidden>↩ 원래 위치로</button></span>
 <span class="cl"></span>
 <span class="cl"><span class="tk-cmt">* PBO가 실행될 때마다 객체가 생성되는 것을 방지하기 위해</span></span>
 <span class="cl"><span class="tk-cmt">* Container 객체가 생성되어 있지 않은 경우에만 실행한다.</span></span>
@@ -1296,7 +1302,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl"><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span></span>
 <span class="cl"><span class="tk-cmt">*       text</span></span>
 <span class="cl"><span class="tk-cmt">*----------------------------------------------------------------------*</span></span>
-<span class="cl"><span class="tk-kw">MODULE</span> user_command_0100 <span class="tk-kw">INPUT</span>.</span>
+<span class="cl"><span class="xline" id="xr-pai-to"><span class="tk-kw">MODULE</span> user_command_0100 <span class="tk-kw">INPUT</span>.</span><button type="button" class="xback" data-xref="pai" hidden>↩ 원래 위치로</button></span>
 <span class="cl"></span>
 <span class="cl"><span class="tk-cmt">* 사용자가 발생시킨 Function Code에 따라 로직을 수행한다.</span></span>
 <span class="cl">  <span class="tk-kw">CASE</span> <span class="xuse" data-v="ok_code">ok_code</span>.</span>
@@ -1322,11 +1328,6 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <span class="cl">  <span class="tk-kw">CLEAR</span> <span class="xuse" data-v="ok_code">ok_code</span>.</span>
 <span class="cl"></span>
 <span class="cl"><span class="tk-kw">ENDMODULE</span>.</span></code></pre></div>
-<div class="code"><div class="cap">Screen 100 · Flow Logic</div><button class="copy" type="button">복사</button><pre><code><span class="tk-kw">PROCESS</span> <span class="tk-kw">BEFORE</span> <span class="tk-kw">OUTPUT</span>.
-  <span class="tk-kw">MODULE</span> status_0100.
-
-<span class="tk-kw">PROCESS</span> <span class="tk-kw">AFTER</span> <span class="tk-kw">INPUT</span>.
-  <span class="tk-kw">MODULE</span> user_command_0100.</code></pre></div>
 </details>
 </section>
 <section id="review">
@@ -1350,7 +1351,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <p><span class="loc"><b>_F01</b> · FORM make_seat_data · <span class="ln">49~152줄</span></span> <span class="loc"><b>_F01</b> · FORM calc_ratio · <span class="ln">163~177줄</span></span></p>
 <div class="table-wrap"><table><tr><th>순서</th><th>줄</th><th>하는 일</th></tr>
 <tr><td>①</td><td>54</td><td><code>CLEAR gt_seat</code> · 다시 조회할 때 이전 결과가 남지 않게</td></tr><tr><td>②</td><td>60~72</td><td>총 좌석 · 총 예약 · 총 잔여 계산</td></tr><tr><td>③</td><td>78~80</td><td>Checkbox가 체크돼 있고 잔여 0이면 <code>CONTINUE</code> → 아래를 하나도 안 하고 다음 줄로</td></tr><tr><td>④</td><td>85~98</td><td><code>calc_ratio</code>를 세 번 · 같은 계산을 FORM 하나로</td></tr><tr><td>⑤</td><td>101~109</td><td>잔여석에 따라 신호등 아이콘 (200 초과 초록 · 10 초과 노랑 · 나머지 빨강)</td></tr><tr><td>⑥</td><td>113~121</td><td><code>READ TABLE … BINARY SEARCH</code>로 항공사명 찾기 · 못 찾으면 <code>CLEAR gs_scarr</code></td></tr><tr><td>⑦</td><td>127~148</td><td><code>CLEAR gs_seat</code> → <code>MOVE-CORRESPONDING</code> → 나머지 칸 채우기 → <code>APPEND</code></td></tr></table></div>
-<ul><li><code>calc_ratio</code>는 <code>USING VALUE(…)</code>로 값을 받고 <code>CHANGING</code>으로 결과를 돌려줘요. 총 예약이 0이면 나누지 않고 0을 넣어요.</li><li>⑥에서 못 찾았을 때 <code>CLEAR</code>를 안 하면, <b>앞 줄의 항공사명</b>이 그대로 남아서 엉뚱한 이름이 찍혀요.</li></ul>
+<ul><li><code>calc_ratio</code>는 <code>USING VALUE(…)</code>로 값을 받고 <code>CHANGING</code>으로 결과를 돌려줘요. 총 예약이 0이면 나누지 않고 0을 넣어요. 참고로 ABAP은 <b>0 ÷ 0은 덤프 없이 0</b>이라서, 이 코드에서는 IF가 없어도 덤프는 안 나요(등급 예약도 0이니까). 그래도 0으로 나누는 곳은 미리 막아 두는 게 습관이에요.</li><li>⑥에서 못 찾았을 때 <code>CLEAR</code>를 안 하면, <b>앞 줄의 항공사명</b>이 그대로 남아서 엉뚱한 이름이 찍혀요.</li></ul>
 <details class="help"><summary>질문 · ③의 <code>CONTINUE</code>를 ⑦ 뒤로 옮기면?</summary><div class="help-b"><p>이미 <code>APPEND</code>한 뒤라 걸러지지 않아요. 건너뛸 줄은 <b>계산하기 전에</b> 빼는 게 맞아요. 쓸데없는 계산도 줄고요.</p></div></details><details class="help"><summary>질문 · <code>MOVE-CORRESPONDING</code>은 어떤 칸을 옮겨요?</summary><div class="help-b"><p>두 Structure에서 <b>이름이 같은 칸</b>만 옮겨요. 여기서는 CARRID, CONNID, FLDATE. 이름이 다른 칸(TOT_MAX 등)은 직접 넣어야 해요.</p></div></details><details class="help"><summary>질문 · 비율 계산에서 <code>p_occ</code>, <code>p_total</code>은 정수(<code>TYPE i</code>)인데 소수점이 나오는 이유는?</summary><div class="help-b"><p>ABAP은 계산식에 들어간 값과 <b>결과를 받을 변수</b> 중 가장 정밀한 타입으로 계산해요. 결과가 <code>TYPE p DECIMALS 2</code>라서 소수점까지 계산돼요.</p></div></details>
 <h3 class="step">리뷰 5 · 건수 메시지</h3>
 <p><span class="loc"><b>메인</b> · DESCRIBE TABLE · MESSAGE · <span class="ln">43~48줄</span></span></p>
@@ -1361,7 +1362,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <div class="table-wrap"><table><tr><th>때</th><th>도는 것</th><th>하는 일</th></tr>
 <tr><td>화면이 뜨기 직전</td><td>PBO <code>status_0100</code></td><td>처음 한 번만(<code>IF go_container IS INITIAL</code>) Container → ALV Grid → Layout → <code>set_table_for_first_display</code></td></tr><tr><td>버튼을 누른 뒤</td><td>PAI <code>user_command_0100</code></td><td><code>ok_code</code>가 <code>BACK</code>이면 객체 해제(<code>free</code>) → 변수 <code>CLEAR</code> → <code>LEAVE TO SCREEN 0</code></td></tr><tr><td>PAI가 끝나고 같은 화면이면</td><td>PBO 다시</td><td>이미 객체가 있으니 <code>IF</code> 안을 건너뜀</td></tr></table></div>
 <ul><li><code>container_name = 'CCON'</code>은 Screen Layout의 Custom Control <b>이름과 정확히 같아야</b> 해요. 다르면 에러 없이 빈 화면이 나와요.</li><li><code>i_structure_name</code>에 Structure 이름을 주면 ALV가 그 Structure의 Data Element에서 <b>컬럼 제목</b>을 가져와요. 그래서 준비 2에서 Field Label을 정성 들여 넣은 거예요.</li><li><code>it_outtab</code>에는 데이터를 <b>복사해서 주는 게 아니라 Internal Table 자체</b>를 넘겨요. 나중에 <code>gt_seat</code>를 바꾸고 “다시 그려”라고만 하면 돼요. 숙제 변형 3에서 써요.</li><li>버튼의 Function Code가 <code>ok_code</code>에 들어오려면 Element List의 OK 칸에 <code>OK_CODE</code>가 있어야 해요.</li><li>화면 모양은 <a href="#rule">시작 전에</a>의 “Screen 100 예상 모습”을 보세요.</li></ul>
-<details class="help"><summary>질문 · PBO의 <code>IF go_container IS INITIAL</code>을 빼면?</summary><div class="help-b"><p>PBO는 화면이 다시 그려질 때마다 돌아서, 그때마다 Container와 ALV가 <b>새로 만들어져요.</b> 버튼 하나 누를 때마다 객체가 쌓이고 설정도 처음으로 돌아가요.</p></div></details><details class="help"><summary>질문 · BACK에서 <code>free</code>와 <code>CLEAR</code>를 안 하면?</summary><div class="help-b"><p>선택 화면으로 돌아가도 전역 변수 <code>go_container</code>에 값이 남아 있어요. 다시 실행하면 PBO가 “이미 있다”고 보고 <code>IF</code> 안을 건너뛰어서, <b>조건을 바꿔도 처음 표가 그대로</b> 보여요. 버그 고치기에서 만나요.</p></div></details><details class="help"><summary>질문 · <code>LEAVE TO SCREEN 0</code>은 어디로 가요?</summary><div class="help-b"><p><code>CALL SCREEN 100</code>을 부른 곳으로 돌아가요. 여기서는 START-OF-SELECTION이 끝나고 선택 화면으로 가요.</p></div></details>
+<details class="help"><summary>질문 · PBO의 <code>IF go_container IS INITIAL</code>을 빼면?</summary><div class="help-b"><p>PBO는 화면이 다시 그려질 때마다 돌아서, 그때마다 Container와 ALV가 <b>새로 만들어져요.</b> 버튼 하나 누를 때마다 객체가 쌓이고 설정도 처음으로 돌아가요.</p></div></details><details class="help"><summary>질문 · BACK에서 <code>free</code>와 <code>CLEAR</code>를 안 하면?</summary><div class="help-b"><p>이 프로그램에서는 겉으로 차이가 안 보여요. 뒤로 → 선택 화면 → 다시 실행하면 프로그램이 처음부터 다시 시작돼서 전역 변수도 비워지는 것으로 확인됐어요. 그래도 객체를 다 쓰고 나면 정리하는 습관은 중요해요. 모듈풀처럼 <b>한 프로그램 안에서 화면을 오가는</b> 구조에서는 전역 변수가 계속 남아 있어서, 정리하지 않으면 처음 표가 그대로 보이는 일이 생겨요. (시험 7번 Task 6에서 <code>REFRESH_TABLE_DISPLAY</code>가 필요한 이유)</p></div></details><details class="help"><summary>질문 · <code>LEAVE TO SCREEN 0</code>은 어디로 가요?</summary><div class="help-b"><p><code>CALL SCREEN 100</code>을 부른 곳으로 돌아가요. 여기서는 START-OF-SELECTION이 끝나고 선택 화면으로 가요.</p></div></details>
 <h3 class="step">리뷰 7 · 더 읽기 좋게 하려면</h3>
 <p>동작에는 문제가 없지만, 남이 읽을 코드라면 고려해 볼 만한 것들이에요. 실무 코드 리뷰에서 자주 나오는 이야기예요.</p>
 <div class="table-wrap"><table><tr><th>어디</th><th>지금</th><th>이렇게 하면</th></tr>
@@ -1515,7 +1516,7 @@ TABLES scustom.
 </section>
 <section id="bug">
 <h2><span class="lv">버그 고치기</span> 고장 난 좌석 현황 ALV <span class="star">★★★</span></h2>
-<div class="goal"><div><span class="goal-k">목적</span><span><b>남의 코드에서 버그 찾아 고치기 (디버거로 원인 확인)</b></span></div><div><span class="goal-k">연습</span><span>1단계: 화면과 코드의 이름 맞추기 · 2단계: <code>sy-subrc</code> 조건, 객체 해제, LOOP 전 <code>CLEAR</code>, 0으로 나누기, 건수 기준</span></div></div>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>남의 코드에서 버그 찾아 고치기 (디버거로 원인 확인)</b></span></div><div><span class="goal-k">연습</span><span>1단계: 화면과 코드의 이름 맞추기 · 2단계: <code>sy-subrc</code> 조건, IF · ELSEIF 순서, 복사해 쓴 PERFORM, 계산 순서, 건수 기준</span></div></div>
 <h3 class="step">1단계 · 표가 보이게 하기</h3>
 <div class="req"><div class="req-h"><b>요청서</b><span>예약팀 · 새 프로그램이 이상해요</span></div><div class="req-b">다른 개발자가 만들어 둔 좌석 현황 프로그램인데, 실행하면 <b>건수 메시지는 뜨는데 표가 안 보여요.</b> 하얀 화면에 뒤로 버튼만 있어요.</div></div>
 <div class="box"><div class="box-t">⚠ 준비 1~3을 먼저</div><p>이 프로그램도 리뷰 코드와 같은 <code>YG<mark class="gno">##</mark>_MT3_S_SEAT</code> · <code>YG<mark class="gno">##</mark>_MT3_T_SEAT</code>를 써요. <a href="#rule">시작 전에</a>의 <b>준비 1~3</b>(Dictionary)을 해 두지 않으면 “<code>YG<mark class="gno">##</mark>_MT3_T_SEAT</code> 타입이 없다”는 오류로 활성화가 안 돼요. 이건 이번 문제의 버그가 아니에요.</p></div>
@@ -1606,7 +1607,7 @@ TABLES scustom.
 
 <span class="tk-cmt">* 비행일자의 기본 조회 조건을 오늘을 포함한 이후 날짜로 설정.</span>
   so_fdt-sign   = <span class="tk-str">&#x27;I&#x27;</span>.
-  so_fdt-option = <span class="tk-str">&#x27;GE&#x27;</span>.
+  so_fdt-option = <span class="tk-str">&#x27;LE&#x27;</span>.
   so_fdt-low    = sy-datum.
 
 <span class="tk-cmt">* 설정한 조회 조건을 SELECT-OPTIONS의 Internal Table에 추가.</span>
@@ -1623,6 +1624,11 @@ TABLES scustom.
 
 <span class="tk-cmt">* 3~4. 좌석 합계 · 비율 · 아이콘을 계산해서 ALV 출력용 Internal Table에 쌓기.</span>
   <span class="tk-kw">PERFORM</span> make_seat_data.
+
+<span class="tk-cmt">* 5. ALV에 출력할 데이터 건수 저장.</span>
+<span class="tk-cmt">* SELECT문으로 조회한 건수가 아닌,</span>
+<span class="tk-cmt">* 출력용 Internal Table에 담긴 데이터 건수를 저장한다.</span>
+  <span class="tk-kw">DESCRIBE</span> <span class="tk-kw">TABLE</span> gt_seat <span class="tk-kw">LINES</span> gv_cnt.
 
 <span class="tk-cmt">* 6. 건수 메시지 출력.</span>
 <span class="tk-cmt">* &amp;1건의 항공편을 찾았습니다.</span>
@@ -1648,7 +1654,10 @@ TABLES scustom.
       <span class="tk-kw">AND</span> fldate <span class="tk-kw">IN</span> so_fdt.
 
 <span class="tk-cmt">* 1-2. 조회한 데이터 건수 저장.</span>
-  gv_cnt = sy-dbcnt.
+<span class="tk-cmt">* 기존에는 SELECT문으로 조회한 전체 데이터 건수를 저장하였다.</span>
+<span class="tk-cmt">* 이번 문제에서는 ALV에 출력할 데이터 건수를 저장해야 하므로</span>
+<span class="tk-cmt">* 기존 구문을 주석 처리한다.</span>
+<span class="tk-cmt">*  gv_cnt = sy-dbcnt.</span>
 
 
 <span class="tk-cmt">* 2. 항공사 정보 조회.</span>
@@ -1671,6 +1680,11 @@ TABLES scustom.
 <span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
 <span class="tk-kw">FORM</span> make_seat_data .
 
+<span class="tk-cmt">* &lt; Task 3 : 프로그램 복사와 Internal Table에 담기 &gt;</span>
+<span class="tk-cmt">* 재조회 시 이전 조회 결과가 남아 있는 것을 방지하기 위해</span>
+<span class="tk-cmt">* 출력용 Internal Table을 초기화한다.</span>
+  <span class="tk-kw">CLEAR</span> gt_seat.
+
 <span class="tk-cmt">* 4. 조회한 비행일정 데이터를 한 건씩 읽어 처리한다.</span>
   <span class="tk-kw">LOOP</span> <span class="tk-kw">AT</span> gt_sflight <span class="tk-kw">INTO</span> gs_sflight.
 
@@ -1681,13 +1695,13 @@ TABLES scustom.
            + gs_sflight-seatsmax_b
            + gs_sflight-seatsmax_f.
 
+    <span class="tk-cmt">" 총 잔여 좌석 = 총 좌석 - 총 예약 좌석.</span>
+    gv_free = gv_max - gv_occ.
+
     <span class="tk-cmt">" 이코노미 + 비즈니스 + 퍼스트 클래스의 예약 좌석 수.</span>
     gv_occ = gs_sflight-seatsocc
            + gs_sflight-seatsocc_b
            + gs_sflight-seatsocc_f.
-
-    <span class="tk-cmt">" 총 잔여 좌석 = 총 좌석 - 총 예약 좌석.</span>
-    gv_free = gv_max - gv_occ.
 
 
 <span class="tk-cmt">* 4-2. 잔여 좌석이 있는 항공편만 출력.</span>
@@ -1705,7 +1719,7 @@ TABLES scustom.
                        <span class="tk-kw">CHANGING</span> gv_ratio_y.
 
     <span class="tk-cmt">" 비즈니스 클래스 예약 비율.</span>
-    <span class="tk-kw">PERFORM</span> calc_ratio <span class="tk-kw">USING</span>    gs_sflight-seatsocc_b
+    <span class="tk-kw">PERFORM</span> calc_ratio <span class="tk-kw">USING</span>    gs_sflight-seatsocc
                                 gv_occ
                        <span class="tk-kw">CHANGING</span> gv_ratio_c.
 
@@ -1716,11 +1730,11 @@ TABLES scustom.
 
 
 <span class="tk-cmt">* 4-4. 총 잔여 좌석에 따른 신호등 아이콘 결정.</span>
-    <span class="tk-kw">IF</span> gv_free &gt; <span class="tk-num">200</span>.
-      gv_icon = icon_green_light.
-
-    <span class="tk-kw">ELSEIF</span> gv_free &gt; <span class="tk-num">10</span>.
+    <span class="tk-kw">IF</span> gv_free &gt; <span class="tk-num">10</span>.
       gv_icon = icon_yellow_light.
+
+    <span class="tk-kw">ELSEIF</span> gv_free &gt; <span class="tk-num">200</span>.
+      gv_icon = icon_green_light.
 
     <span class="tk-kw">ELSE</span>.
       gv_icon = icon_red_light.
@@ -1785,10 +1799,12 @@ TABLES scustom.
 <span class="tk-cmt">* 총 예약 좌석이 0인 경우 0으로 나누는 오류를 방지한다.</span>
   <span class="tk-kw">IF</span> p_total = <span class="tk-num">0</span>.
     p_ratio = <span class="tk-num">0</span>.
-  <span class="tk-kw">ENDIF</span>.
 
+  <span class="tk-kw">ELSE</span>.
 <span class="tk-cmt">* 등급별 예약 비율 = 해당 등급의 예약 좌석 / 총 예약 좌석 * 100.</span>
-  p_ratio = <span class="tk-num">100</span> * p_occ / p_total.
+    p_ratio = <span class="tk-num">100</span> * p_occ / p_total.
+
+  <span class="tk-kw">ENDIF</span>.
 
 <span class="tk-kw">ENDFORM</span>.
 <span class="tk-kw">MODULE</span> status_0100 <span class="tk-kw">OUTPUT</span>.
@@ -1838,6 +1854,16 @@ TABLES scustom.
 
     <span class="tk-kw">WHEN</span> <span class="tk-str">&#x27;BACK&#x27;</span>.
 
+<span class="tk-cmt">* ALV Grid와 Container 객체를 해제한다.</span>
+<span class="tk-cmt">* 재조회 시 새로운 데이터를 기준으로 ALV를 생성하기 위함이다.</span>
+      <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> go_alv_grid-&gt;free.
+      <span class="tk-kw">CALL</span> <span class="tk-kw">METHOD</span> go_container-&gt;free.
+
+<span class="tk-cmt">* Reference 변수를 초기화한다.</span>
+      <span class="tk-kw">CLEAR</span>: go_alv_grid,
+             go_container,
+             ok_code.
+
 <span class="tk-cmt">* Screen 100을 종료하고 이전 화면으로 돌아간다.</span>
       <span class="tk-kw">LEAVE</span> <span class="tk-kw">TO</span> <span class="tk-kw">SCREEN</span> <span class="tk-num">0</span>.
 
@@ -1850,16 +1876,16 @@ TABLES scustom.
 <h4>힌트</h4>
 <details class="help"><summary>힌트 1</summary><div class="help-b"><p>에러가 안 나고 표만 안 보이면, ALV를 “어디에” 그릴지가 잘못됐을 가능성이 커요. <code>CREATE OBJECT go_container</code>에 넘기는 값을 보세요.</p></div></details><details class="help"><summary>힌트 2</summary><div class="help-b"><p>그 값과 Screen 100 Layout의 Custom Control 이름을 나란히 비교해 보세요.</p></div></details>
 <details class="help ans"><summary>1단계 정답 보기</summary><div class="help-b"><p class="sub">줄 번호는 위 코드를 그대로 붙여넣었을 때 기준이에요.</p><div class="table-wrap"><table><tr><th>증상</th><th>어디</th><th>원인</th><th>고치는 법</th></tr>
-<tr><td>표가 안 보임</td><td><b>MODULE status_0100</b><br><span class="sub">282줄</span></td><td><code>container_name = 'CON'</code>인데 화면의 Custom Control 이름은 <code>CCON</code>. 이름이 다르면 에러 없이 아무것도 안 그려요.</td><td><code>'CCON'</code>으로 맞추기</td></tr></table></div></div></details>
+<tr><td>표가 안 보임</td><td><b>MODULE status_0100</b><br><span class="sub">297줄</span></td><td><code>container_name = 'CON'</code>인데 화면의 Custom Control 이름은 <code>CCON</code>. 이름이 다르면 에러 없이 아무것도 안 그려요.</td><td><code>'CCON'</code>으로 맞추기</td></tr></table></div></div></details>
 <label class="gate"><input type="checkbox" id="q5-gate"><span><b>1단계 해결</b> · 실행하면 ALV 표가 보여요</span></label>
 <div id="q5-step2" hidden>
 <h3 class="step">2단계 · 쓰다 보니 생긴 문제들</h3>
-<div class="req"><div class="req-h"><b>요청서</b><span>운영 문의 · 현업 5건 접수</span></div><div class="req-b">이제 표는 나오는데, 며칠 써 보니 이상한 데가 있어요.<ol class="tickets"><li>“<b>항공사명 칸이 전부 비어</b> 있어요.”</li><li>“뒤로 가서 조건을 바꿔 다시 실행해도 <b>표가 처음 그대로</b>예요.”</li><li>“(2번 고친 뒤) 다시 실행할 때마다 <b>줄이 계속 늘어나요</b>.”</li><li>“예약이 하나도 없는 일정이 섞이면 <b>덤프(ZERODIVIDE)</b>가 나요.”</li><li>“‘잔여석 있는 항공편만’을 체크하고 <b>처음</b> 실행하면, <b>메시지의 건수가 표 줄 수보다 많아요</b>.”</li></ol></div></div>
+<div class="req"><div class="req-h"><b>요청서</b><span>운영 문의 · 현업 5건 접수</span></div><div class="req-b">이제 표는 나오는데, 며칠 써 보니 이상한 데가 있어요.<ol class="tickets"><li>“<b>항공사명 칸이 전부 비어</b> 있어요.”</li><li>“<b>초록불이 하나도 없어요.</b> 잔여석이 300석 넘는 일정도 노란불이에요.”</li><li>“<b>비즈니스 %가 이코노미 %와 늘 똑같아요.</b> 세 비율을 더해도 100이 안 돼요.”</li><li>“<b>총 잔여 숫자가 틀려요.</b> 총 좌석 − 총 예약이랑 안 맞는 줄이 대부분이고, 맨 첫 줄은 잔여가 총 좌석이랑 똑같아요.”</li><li>“앞으로 탈 비행기를 보려는데, 처음 화면 비행일자 기본값대로 실행하면 <b>이미 지난 날짜 일정만</b> 나와요.”</li></ol></div></div>
 <p><b>1단계에서 고친 코드 그대로</b> 이어서 하세요. 이번에도 <b>디버거로 원인을 확인한 다음에</b> 고치는 게 규칙이에요.</p>
 <h4>힌트</h4>
-<details class="help"><summary>힌트 3</summary><div class="help-b"><p>문의 1: <code>READ TABLE gt_scarr</code> 바로 다음 줄에 Breakpoint를 걸고 <code>sy-subrc</code>와 <code>gs_scarr</code>를 보세요. 찾았는데 왜 비워지나요? 그 위 주석이 하는 말과 코드를 비교해 보세요.</p></div></details><details class="help"><summary>힌트 4</summary><div class="help-b"><p>문의 2: 두 번째 실행에서 PBO <code>status_0100</code>은 <code>IF</code> 안으로 들어가나요? 들어가지 않는다면 <code>go_container</code>에는 왜 값이 남아 있을까요? 뒤로 버튼을 눌렀을 때 무엇을 정리하고 나가야 했을까요? (리뷰 6 질문)</p></div></details><details class="help"><summary>힌트 5</summary><div class="help-b"><p>문의 3: 두 번째 실행에서 LOOP에 들어가기 직전 <code>gt_seat</code>에는 몇 줄이 들어 있나요? 선택 화면으로 돌아가도 전역 변수 값은 남아 있어요.</p></div></details><details class="help"><summary>힌트 6</summary><div class="help-b"><p>문의 4: <code>calc_ratio</code>에서 <code>p_total</code>이 0일 때 어느 줄까지 실행되는지 F5로 따라가 보세요. 예약 0인 일정을 못 찾겠으면, 디버거에서 <code>gv_occ</code> 값을 직접 0으로 바꿔서 재현할 수 있어요.</p></div></details><details class="help"><summary>힌트 7</summary><div class="help-b"><p>문의 5: 건수 <code>gv_cnt</code>는 어디서 채워지나요? 그 값은 “읽은 줄 수”인가요, “보여 줄 줄 수”인가요? (리뷰 5)</p></div></details>
+<details class="help"><summary>힌트 3</summary><div class="help-b"><p>문의 1: <code>READ TABLE gt_scarr</code> 바로 다음 줄에 Breakpoint를 걸고 <code>sy-subrc</code>와 <code>gs_scarr</code>를 보세요. 찾았는데 왜 비워지나요? 그 위 주석이 하는 말과 코드를 비교해 보세요.</p></div></details><details class="help"><summary>힌트 4</summary><div class="help-b"><p>문의 2: 잔여석 300석인 줄에서 아이콘을 정하는 IF로 F5를 따라가 보세요. 300은 첫 번째 조건에서 이미 참이 돼요. IF · ELSEIF는 <b>위에서부터 처음 참인 곳 하나만</b> 실행해요.</p></div></details><details class="help"><summary>힌트 5</summary><div class="help-b"><p>문의 3: 비율을 구하는 PERFORM 세 줄을 나란히 놓고 넘기는 값을 비교해 보세요. 복사해서 만든 줄은 한 군데만 안 바뀌기 쉬워요. (지난주 SELECT 세 개와 같은 실수)</p></div></details><details class="help"><summary>힌트 6</summary><div class="help-b"><p>문의 4: LOOP 두 번째 회차에서 <code>gv_free</code>를 계산하는 줄에 멈춰서 <code>gv_occ</code> 값을 보세요. 지금 줄의 예약 수인가요, <b>앞 줄의 예약 수</b>인가요? 코드는 위에서 아래로 한 줄씩 실행돼요.</p></div></details><details class="help"><summary>힌트 7</summary><div class="help-b"><p>문의 5: 선택 화면의 비행일자 칸 앞 아이콘(조건 기호)을 보세요. 이 기본값은 어디서 넣었죠? 리뷰 2에서 본 <code>SIGN</code> · <code>OPTION</code> · <code>LOW</code>를 다시 읽어 보세요.</p></div></details>
 <details class="help ans"><summary>2단계 원인과 정답 보기</summary><div class="help-b"><p class="sub">“어디”는 FORM(또는 Module) · 위치 · 줄 번호 순이에요. 줄 번호는 1단계만 고치고 그대로 둔 코드 기준이에요.</p><div class="table-wrap"><table><tr><th>문의</th><th>어디</th><th>원인</th><th>고치는 법</th></tr>
-<tr><td>1. 항공사명이 전부 빔</td><td><b>FORM make_seat_data</b><br>READ TABLE 바로 아래 IF<br><span class="sub">215줄</span></td><td><code>IF sy-subrc = 0</code>이라서 <b>찾았을 때</b> 지우고 있어요. 주석은 “없는 경우”라고 하는데 코드가 반대예요.</td><td><code>IF sy-subrc &lt;&gt; 0.</code></td></tr><tr><td>2. 다시 실행해도 그대로</td><td><b>MODULE user_command_0100</b><br>WHEN 'BACK' 안<br><span class="sub">317~320줄</span></td><td>뒤로 갈 때 객체를 해제하지 않아서 <code>go_container</code>가 남아 있어요. 다음 실행의 PBO가 <code>IF</code> 안을 건너뛰고 처음 만든 ALV를 그대로 보여 줘요.</td><td><code>LEAVE TO SCREEN 0</code> 앞에 두 객체를 <code>free</code>하고 변수를 <code>CLEAR</code><br><span class="sub">원본 <code>_I01</code> 21~27줄과 같게</span></td></tr><tr><td>3. 줄이 계속 늘어남</td><td><b>FORM make_seat_data</b><br>LOOP 바로 앞<br><span class="sub">153줄 위</span></td><td>LOOP 전에 <code>gt_seat</code>를 비우지 않아서 이전 결과 뒤에 계속 <code>APPEND</code>돼요. 2번 때문에 화면이 안 바뀌어서 가려져 있던 버그예요.</td><td>LOOP 앞에 <code>CLEAR gt_seat.</code></td></tr><tr><td>4. ZERODIVIDE 덤프</td><td><b>FORM calc_ratio</b><br>IF 다음 나누기 줄<br><span class="sub">264~269줄</span></td><td>0이면 0을 넣지만 <code>ENDIF</code> 뒤의 나누기가 <b>그래도 실행</b>돼요.</td><td>나누기 줄을<br><code>ELSE</code> 안으로</td></tr><tr><td>5. 건수가 더 많음</td><td><b>FORM get_data</b><br>SFLIGHT SELECT 바로 아래<br><span class="sub">129줄</span><br><b>메인 START-OF-SELECTION</b><br>PERFORM make_seat_data 다음<br><span class="sub">103줄 뒤</span></td><td><code>gv_cnt = sy-dbcnt</code>는 SELECT로 <b>읽은</b> 줄 수예요. Checkbox로 건너뛴 줄까지 세요.</td><td>129줄 지우고, 메인 <code>MESSAGE</code> 앞에<br><code>DESCRIBE TABLE</code><br><code>&nbsp;&nbsp;gt_seat</code><br><code>&nbsp;&nbsp;LINES gv_cnt.</code></td></tr></table></div><p>1·3·5번은 덤프나 에러 없이 <b>조용히 틀린 결과</b>가 나와요. 특히 3번은 2번에 가려져 있다가, 2번을 고치고 나서야 보여요. 실무에서도 하나를 고치면 숨어 있던 다른 문제가 드러나는 일이 많아요.</p></div></details>
+<tr><td>1. 항공사명이 전부 빔</td><td><b>FORM make_seat_data</b><br>READ TABLE 바로 아래 IF<br><span class="sub">228줄</span></td><td><code>IF sy-subrc = 0</code>이라서 <b>찾았을 때</b> 지우고 있어요. 주석은 “없는 경우”라고 하는데 코드가 반대예요.</td><td><code>IF sy-subrc &lt;&gt; 0.</code></td></tr><tr><td>2. 초록불이 없음</td><td><b>FORM make_seat_data</b><br>신호등 아이콘 IF<br><span class="sub">210~215줄</span></td><td><code>IF gv_free &gt; 10</code>이 먼저라서 200 넘는 값도 여기서 참이 되고 끝나요. <code>ELSEIF gv_free &gt; 200</code>에는 절대 못 가요.</td><td>큰 조건(200)을<br>먼저 검사하게<br>두 조건 순서 바꾸기</td></tr><tr><td>3. 비즈니스 % = 이코노미 %</td><td><b>FORM make_seat_data</b><br>비즈니스 클래스 PERFORM<br><span class="sub">199줄</span></td><td>비즈니스 비율을 구하는 PERFORM에 <code>seatsocc_b</code>가 아니라 이코노미의 <code>seatsocc</code>를 넘기고 있어요. 위 줄을 복사하고 안 고친 실수예요.</td><td><code>gs_sflight-seatsocc_b</code>로</td></tr><tr><td>4. 총 잔여가 틀림</td><td><b>FORM make_seat_data</b><br>4-1 좌석 계산<br><span class="sub">176~181줄</span></td><td><code>gv_free = gv_max - gv_occ</code>가 <code>gv_occ</code>를 계산하기 <b>전에</b> 있어요. 그래서 <b>앞 줄의 예약 수</b>로 빼고, 첫 줄은 <code>gv_occ</code>가 아직 0이라 잔여 = 총 좌석이 돼요. 잔여로 정하는 아이콘과 Checkbox 거르기까지 같이 틀려요.</td><td>잔여 계산 줄을<br><code>gv_occ</code> 계산<br>아래로 옮기기</td></tr><tr><td>5. 지난 일정만 나옴</td><td><b>INITIALIZATION</b><br>so_fdt 기본값<br><span class="sub">87줄</span></td><td><code>so_fdt-option = 'LE'</code>(이하)라서 “오늘 <b>이전</b>”이 기본 조건이 됐어요. 원래는 <code>GE</code>(이상)여야 “오늘 이후”예요.</td><td><code>'GE'</code>로</td></tr></table></div><p>다섯 개 모두 덤프나 에러 없이 <b>조용히 틀린 결과</b>가 나와요. 화면을 대충 보면 넘어가기 쉬워서, 실무에서는 숫자 몇 개를 직접 계산해 맞춰 보는 습관이 중요해요.</p></div></details>
 </div>
 </section>
 <section id="hw">
@@ -1952,7 +1978,7 @@ TABLES scustom.
 <h2>멘토용 메모</h2><ul>
 <li><b>미리 공지 (오늘)</b> 디스코드로 “준비 1~3(Dictionary) 꼭 해 오기”를 공지하세요. 버그 고치기 프로그램이 이걸 써서, 안 해 오면 실습을 시작할 수 없어요. 준비 4~6은 선택이에요.</li>
 <li><b>2시간</b> Dictionary 확인(5분) → 6번 코드 리뷰(40분, 실습 없이) → 모듈풀 맛보기(25분) → 버그 고치기 실습: 프로그램·Screen 만들기(10분) + 1단계 + 2단계 문의 1·2(30분) → 마무리(10분). 버그 3~5와 변형은 숙제.</li>
-<li><b>시간이 모자라면</b> 리뷰 2·3·5·7은 페이지로 넘기고, 리뷰 6(PBO·PAI)은 꼭 하세요. 모듈풀과 버그 2번이 다 리뷰 6에 기대요.</li>
+<li><b>시간이 모자라면</b> 리뷰 2·3·5·7은 페이지로 넘기고, 리뷰 6(PBO·PAI)은 꼭 하세요. 모듈풀이 리뷰 6에 기대요.</li>
 <li><b>모듈풀 맛보기</b> 멘토가 화면을 띄워 놓고 한 단계씩 같이 만드세요. 처음 보는 사람은 Get from Dictionary/Program, Output Only, SE93 화면에서 많이 헤매요. 끝나면 “뒤로를 <code>LEAVE TO SCREEN 100</code>으로 바꾸면?”을 직접 해 보게 하면 화면이 쌓이는 걸 눈으로 볼 수 있어요. 메시지는 메시지 클래스 대신 <code>CONCATENATE</code> + <code>MESSAGE … TYPE</code>로 만들어 뒀어요. <code>ZEXA1_MSG</code>의 고객 메시지 번호를 알면 그걸로 바꿔도 돼요.</li>
 <li><b>코드 리뷰 진행</b> 리뷰 1에서 메인만 띄워 놓고 “이 프로그램이 뭘 하는지 말해 봐”부터 시작하세요. 그다음 F5로 <code>get_data</code> → <code>make_seat_data</code> 한 바퀴 → <code>CALL SCREEN</code> → PBO → 뒤로 → PAI까지 디버깅으로 한 번 같이 따라가면 리뷰 6이 바로 이해돼요. 질문은 먼저 멘티에게 묻고 나서 펼치세요.</li>
 <li><b>버그 고치기는 같이</b> 1단계를 다 같이 끝내고 동시에 체크하게 하세요. 2단계 3번은 2번을 고쳐야 보이니 순서대로 가는 게 좋아요.</li>
