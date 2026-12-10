@@ -129,24 +129,24 @@
     var st = document.createElement('style');
     st.textContent =
       // 넓은 화면: 본문 왼쪽에 고정 / 좁은 화면(창 반쪽 등): 왼쪽 아래 '목차' 버튼으로 열고 닫기
-      '.side-toc{position:fixed;z-index:60;top:' + (inFrame ? '1.2rem' : '4.2rem') + ';width:13.5rem;' +
-      'max-height:calc(100vh - ' + (inFrame ? '2.4rem' : '5.4rem') + ');overflow:auto;' +
+      '.side-toc{position:fixed;z-index:60;top:' + (inFrame ? '1.2rem' : 'calc(var(--wknav-h,3.3rem) + 1rem)') + ';width:13.5rem;' +
+      'max-height:calc(100vh - ' + (inFrame ? '2.4rem' : 'var(--wknav-h,3.3rem) - 2rem') + ');overflow:auto;' +
       'font-family:var(--font-body,sans-serif);font-size:.82rem;line-height:1.45;padding:.2rem .2rem .6rem}' +
-      '.st-btn{display:none;position:fixed;z-index:61;left:1rem;top:' + (inFrame ? '.8rem' : '3.9rem') + ';cursor:pointer;' +
+      '.st-btn{display:none;position:fixed;z-index:61;left:1rem;top:' + (inFrame ? '.8rem' : 'calc(var(--wknav-h,3.3rem) + .6rem)') + ';cursor:pointer;' +
       'font:600 .82rem var(--font-body,sans-serif);color:var(--fg,#1b2330);background:var(--paper,#fff);' +
       'border:1px solid var(--line,#dde3ea);border-radius:999px;padding:.45rem .95rem;box-shadow:0 2px 8px rgba(0,0,0,.12)}' +
       '.st-btn:hover{background:var(--accent-soft,#e9f0fb)}' +
       '@media (min-width:1320px){.side-toc{left:max(1rem,calc(50% - 25rem - 15.5rem))}}' +
       '@media (max-width:1319px){' +
         '.st-btn{display:block}' +
-        '.side-toc{left:0;top:0;bottom:0;max-height:none;width:16rem;padding:' + (inFrame ? '3.4rem' : '6.4rem') + ' .6rem 2rem;' +
+        '.side-toc{left:0;top:0;bottom:0;max-height:none;width:16rem;padding:' + (inFrame ? '3.4rem' : 'calc(var(--wknav-h,3.3rem) + 3.1rem)') + ' .6rem 2rem;' +
         'background:var(--paper,#fff);border-right:1px solid var(--line,#dde3ea);box-shadow:4px 0 16px rgba(0,0,0,.12);' +
         'transform:translateX(-105%);transition:transform .18s ease;visibility:hidden}' +
         '.side-toc.open{transform:none;visibility:visible}' +
         // 고정: 패널을 열어 둔 채 본문을 오른쪽으로 밀기
         'html.st-pinned .st-btn{display:none}' +
         'html.st-pinned .side-toc{transform:none;visibility:visible;box-shadow:none;width:14.5rem;' +
-        'top:' + (inFrame ? '0' : '3.3rem') + ';padding:1rem .6rem 2rem}' +
+        'top:' + (inFrame ? '0' : 'var(--wknav-h,3.3rem)') + ';padding:1rem .6rem 2rem}' +
         'html.st-pinned body{padding-left:14.5rem}' +
         '.side-toc .st-pin{display:inline-block}' +
       '}' +
@@ -345,31 +345,90 @@
     '.wk-nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;' +
     'padding:.55rem 1rem;background:var(--paper,#fff);border-bottom:1px solid var(--line,#dde3ea);' +
     'font-family:var(--font-body,sans-serif);font-size:.9rem}' +
-    '.wk-nav a,.wk-nav span{padding:.25rem .7rem;border-radius:999px;text-decoration:none;' +
-    'border:1px solid var(--line,#dde3ea);color:var(--fg,#1b2330)}' +
-    '.wk-nav a:hover{background:var(--accent-soft,#e9f0fb)}' +
-    '.wk-nav .on{background:var(--accent,#2357a8);border-color:var(--accent,#2357a8);color:#fff;font-weight:700}' +
+    '.wk-nav > a,.wk-nav > span:not(.dd),.wk-nav .dd-btn{padding:.25rem .7rem;border-radius:999px;text-decoration:none;' +
+    'border:1px solid var(--line,#dde3ea);color:var(--fg,#1b2330);background:var(--paper,#fff);font:inherit;cursor:pointer}' +
+    '.wk-nav > a:hover,.wk-nav .dd-btn:hover{background:var(--accent-soft,#e9f0fb)}' +
     '.wk-nav .off{opacity:.35;cursor:default}' +
-    '.wk-nav .home{margin-right:.4rem;font-weight:700}' +
-    '.wk-nav .mentor{margin-left:auto;border-color:#e0b84c;background:#fff6dc;color:#7a5a00;font-size:.8rem}';
+    '.wk-nav .home{margin-right:auto;font-weight:700}' +
+    '.wk-nav .wk-btn{min-width:6.2rem;font-weight:700}' +
+    '.wk-nav .refs .dd-btn{border-color:#b9cbe8;color:var(--accent,#2357a8);font-weight:600}' +
+    '.wk-nav > span.mentor{border-color:#e0b84c;background:#fff6dc;color:#7a5a00;font-size:.8rem;cursor:default}' +
+    '.wk-nav .dd{position:relative;display:inline-block}' +
+    '.wk-nav .dd-menu{position:absolute;top:calc(100% + .35rem);left:50%;transform:translateX(-50%);z-index:70;display:grid;gap:.15rem;' +
+    'min-width:11rem;padding:.35rem;background:var(--paper,#fff);border:1px solid var(--line,#dde3ea);border-radius:12px;' +
+    'box-shadow:0 6px 20px rgba(27,35,48,.14)}' +
+    '.wk-nav .dd-menu[hidden]{display:none}' +
+    '.wk-nav .dd-menu.right{left:auto;right:0;transform:none}' +
+    '.wk-nav .dd-menu a,.wk-nav .dd-menu span{display:block;padding:.4rem .7rem;border-radius:8px;color:var(--fg,#1b2330);' +
+    'text-decoration:none;white-space:nowrap}' +
+    '.wk-nav .dd-menu a:hover{background:var(--accent-soft,#e9f0fb);color:var(--accent,#2357a8)}' +
+    '.wk-nav .dd-menu .on{background:var(--accent,#2357a8);color:#fff;font-weight:700}' +
+    '.wk-nav .dd-menu .off{opacity:.45}' +
+    '.wk-nav .dd-menu .pre{color:var(--muted,#5a6574)}' +
+    '@media (max-width:560px){.wk-nav .refs .lbl{display:none}}';
   document.head.appendChild(css);
 
   var nav = document.createElement('nav');
   nav.className = 'wk-nav';
   document.body.insertBefore(nav, document.body.firstChild);
 
-  var html = '<a class="home" href="index.html">' + CONFIG.team + '</a>';
+  // 열린 주차 중 바로 앞·뒤 주차
+  var prevW = 0, nextW = 0;
+  for (var q = current - 1; q >= 1; q--) { if (isOpen(q)) { prevW = q; break; } }
+  for (var r = current + 1; r <= maxWeek; r++) { if (isOpen(r)) { nextW = r; break; } }
+
+  var menu = '';
   for (var n = 1; n <= maxWeek; n++) {
+    // 공개일 전 주차는 멘토 모드여도 자물쇠 표시 (멘토는 눌러서 미리 볼 수 있음)
+    var lockTxt = isReleased(n) ? n + '주차' : '🔒 ' + n + '주차 · ' + label(n) + ' 오픈';
     if (n === current) {
-      html += '<span class="on">' + n + '주차</span>';
+      menu += '<span class="on">' + lockTxt + '</span>';
     } else if (isOpen(n)) {
-      html += '<a href="' + CONFIG.prefix + n + '.html">' + n + '주차</a>';
+      menu += '<a href="' + CONFIG.prefix + n + '.html"' + (isReleased(n) ? '' : ' class="pre"') + '>' + lockTxt + '</a>';
     } else {
-      html += '<span class="off" title="' + label(n) + ' 오픈">🔒 ' + n + '주차</span>';
+      menu += '<span class="off">' + lockTxt + '</span>';
     }
   }
+
+  var html = '<a class="home" href="index.html">' + CONFIG.team + '</a>';
+  html += prevW ? '<a href="' + CONFIG.prefix + prevW + '.html" title="이전 주차">‹</a>' : '<span class="off">‹</span>';
+  html += '<span class="dd"><button type="button" class="dd-btn wk-btn" aria-haspopup="true" aria-expanded="false">' +
+          current + '주차 ▾</button><span class="dd-menu" hidden>' + menu + '</span></span>';
+  html += nextW ? '<a href="' + CONFIG.prefix + nextW + '.html" title="다음 주차">›</a>' : '<span class="off">›</span>';
+  html += '<span class="dd refs"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">📘 <span class="lbl">강사님 자료</span> ▾</button>' +
+          '<span class="dd-menu right" hidden>' +
+          '<a href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">ABAP 첫걸음 교재 ↗</a>' +
+          '<a href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">SAP Developer Academy ↗</a>' +
+          '</span></span>';
   if (isPreview()) {
     html += '<span class="mentor" title="공개 전 주차도 보이는 상태">멘토 모드</span>';
   }
   nav.innerHTML = html;
+
+  // 이동 바 높이 (좁은 화면에서 두 줄이 되면 목차 버튼·목차 위치도 같이 내려가게)
+  function navH() { document.documentElement.style.setProperty('--wknav-h', nav.offsetHeight + 'px'); }
+  navH();
+  window.addEventListener('resize', navH);
+
+  // 펼침 메뉴 열고 닫기
+  function closeMenus(except) {
+    var ms = nav.querySelectorAll('.dd-menu');
+    for (var i = 0; i < ms.length; i++) {
+      if (ms[i] === except) continue;
+      ms[i].hidden = true;
+      ms[i].parentNode.querySelector('.dd-btn').setAttribute('aria-expanded', 'false');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.wk-nav .dd-btn');
+    if (b) {
+      var m = b.parentNode.querySelector('.dd-menu');
+      closeMenus(m);
+      m.hidden = !m.hidden;
+      b.setAttribute('aria-expanded', m.hidden ? 'false' : 'true');
+      return;
+    }
+    if (!(e.target.closest && e.target.closest('.wk-nav .dd-menu')) || e.target.closest('a')) closeMenus();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(); });
 })();

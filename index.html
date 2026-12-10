@@ -67,6 +67,80 @@
     opacity: .35;
     cursor: default;
   }
+  .pager .wk-btn {
+    min-width: 6.2rem;
+    font-weight: 700;
+  }
+  /* 펼침 메뉴 (주차 목록 · 강사님 자료) */
+  .dd {
+    position: relative;
+    display: inline-block;
+  }
+  .dd-menu {
+    position: absolute;
+    top: calc(100% + .35rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: grid;
+    gap: .15rem;
+    min-width: 11rem;
+    padding: .35rem;
+    background: #fff;
+    border: 1px solid #dde3ea;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(27, 35, 48, .14);
+  }
+  .dd-menu.right {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .dd-menu button,
+  .dd-menu a {
+    display: block;
+    width: 100%;
+    padding: .4rem .7rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .dd-menu button:hover:not(:disabled),
+  .dd-menu a:hover {
+    background: #e9f0fb;
+    color: #2357a8;
+  }
+  .dd-menu button.on {
+    background: #2357a8;
+    color: #fff;
+    font-weight: 700;
+  }
+  .dd-menu button.pre {
+    color: #5a6574;
+  }
+  .dd-menu button:disabled {
+    opacity: .45;
+    cursor: default;
+  }
+  .refs-dd {
+    margin-left: .2rem;
+  }
+  .refs-dd .dd-btn {
+    border-color: #b9cbe8;
+    color: #2357a8;
+    font-weight: 600;
+  }
+  @media (max-width: 560px) {
+    .refs-dd .lbl {
+      display: none;
+    }
+  }
   .mentor {
     padding: .25rem .7rem;
     border: 1px solid #e0b84c;
@@ -211,43 +285,6 @@
     background: transparent;
   }
 
-  /* ----- 참고 자료 ----- */
-  .refs {
-    margin-top: 2.2rem;
-  }
-  .refs h2 {
-    margin: 0 0 .7rem;
-    font-size: 1.05rem;
-  }
-  .ref {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: .8rem 1.1rem;
-    margin-bottom: .6rem;
-    border: 1px solid #dde3ea;
-    border-radius: 14px;
-    background: #fff;
-    color: inherit;
-    text-decoration: none;
-  }
-  .ref:hover {
-    border-color: #2357a8;
-    box-shadow: 0 2px 10px rgba(35, 87, 168, .12);
-  }
-  .ref-main {
-    flex: 1;
-    min-width: 0;
-  }
-  .ref-name {
-    font-weight: 700;
-  }
-  .ref-url {
-    color: #5a6574;
-    font-size: .8rem;
-    overflow-wrap: anywhere;
-  }
-
   /* ----- 주차 보기 ----- */
   iframe {
     flex: 1;
@@ -263,9 +300,19 @@
 <nav class="pager">
   <a class="title" id="team" href="#">SAP CODE 멘토링</a>
   <span class="nav" id="nav" hidden>
-    <button id="prev" type="button">‹ 이전</button>
-    <span id="pages"></span>
-    <button id="next" type="button">다음 ›</button>
+    <button id="prev" type="button" title="이전 주차">‹</button>
+    <span class="dd">
+      <button class="dd-btn wk-btn" id="wk-btn" type="button" aria-haspopup="true" aria-expanded="false">주차 ▾</button>
+      <span class="dd-menu" id="pages" hidden></span>
+    </span>
+    <button id="next" type="button" title="다음 주차">›</button>
+  </span>
+  <span class="dd refs-dd">
+    <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">📘 <span class="lbl">강사님 자료</span> ▾</button>
+    <span class="dd-menu right" hidden>
+      <a href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">ABAP 첫걸음 교재 ↗</a>
+      <a href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">SAP Developer Academy ↗</a>
+    </span>
   </span>
 </nav>
 
@@ -276,23 +323,6 @@
     <p class="lead">멘토링 날 0시에 그 주 자료가 열려요. 보고 싶은 주차를 누르세요.</p>
     <div class="cards" id="cards"></div>
 
-    <section class="refs">
-      <h2>강사님 자료</h2>
-      <a class="ref" href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">
-        <span class="ref-main">
-          <span class="ref-name">ABAP 첫걸음 교재</span><br>
-          <span class="ref-url">jungds.github.io/abap-basic</span>
-        </span>
-        <span class="card-go">열기 ↗</span>
-      </a>
-      <a class="ref" href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">
-        <span class="ref-main">
-          <span class="ref-name">SAP Developer Academy</span><br>
-          <span class="ref-url">pages-chi-blond.vercel.app/roadmap/abap</span>
-        </span>
-        <span class="card-go">열기 ↗</span>
-      </a>
-    </section>
   </div>
 </section>
 
@@ -386,14 +416,16 @@
       var html = '';
       for (var n = 1; n <= MAX_WEEK; n++) {
         var has = available.indexOf(n) !== -1;
-        var text = M.isOpen(n) ? n + '주차' : '🔒 ' + n + '주차';
+        // 공개일 전 주차는 멘토 모드여도 자물쇠 표시
+        var text = (M.isReleased(n) ? '' : '🔒 ') + n + '주차' +
+          (M.isReleased(n) ? '' : ' · ' + M.openLabel(n) + ' 오픈');
         html += '<button type="button" data-week="' + n + '"' +
-          (n === current ? ' class="on"' : '') +
+          (n === current ? ' class="on"' : (M.isReleased(n) ? '' : ' class="pre"')) +
           (has ? '' : ' disabled') +
-          (M.isOpen(n) ? '' : ' title="' + M.openLabel(n) + ' 오픈"') +
-          '>' + text + '</button> ';
+          '>' + text + '</button>';
       }
       pages.innerHTML = html;
+      document.getElementById('wk-btn').textContent = current + '주차 ▾';
 
       var idx = available.indexOf(current);
       prevBtn.disabled = idx <= 0;
@@ -441,7 +473,34 @@
     });
     pages.addEventListener('click', function (e) {
       var w = e.target.getAttribute('data-week');
-      if (w) go(parseInt(w, 10));
+      if (w) {
+        closeMenus();
+        go(parseInt(w, 10));
+      }
+    });
+
+    // ----- 펼침 메뉴 열고 닫기 -----
+    function closeMenus(except) {
+      var ms = document.querySelectorAll('.dd-menu');
+      for (var i = 0; i < ms.length; i++) {
+        if (ms[i] === except) continue;
+        ms[i].hidden = true;
+        ms[i].parentNode.querySelector('.dd-btn').setAttribute('aria-expanded', 'false');
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.dd-btn');
+      if (b) {
+        var m = b.parentNode.querySelector('.dd-menu');
+        closeMenus(m);
+        m.hidden = !m.hidden;
+        b.setAttribute('aria-expanded', m.hidden ? 'false' : 'true');
+        return;
+      }
+      if (!e.target.closest('.dd-menu') || e.target.closest('a')) closeMenus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenus();
     });
     prevBtn.addEventListener('click', function () {
       go(available[available.indexOf(current) - 1]);
