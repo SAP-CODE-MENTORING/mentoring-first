@@ -104,14 +104,15 @@
   }
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: .9rem;
+    gap: .7rem;
   }
+  /* 주차 한 줄: 왼쪽 정보, 오른쪽 버튼 */
   .card {
     display: flex;
-    flex-direction: column;
-    gap: .45rem;
-    padding: 1rem 1.1rem;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: .95rem 1.1rem;
     border: 1px solid #dde3ea;
     border-radius: 14px;
     background: #fff;
@@ -144,23 +145,20 @@
     border-style: dashed;
     background: #eef1f4;
   }
-  .card:disabled .card-week,
-  .card:disabled .card-date {
-    color: #8a94a3;
-  }
-  .card-go {
-    margin-top: auto;
-    color: #2357a8;
-    font-size: .85rem;
-    font-weight: 700;
+  .card-main {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: .3rem;
   }
   .card-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: .5rem;
   }
   .card-week {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
   }
   .card-date {
@@ -168,17 +166,17 @@
     font-size: .85rem;
   }
   .card-title {
-    min-height: 2.6em;
     line-height: 1.45;
   }
+  .card:disabled .card-week,
+  .card:disabled .card-date,
   .card:disabled .card-title {
     color: #8a94a3;
   }
   .chip {
-    align-self: flex-start;
-    padding: .15rem .6rem;
+    padding: .1rem .55rem;
     border-radius: 999px;
-    font-size: .78rem;
+    font-size: .74rem;
     font-weight: 700;
     background: #e9f0fb;
     color: #2357a8;
@@ -191,7 +189,64 @@
     background: #dfe3e8;
     color: #5a6574;
   }
+  /* 오른쪽 버튼 */
+  .card-go {
+    flex: none;
+    padding: .45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #2357a8;
+    color: #2357a8;
+    background: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .card:hover:not(:disabled) .card-go {
+    background: #2357a8;
+    color: #fff;
+  }
+  .card-go.off {
+    border-color: #c9d0d8;
+    color: #8a94a3;
+    background: transparent;
+  }
 
+  /* ----- 참고 자료 ----- */
+  .refs {
+    margin-top: 2.2rem;
+  }
+  .refs h2 {
+    margin: 0 0 .7rem;
+    font-size: 1.05rem;
+  }
+  .ref {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .8rem 1.1rem;
+    margin-bottom: .6rem;
+    border: 1px solid #dde3ea;
+    border-radius: 14px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ref:hover {
+    border-color: #2357a8;
+    box-shadow: 0 2px 10px rgba(35, 87, 168, .12);
+  }
+  .ref-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .ref-name {
+    font-weight: 700;
+  }
+  .ref-url {
+    color: #5a6574;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+  }
 
   /* ----- 주차 보기 ----- */
   iframe {
@@ -218,8 +273,26 @@
   <div class="home-in">
     <p class="eyebrow" id="home-eyebrow"></p>
     <h1>주차별 멘토링 자료</h1>
-    <p class="lead">매주 목요일 멘토링 날 0시에 그 주 자료가 열려요. 보고 싶은 주차를 누르세요.</p>
+    <p class="lead">멘토링 날 0시에 그 주 자료가 열려요. 보고 싶은 주차를 누르세요.</p>
     <div class="cards" id="cards"></div>
+
+    <section class="refs">
+      <h2>강사님 자료</h2>
+      <a class="ref" href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">
+        <span class="ref-main">
+          <span class="ref-name">ABAP 첫걸음 교재</span><br>
+          <span class="ref-url">jungds.github.io/abap-basic</span>
+        </span>
+        <span class="card-go">열기 ↗</span>
+      </a>
+      <a class="ref" href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">
+        <span class="ref-main">
+          <span class="ref-name">SAP Developer Academy</span><br>
+          <span class="ref-url">pages-chi-blond.vercel.app/roadmap/abap</span>
+        </span>
+        <span class="card-go">열기 ↗</span>
+      </a>
+    </section>
   </div>
 </section>
 
@@ -283,7 +356,7 @@
           chip = '<span class="chip lock">🔒 ' + M.openLabel(n) + ' 오픈</span>';
           cls = 'locked';
         } else if (!has) {
-          chip = '<span class="chip lock">준비 중</span>';
+          chip = '';
           cls = 'locked';
         } else if (!M.isReleased(n)) {
           chip = '<span class="chip">멘토 미리보기 · ' + M.openLabel(n) + ' 오픈</span>';
@@ -297,10 +370,13 @@
         }
         html += '<button type="button" class="card ' + cls + '" data-week="' + n + '"' +
           (has ? '' : ' disabled') + '>' +
+          '<span class="card-main">' +
           '<span class="card-top"><span class="card-week">' + n + '주차</span>' +
-          '<span class="card-date">' + M.openLabelLong(n) + '</span></span>' +
-          '<span class="card-title">' + title + '</span>' + chip +
-          (has ? '<span class="card-go">자료 보기 ›</span>' : '') + '</button>';
+          '<span class="card-date">' + M.openLabelLong(n) + '</span>' + chip + '</span>' +
+          '<span class="card-title">' + title + '</span>' +
+          '</span>' +
+          (has ? '<span class="card-go">자료 보기 ›</span>' : '<span class="card-go off">' + (M.isOpen(n) ? '준비 중' : '잠김') + '</span>') +
+          '</button>';
       }
       cards.innerHTML = html;
     }

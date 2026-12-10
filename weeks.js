@@ -20,7 +20,7 @@
     openDates: {
       1: '2026-11-26',
       2: '2026-12-03',
-      3: '2026-12-08', // 이번 주는 push하면 바로 열리게 (원래 12-09)
+      3: '2026-12-09', // 3주차는 수요일 진행
       4: '2026-12-17',
       5: '2026-12-24',
       6: '2026-12-31'
@@ -117,6 +117,207 @@
       item.parentNode.removeChild(item);
     }
   }
+
+  // ----- 왼쪽 목차 (넓은 화면에서만) -----
+  // 페이지 위쪽 목차(nav.toc)를 그대로 읽어서 왼쪽에 고정 목차를 만든다.
+  // 섹션 안의 소제목(h3.step)은 지금 보고 있는 섹션 아래에만 펼쳐 보여 준다.
+  (function sideToc() {
+    var toc = document.querySelector('nav.toc');
+    if (!toc) return;
+
+    var inFrame = window.self !== window.top;
+    var st = document.createElement('style');
+    st.textContent =
+      // 넓은 화면: 본문 왼쪽에 고정 / 좁은 화면(창 반쪽 등): 왼쪽 아래 '목차' 버튼으로 열고 닫기
+      '.side-toc{position:fixed;z-index:60;top:' + (inFrame ? '1.2rem' : '4.2rem') + ';width:13.5rem;' +
+      'max-height:calc(100vh - ' + (inFrame ? '2.4rem' : '5.4rem') + ');overflow:auto;' +
+      'font-family:var(--font-body,sans-serif);font-size:.82rem;line-height:1.45;padding:.2rem .2rem .6rem}' +
+      '.st-btn{display:none;position:fixed;z-index:61;left:1rem;top:' + (inFrame ? '.8rem' : '3.9rem') + ';cursor:pointer;' +
+      'font:600 .82rem var(--font-body,sans-serif);color:var(--fg,#1b2330);background:var(--paper,#fff);' +
+      'border:1px solid var(--line,#dde3ea);border-radius:999px;padding:.45rem .95rem;box-shadow:0 2px 8px rgba(0,0,0,.12)}' +
+      '.st-btn:hover{background:var(--accent-soft,#e9f0fb)}' +
+      '@media (min-width:1320px){.side-toc{left:max(1rem,calc(50% - 25rem - 15.5rem))}}' +
+      '@media (max-width:1319px){' +
+        '.st-btn{display:block}' +
+        '.side-toc{left:0;top:0;bottom:0;max-height:none;width:16rem;padding:' + (inFrame ? '3.4rem' : '6.4rem') + ' .6rem 2rem;' +
+        'background:var(--paper,#fff);border-right:1px solid var(--line,#dde3ea);box-shadow:4px 0 16px rgba(0,0,0,.12);' +
+        'transform:translateX(-105%);transition:transform .18s ease;visibility:hidden}' +
+        '.side-toc.open{transform:none;visibility:visible}' +
+        // 고정: 패널을 열어 둔 채 본문을 오른쪽으로 밀기
+        'html.st-pinned .st-btn{display:none}' +
+        'html.st-pinned .side-toc{transform:none;visibility:visible;box-shadow:none;width:14.5rem;' +
+        'top:' + (inFrame ? '0' : '3.3rem') + ';padding:1rem .6rem 2rem}' +
+        'html.st-pinned body{padding-left:14.5rem}' +
+        '.side-toc .st-pin{display:inline-block}' +
+      '}' +
+      '.st-pin{display:none;float:right;margin:-.15rem .2rem 0 0;cursor:pointer;font:600 .72rem var(--font-body,sans-serif);' +
+      'color:var(--accent,#2357a8);background:var(--paper,#fff);border:1px solid var(--line,#dde3ea);border-radius:999px;padding:.1rem .55rem}' +
+      '.st-pin:hover{background:var(--accent-soft,#e9f0fb)}' +
+      '.side-toc .st-h{font-family:var(--font-head,inherit);font-weight:700;font-size:.74rem;letter-spacing:.06em;' +
+      'color:var(--muted,#5a6574);margin:0 0 .5rem .55rem}' +
+      '.side-toc ol{list-style:none;margin:0;padding:0}' +
+      '.side-toc a{display:block;padding:.28rem .55rem;border-radius:6px;color:var(--muted,#5a6574);text-decoration:none;' +
+      'border-left:2px solid transparent}' +
+      '.side-toc a:hover{background:var(--accent-soft,#e9f0fb);color:var(--accent,#2357a8)}' +
+      '.side-toc li.on > a{color:var(--accent,#2357a8);font-weight:700;border-left-color:var(--accent,#2357a8);' +
+      'background:color-mix(in srgb,var(--accent,#2357a8) 7%,transparent)}' +
+      '.side-toc ol.sub{display:none;margin:.1rem 0 .3rem .7rem}' +
+      '.side-toc li.on > ol.sub{display:block}' +
+      '.side-toc ol.sub a{font-size:.76rem;padding:.2rem .55rem}' +
+      '.side-toc ol.sub li.cur > a{color:var(--fg,#1b2330);font-weight:600}' +
+      '.side-toc .st-ref{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line,#dde3ea)}' +
+      '.side-toc a.ext{color:var(--accent,#2357a8)}' +
+      '.side-toc .st-top{margin:.6rem 0 0 .55rem;font-size:.76rem}' +
+      '.side-toc .st-top a{display:inline;padding:0;border:0;color:var(--accent,#2357a8)}' +
+      '@media print{.side-toc,.st-btn{display:none!important}}';
+    document.head.appendChild(st);
+
+    var side = document.createElement('nav');
+    side.className = 'side-toc';
+    side.id = 'side-toc';
+    side.setAttribute('aria-label', '왼쪽 목차');
+    document.body.appendChild(side);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'st-btn';
+    btn.setAttribute('aria-controls', 'side-toc');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '☰ 목차';
+    document.body.appendChild(btn);
+
+    function setOpen(o) {
+      side.classList.toggle('open', o);
+      btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      btn.textContent = o ? '✕ 닫기' : '☰ 목차';
+    }
+    function narrow() { return window.matchMedia('(max-width:1319px)').matches; }
+    function pinned() { return document.documentElement.classList.contains('st-pinned'); }
+    function setPin(on) {
+      document.documentElement.classList.toggle('st-pinned', on);
+      try { localStorage.setItem('mt_toc_pin', on ? '1' : '0'); } catch (e) {}
+      if (!on) setOpen(false);
+      var pb = side.querySelector('.st-pin');
+      if (pb) pb.textContent = on ? '고정 해제' : '📌 고정';
+    }
+    try { if (localStorage.getItem('mt_toc_pin') === '1') document.documentElement.classList.add('st-pinned'); } catch (e) {}
+    btn.addEventListener('click', function () { setOpen(!side.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', function (e) {
+      if (!pinned() && side.classList.contains('open') && !side.contains(e.target) && e.target !== btn) setOpen(false);
+    });
+
+    var items = [];
+
+    function cleanText(el) {
+      var c = el.cloneNode(true);
+      var junk = c.querySelectorAll('.must,.opt,.star,.xback,button');
+      for (var j = 0; j < junk.length; j++) junk[j].parentNode.removeChild(junk[j]);
+      return c.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    function build() {
+      items = [];
+      var wk = location.pathname.match(/Week(\d+)\.html$/i);
+      var html = '<div class="st-h"><button type="button" class="st-pin">' + (pinned() ? '고정 해제' : '📌 고정') + '</button>' +
+                 (wk ? wk[1] + '주차 ' : '') + '목차</div><ol>';
+      var links = toc.querySelectorAll('a[href^="#"]');
+      for (var i = 0; i < links.length; i++) {
+        var id = links[i].getAttribute('href').slice(1);
+        var sec = document.getElementById(id);
+        if (!sec) continue;
+        var item = { id: id, el: sec, subs: [] };
+        var hs = sec.querySelectorAll('h3.step');
+        var sub = '';
+        for (var k = 0; k < hs.length; k++) {
+          var h = hs[k];
+          if (h.closest('[hidden]')) continue;
+          if (!h.id) h.id = id + '-s' + (k + 1);
+          item.subs.push(h);
+          sub += '<li data-s="' + h.id + '"><a href="#' + h.id + '">' + cleanText(h) + '</a></li>';
+        }
+        items.push(item);
+        html += '<li data-id="' + id + '"><a href="#' + id + '">' + links[i].textContent + '</a>' +
+                (sub ? '<ol class="sub">' + sub + '</ol>' : '') + '</li>';
+      }
+      html += '</ol>';
+      // 강사님 자료: 문제 풀다가 바로 찾아볼 수 있게 (새 탭으로 열기)
+      html += '<div class="st-ref"><div class="st-h">강사님 자료</div><ol>' +
+        '<li><a class="ext" href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">ABAP 첫걸음 교재 ↗</a></li>' +
+        '<li><a class="ext" href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">SAP Developer Academy ↗</a></li>' +
+        '</ol></div>';
+      side.innerHTML = html;
+      spy();
+    }
+
+    function spy() {
+      var line = 140, cur = null, curSub = null;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].el.getBoundingClientRect().top <= line) cur = items[i];
+      }
+      if (!cur && items.length) cur = items[0];
+      if (cur) {
+        for (var k = 0; k < cur.subs.length; k++) {
+          var r = cur.subs[k].getBoundingClientRect();
+          if (r.height && r.top <= line) curSub = cur.subs[k];
+        }
+      }
+      var lis = side.querySelectorAll('li');
+      for (var j = 0; j < lis.length; j++) {
+        var li = lis[j];
+        if (li.hasAttribute('data-id')) li.classList.toggle('on', !!cur && li.getAttribute('data-id') === cur.id);
+        else li.classList.toggle('cur', !!curSub && li.getAttribute('data-s') === curSub.id);
+      }
+    }
+
+    side.addEventListener('click', function (e) {
+      if (e.target.closest('.st-pin')) { setPin(!pinned()); return; }
+      var a = e.target.closest('a'); if (!a) return;
+      if (a.classList.contains('ext')) return; // 바깥 링크는 그대로 새 탭으로
+      var href = a.getAttribute('href');
+      e.preventDefault();
+      if (href === '#') { window.scrollTo({ top: 0 }); return; }
+      if (narrow() && !pinned()) setOpen(false);
+      var t = document.getElementById(href.slice(1)); if (!t) return;
+      var d = t.closest('details'); while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
+      var top = t.getBoundingClientRect().top + window.pageYOffset - (inFrame ? 16 : 64);
+      window.scrollTo({ top: top });
+    });
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { ticking = false; spy(); });
+    }, { passive: true });
+    // 단계 체크(1단계 해결 등)로 숨은 부분이 나타나면 목차 다시 만들기
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.gate')) setTimeout(build, 0);
+    });
+
+    build();
+
+    // 맨 위로 버튼 (오른쪽 아래) - 페이지에 이미 있으면 그대로 사용
+    // (페이지 쪽 버튼이 이 스크립트보다 아래에 있을 수 있어서 문서를 다 읽은 뒤 확인)
+    var addTop = function () {
+    if (!document.querySelector('.to-top')) {
+      var ts = document.createElement('style');
+      ts.textContent =
+        '.to-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:50;cursor:pointer;font:600 .82rem var(--font-body,sans-serif);' +
+        'color:var(--fg,#1b2330);background:var(--paper,#fff);border:1px solid var(--line,#dde3ea);border-radius:999px;' +
+        'padding:.45rem .9rem;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .15s}' +
+        '.to-top.show{opacity:1;pointer-events:auto}@media print{.to-top{display:none}}';
+      document.head.appendChild(ts);
+      var tt = document.createElement('button');
+      tt.type = 'button'; tt.className = 'to-top'; tt.textContent = '▲ 맨 위로';
+      tt.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+      document.body.appendChild(tt);
+      var chk = function () { tt.classList.toggle('show', window.pageYOffset > 900); };
+      window.addEventListener('scroll', chk, { passive: true }); chk();
+    }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTop);
+    else addTop();
+  })();
 
   // index.html에서 설정만 읽으려고 불렀으면 여기서 끝
   if (!/Week\d+\.html$/i.test(location.pathname)) return;
