@@ -245,6 +245,9 @@
       html += '<div class="st-ref"><div class="st-h">강사님 자료</div><ol>' +
         '<li><a class="ext" href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">ABAP 첫걸음 교재 ↗</a></li>' +
         '<li><a class="ext" href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">SAP Developer Academy ↗</a></li>' +
+        '</ol></div>' +
+        '<div class="st-ref"><div class="st-h">더 연습하기</div><ol>' +
+        '<li><a class="ext" href="https://sap-code-self-study.github.io/self-study/" target="_blank" rel="noopener">🐞 버그 찾기 실습 ↗</a></li>' +
         '</ol></div>';
       side.innerHTML = html;
       spy();
@@ -365,6 +368,9 @@
     '.wk-nav .dd-menu .on{background:var(--accent,#2357a8);color:#fff;font-weight:700}' +
     '.wk-nav .dd-menu .off{opacity:.45}' +
     '.wk-nav .dd-menu .pre{color:var(--muted,#5a6574)}' +
+    '.wk-nav .dd-menu .dd-sep{margin:.3rem .7rem .1rem;padding:.45rem 0 0;border-top:1px solid var(--line,#dde3ea);border-radius:0;' +
+    'color:#8a94a3;font-size:.74rem;font-weight:700}' +
+    '.wk-nav .dd-menu .dd-sep.first{margin-top:.1rem;padding-top:0;border-top:0}' +
     '@media (max-width:560px){.wk-nav .refs .lbl{display:none}}';
   document.head.appendChild(css);
 
@@ -395,10 +401,13 @@
   html += '<span class="dd"><button type="button" class="dd-btn wk-btn" aria-haspopup="true" aria-expanded="false">' +
           current + '주차 ▾</button><span class="dd-menu" hidden>' + menu + '</span></span>';
   html += nextW ? '<a href="' + CONFIG.prefix + nextW + '.html" title="다음 주차">›</a>' : '<span class="off">›</span>';
-  html += '<span class="dd refs"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">📘 <span class="lbl">강사님 자료</span> ▾</button>' +
+  html += '<span class="dd refs"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">📘 <span class="lbl">참고 자료</span> ▾</button>' +
           '<span class="dd-menu right" hidden>' +
+          '<span class="dd-sep first">강사님 자료</span>' +
           '<a href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">ABAP 첫걸음 교재 ↗</a>' +
           '<a href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">SAP Developer Academy ↗</a>' +
+          '<span class="dd-sep">더 연습하기</span>' +
+          '<a href="https://sap-code-self-study.github.io/self-study/" target="_blank" rel="noopener">🐞 버그 찾기 실습 ↗</a>' +
           '</span></span>';
   if (isPreview()) {
     html += '<span class="mentor" title="공개 전 주차도 보이는 상태">멘토 모드</span>';
