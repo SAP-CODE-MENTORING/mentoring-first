@@ -12,7 +12,7 @@
       1: 'HW-2C · Dictionary · Function Module 복습',
       2: '시험 4번 다시 풀기 · Include · 버그 고치기',
       3: '시험 6번 ALV 코드 리뷰 · 모듈풀 맛보기 · 버그 고치기',
-      4: '',
+      4: 'SQL 다지기 · INSERT/UPDATE/DELETE · JOIN 맛보기 · 버그 고치기',
       5: '',
       6: ''
     },
@@ -167,6 +167,9 @@
       '.side-toc ol.sub li.cur > a{color:var(--fg,#1b2330);font-weight:600}' +
       '.side-toc .st-ref{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line,#dde3ea)}' +
       '.side-toc a.ext{color:var(--accent,#2357a8)}' +
+      '.side-toc .st-sh{font-size:.72rem;font-weight:600;color:var(--muted,#5a6574);opacity:.85;margin:.2rem 0 .15rem .55rem}' +
+      '.side-toc .st-ref ol{margin-left:.75rem}' +
+      '.side-toc .st-sh.st-sep{margin-top:.55rem;padding-top:.55rem;border-top:1px dashed var(--line,#dde3ea)}' +
       '.side-toc .st-top{margin:.6rem 0 0 .55rem;font-size:.76rem}' +
       '.side-toc .st-top a{display:inline;padding:0;border:0;color:var(--accent,#2357a8)}' +
       '@media print{.side-toc,.st-btn{display:none!important}}';
@@ -211,7 +214,7 @@
 
     function cleanText(el) {
       var c = el.cloneNode(true);
-      var junk = c.querySelectorAll('.must,.opt,.star,.xback,button');
+      var junk = c.querySelectorAll('.must,.opt,.star,.xback,.refl,button');
       for (var j = 0; j < junk.length; j++) junk[j].parentNode.removeChild(junk[j]);
       return c.textContent.replace(/\s+/g, ' ').trim();
     }
@@ -242,12 +245,13 @@
       }
       html += '</ol>';
       // 강사님 자료: 문제 풀다가 바로 찾아볼 수 있게 (새 탭으로 열기)
-      html += '<div class="st-ref"><div class="st-h">강사님 자료</div><ol>' +
-        '<li><a class="ext" href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">ABAP 첫걸음 교재 ↗</a></li>' +
-        '<li><a class="ext" href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">SAP Developer Academy ↗</a></li>' +
-        '</ol></div>' +
-        '<div class="st-ref"><div class="st-h">더 연습하기</div><ol>' +
-        '<li><a class="ext" href="https://sap-code-self-study.github.io/self-study/" target="_blank" rel="noopener">🐞 버그 찾기 실습 ↗</a></li>' +
+      html += '<div class="st-ref"><div class="st-h">📘 참고 자료</div>' +
+        '<div class="st-sh">강사님 자료</div><ol>' +
+        '<li><a class="ext" href="https://jungds.github.io/abap-basic/" target="abap_basic">ABAP 첫걸음 교재 ↗</a></li>' +
+        '<li><a class="ext" href="https://pages-chi-blond.vercel.app/roadmap/abap" target="sap_dev_academy">SAP Developer Academy ↗</a></li>' +
+        '</ol>' +
+        '<div class="st-sh st-sep">더 연습하기</div><ol>' +
+        '<li><a class="ext" href="https://sap-code-self-study.github.io/self-study/" target="self_study">🐞 버그 찾기 실습 ↗</a></li>' +
         '</ol></div>';
       side.innerHTML = html;
       spy();
@@ -404,10 +408,10 @@
   html += '<span class="dd refs"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">📘 <span class="lbl">참고 자료</span> ▾</button>' +
           '<span class="dd-menu right" hidden>' +
           '<span class="dd-sep first">강사님 자료</span>' +
-          '<a href="https://jungds.github.io/abap-basic/" target="_blank" rel="noopener">ABAP 첫걸음 교재 ↗</a>' +
-          '<a href="https://pages-chi-blond.vercel.app/roadmap/abap" target="_blank" rel="noopener">SAP Developer Academy ↗</a>' +
+          '<a href="https://jungds.github.io/abap-basic/" target="abap_basic">ABAP 첫걸음 교재 ↗</a>' +
+          '<a href="https://pages-chi-blond.vercel.app/roadmap/abap" target="sap_dev_academy">SAP Developer Academy ↗</a>' +
           '<span class="dd-sep">더 연습하기</span>' +
-          '<a href="https://sap-code-self-study.github.io/self-study/" target="_blank" rel="noopener">🐞 버그 찾기 실습 ↗</a>' +
+          '<a href="https://sap-code-self-study.github.io/self-study/" target="self_study">🐞 버그 찾기 실습 ↗</a>' +
           '</span></span>';
   if (isPreview()) {
     html += '<span class="mentor" title="공개 전 주차도 보이는 상태">멘토 모드</span>';
