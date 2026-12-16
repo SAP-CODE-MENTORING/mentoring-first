@@ -251,7 +251,7 @@
         '<li><a class="ext" href="https://pages-chi-blond.vercel.app/roadmap/abap" target="sap_dev_academy">SAP Developer Academy ↗</a></li>' +
         '</ol>' +
         '<div class="st-sh st-sep">더 연습하기</div><ol>' +
-        '<li><a class="ext" href="https://sap-code-self-study.github.io/self-study/" target="self_study">🐞 버그 찾기 실습 ↗</a></li>' +
+        '<li><a class="ext" href="https://sap-code-self-study.github.io/self-study/" target="self_study">🛠️ 추가 실습 ↗</a></li>' +
         '</ol></div>';
       side.innerHTML = html;
       spy();
@@ -411,7 +411,7 @@
           '<a href="https://jungds.github.io/abap-basic/" target="abap_basic">ABAP 첫걸음 교재 ↗</a>' +
           '<a href="https://pages-chi-blond.vercel.app/roadmap/abap" target="sap_dev_academy">SAP Developer Academy ↗</a>' +
           '<span class="dd-sep">더 연습하기</span>' +
-          '<a href="https://sap-code-self-study.github.io/self-study/" target="self_study">🐞 버그 찾기 실습 ↗</a>' +
+          '<a href="https://sap-code-self-study.github.io/self-study/" target="self_study">🛠️ 추가 실습 ↗</a>' +
           '</span></span>';
   if (isPreview()) {
     html += '<span class="mentor" title="공개 전 주차도 보이는 상태">멘토 모드</span>';
