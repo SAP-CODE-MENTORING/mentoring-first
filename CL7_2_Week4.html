@@ -936,11 +936,7 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 <h2><span class="lv">시작 전에</span> 이번 주 진행 방식</h2>
 <p>이번 주는 <b>SQL</b>이에요. 화면에 보이는 데이터는 결국 전부 테이블에서 꺼내 오고(SELECT), 사용자가 저장 버튼을 누르면 테이블에 넣거나 고치거나 지워요(INSERT · UPDATE · DELETE). 그래서 프로그램이 이상할 때 제일 먼저 봐야 하는 곳도 SQL이에요.</p>
 <p class="ref-top"><a href="https://jungds.github.io/abap-basic/#ch09" target="abap_basic">📘 강사님 자료(OPEN SQL) ↗</a><span>강사님 교재에도 같은 내용이 있어요. 겹치는 곳은 소제목 옆에 <b>📘 강사님 9-○</b> 링크를 달아 뒀어요.</span></p>
-<h3 class="step">SQL 명령어 네 종류</h3>
-<p>SQL 명령어는 하는 일에 따라 네 묶음으로 나눠요. 오른쪽 칸은 ABAP에서는 어떻게 하는지예요. 오늘 다루는 건 <b>DML</b>과 <b>TCL</b>이에요.</p>
-<div class="table-wrap"><table><tr><th>종류</th><th>명령어</th><th>하는 일</th><th>ABAP에서는</th></tr>
-<tr><td><b>DML</b><br><span class="sub">Data Manipulation Language<br>데이터 조작어</span></td><td><code>SELECT</code><br><code>INSERT</code><br><code>UPDATE</code><br><code>DELETE</code></td><td>테이블 안의 <b>데이터</b>를 꺼내고(조회), 넣고, 고치고, 지워요.</td><td>Open SQL로 그대로 써요. <code>MODIFY</code>(있으면 고치고 없으면 넣기)가 하나 더 있어요. <b>오늘의 주인공</b></td></tr><tr><td><b>DDL</b><br><span class="sub">Data Definition Language<br>데이터 정의어</span></td><td><code>CREATE</code><br><code>ALTER</code><br><code>DROP</code><br><code>RENAME</code><br><code>TRUNCATE</code></td><td>테이블 같은 <b>구조</b>를 만들고, 바꾸고, 없애요.</td><td>Open SQL에는 없어요. <b>SE11</b>(ABAP Dictionary) 화면에서 만들고 활성화하면 SAP가 대신 DB에 만들어요.</td></tr><tr><td><b>DCL</b><br><span class="sub">Data Control Language<br>데이터 제어어</span></td><td><code>GRANT</code><br><code>REVOKE</code></td><td>누가 어떤 데이터에 접근할 수 있는지 <b>권한</b>을 주고 빼앗아요.</td><td>Open SQL에는 없어요. SAP 사용자 권한(Role)으로 관리하고, 보통 개발자가 아니라 Basis 담당이 해요.</td></tr><tr><td><b>TCL</b><br><span class="sub">Transaction Control Language<br>트랜잭션 제어어</span></td><td><code>COMMIT</code><br><code>ROLLBACK</code><br><code>SAVEPOINT</code></td><td>DML로 바꾼 것들을 한 묶음(트랜잭션)으로 <b>확정</b>하거나 <b>취소</b>해요.</td><td><code>COMMIT WORK</code> · <code>ROLLBACK WORK</code>. SAVEPOINT는 없어요. ③ 단계 6에서 해요.</td></tr></table></div>
-<ol class="road"><li><a href="#prep"><b>① 데이터 넣기</b>연습용 테이블을 만들고 SFLIGHT 데이터를 한 번에 넣어요</a></li><li><a href="#sel"><b>② SELECT 다지기</b>세 가지 모양, WHERE 조건, 건수 맞춰 보기</a></li><li><a href="#dml"><b>③ 넣고 · 고치고 · 지우기</b>INSERT · UPDATE · MODIFY · DELETE, 그리고 COMMIT · ROLLBACK</a></li><li><a href="#bug"><b>④ 버그 고치기</b>고장 난 비행 일정 관리 프로그램</a></li></ol>
+<ol class="road"><li><a href="#prep"><b>① 데이터 넣기</b>연습용 테이블을 만들고 SFLIGHT 데이터를 한 번에 넣어요</a></li><li><a href="#sel"><b>② SELECT 다지기</b>SQL 명령어 종류, SELECT 세 가지 모양, WHERE 조건</a></li><li><a href="#dml"><b>③ 넣고 · 고치고 · 지우기</b>INSERT · UPDATE · MODIFY · DELETE, 그리고 COMMIT · ROLLBACK</a></li><li><a href="#bug"><b>④ 버그 고치기</b>고장 난 비행 일정 관리 프로그램</a></li></ol>
 <p>중간에 <a href="#taste">JOIN · 집계 맛보기</a>가 있어요. 아직 수업에서 안 배운 문법이라 “이런 게 있다” 정도로만 봐요.</p>
 <div class="table-wrap"><table><tr><th>대상</th><th>이름</th><th>비고</th></tr>
 <tr><td>Table</td><td><code>YG<mark class="gno">##</mark>_MT4_SFLIGHT</code></td><td>SFLIGHT를 복사한 연습용 테이블</td></tr><tr><td>데이터 넣기 프로그램</td><td><code>YG<mark class="gno">##</mark>_MT4_RESET</code></td><td>데이터가 망가지면 언제든 다시 실행</td></tr><tr><td>SELECT 연습</td><td><code>YG<mark class="gno">##</mark>_MT4_SEL</code></td><td>가운데 SELECT만 바꿔 가며 실행</td></tr><tr><td>INSERT · UPDATE · DELETE 연습</td><td><code>YG<mark class="gno">##</mark>_MT4_DML</code></td><td>가운데 코드만 바꿔 가며 실행</td></tr><tr><td>맛보기 (선택)</td><td><code>YG<mark class="gno">##</mark>_MT4_JOIN</code> · <code>YG<mark class="gno">##</mark>_MT4_JOIN2</code> · <code>YG<mark class="gno">##</mark>_MT4_GROUP</code></td><td>멘토 화면으로 봐도 돼요</td></tr><tr><td>버그 고치기</td><td><code>YG<mark class="gno">##</mark>_MT4_BUG</code></td><td>비행 일정 관리 프로그램</td></tr></table></div>
@@ -992,7 +988,11 @@ details.help .fold-end { margin: 0.6rem 0 0; }
 </section>
 <section id="sel">
 <h2><span class="lv">② SELECT 다지기</span> 꺼내 오기</h2>
-<p>SE38 → <code>YG<mark class="gno">##</mark>_MT4_SEL</code> 새로 만들기 → 아래 코드 붙여넣기. 오늘은 <b>▼▲ 사이의 SELECT만</b> 바꿔 가며 실행해요. 아래 출력은 그대로 둬요.</p>
+<h3 class="step">SQL 명령어 네 종류</h3>
+<p>SQL 명령어는 하는 일에 따라 네 묶음으로 나눠요. 오른쪽 칸은 ABAP에서는 어떻게 하는지예요. 오늘 다루는 건 <b>DML</b>과 <b>TCL</b>이에요.</p>
+<div class="table-wrap"><table><tr><th>종류</th><th>명령어</th><th>하는 일</th><th>ABAP에서는</th></tr>
+<tr><td><b>DML</b><br><span class="sub">Data Manipulation Language<br>데이터 조작어</span></td><td><code>SELECT</code><br><code>INSERT</code><br><code>UPDATE</code><br><code>DELETE</code></td><td>테이블 안의 <b>데이터</b>를 꺼내고(조회), 넣고, 고치고, 지워요.</td><td>Open SQL로 그대로 써요. <code>MODIFY</code>(있으면 고치고 없으면 넣기)가 하나 더 있어요. <b>오늘의 주인공</b></td></tr><tr><td><b>DDL</b><br><span class="sub">Data Definition Language<br>데이터 정의어</span></td><td><code>CREATE</code><br><code>ALTER</code><br><code>DROP</code><br><code>RENAME</code><br><code>TRUNCATE</code></td><td>테이블 같은 <b>구조</b>를 만들고, 바꾸고, 없애요.</td><td>Open SQL에는 없어요. <b>SE11</b>(ABAP Dictionary) 화면에서 만들고 활성화하면 SAP가 대신 DB에 만들어요.</td></tr><tr><td><b>DCL</b><br><span class="sub">Data Control Language<br>데이터 제어어</span></td><td><code>GRANT</code><br><code>REVOKE</code></td><td>누가 어떤 데이터에 접근할 수 있는지 <b>권한</b>을 주고 빼앗아요.</td><td>Open SQL에는 없어요. SAP 사용자 권한(Role)으로 관리하고, 보통 개발자가 아니라 Basis 담당이 해요.</td></tr><tr><td><b>TCL</b><br><span class="sub">Transaction Control Language<br>트랜잭션 제어어</span></td><td><code>COMMIT</code><br><code>ROLLBACK</code><br><code>SAVEPOINT</code></td><td>DML로 바꾼 것들을 한 묶음(트랜잭션)으로 <b>확정</b>하거나 <b>취소</b>해요.</td><td><code>COMMIT WORK</code> · <code>ROLLBACK WORK</code>. SAVEPOINT는 없어요. ③ 단계 6에서 해요.</td></tr></table></div>
+<p>SE38 → <code>YG<mark class="gno">##</mark>_MT4_SEL</code> 새로 만들기 → 아래 코드 붙여넣기. 오늘은 <b>▼▲ 사이의 SELECT만</b> 바꿔 가며 실행해요. 아래 출력은 그대로 둬요. 결과는 <code>cl_demo_output=>display</code>가 <b>표 모양 창</b>으로 보여 줘요. 창을 닫으면 <code>sy-subrc</code> · <code>sy-dbcnt</code> 목록이 나와요.</p>
 <div class="code"><div class="cap">YG<mark class="gno">##</mark>_MT4_SEL · 기본 틀</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
 <span class="tk-cmt">*&amp; Report YG<mark class="gno">##</mark>_MT4_SEL</span>
 <span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
@@ -1016,16 +1016,20 @@ details.help .fold-end { margin: 0.6rem 0 0; }
          / <span class="tk-str">&#x27;sy-dbcnt :&#x27;</span>, sy-dbcnt.
   <span class="tk-kw">ULINE</span>.
 
-  <span class="tk-kw">LOOP</span> <span class="tk-kw">AT</span> gt_flight <span class="tk-kw">INTO</span> gs_flight.
-    <span class="tk-kw">WRITE</span>: / gs_flight-carrid,
-             gs_flight-connid,
-             gs_flight-fldate,
-             gs_flight-price CURRENCY gs_flight-currency,
-             gs_flight-currency,
-             gs_flight-planetype,
-             gs_flight-seatsmax,
-             gs_flight-seatsocc.
-  <span class="tk-kw">ENDLOOP</span>.</code></pre></div>
+<span class="tk-cmt">* 조회 결과를 표로 보기 (창을 닫으면 위의 sy-subrc · sy-dbcnt 목록이 나와요)</span>
+  cl_demo_output=&gt;display( gt_flight ).
+
+<span class="tk-cmt">* WRITE로 한 줄씩 출력하던 방법 (참고용)</span>
+<span class="tk-cmt">*  LOOP AT gt_flight INTO gs_flight.</span>
+<span class="tk-cmt">*    WRITE: / gs_flight-carrid,</span>
+<span class="tk-cmt">*             gs_flight-connid,</span>
+<span class="tk-cmt">*             gs_flight-fldate,</span>
+<span class="tk-cmt">*             gs_flight-price CURRENCY gs_flight-currency,</span>
+<span class="tk-cmt">*             gs_flight-currency,</span>
+<span class="tk-cmt">*             gs_flight-planetype,</span>
+<span class="tk-cmt">*             gs_flight-seatsmax,</span>
+<span class="tk-cmt">*             gs_flight-seatsocc.</span>
+<span class="tk-cmt">*  ENDLOOP.</span></code></pre></div>
 <h3 class="step">SELECT의 세 가지 모양 <a class="refl" href="https://jungds.github.io/abap-basic/#s9-2" target="abap_basic" title="강사님 자료에서 같은 내용 보기">📘 강사님 9-2 ↗</a><a class="refl" href="https://jungds.github.io/abap-basic/#s9-4" target="abap_basic" title="강사님 자료에서 같은 내용 보기">📘 강사님 9-4 ↗</a></h3>
 <div class="table-wrap"><table><tr><th>모양</th><th>언제</th><th>결과</th></tr>
 <tr><td><code>SELECT SINGLE … INTO 구조</code></td><td><b>키를 전부</b> 알 때 한 줄</td><td>구조 변수 1줄</td></tr><tr><td><code>SELECT … INTO TABLE</code></td><td>여러 줄을 한 번에</td><td>Internal Table · 제일 많이 씀</td></tr><tr class="nogo-row"><td><code>SELECT … ENDSELECT</code> <span class="nogo">권장하지 않음</span></td><td>한 줄씩 꺼내며 LOOP처럼</td><td>줄마다 DB에 다녀와서 느려요. <code>INTO TABLE</code>로 한 번에 가져온 뒤 <code>LOOP AT</code>을 쓰세요.</td></tr></table></div>
