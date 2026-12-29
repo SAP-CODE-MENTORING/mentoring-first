@@ -1006,6 +1006,103 @@ h1{font-family:var(--font-head);font-size:1.5rem;margin:0 0 .4rem}
 .dbg .src li code{all:unset;display:block;white-space:pre;font:inherit;color:inherit;padding-right:1rem}
 .dbg .tb .sp{flex:1;border:0;background:none;height:auto;margin:0}
 .dbg .src li.cur code{color:var(--mark-fg)}
+
+.jq{margin:1.1rem 0;border:2px solid var(--quiz);border-radius:10px;padding:.75rem .95rem;background:var(--paper);display:grid;gap:.45rem}
+.jq-h{font-weight:700}
+.jq-h .qt{font-family:var(--font-head);font-size:.75rem;color:#fff;background:var(--quiz);border-radius:999px;padding:.05rem .55rem;margin-right:.3rem;vertical-align:.1rem}
+.jq-how{margin:0;font-size:.88rem;color:var(--muted)}
+.jrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.jrow label{min-width:8rem;font-family:var(--font-code);font-size:.9rem}
+.jrow input{font:inherit;font-family:var(--font-code);width:9rem;padding:.15rem .45rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--fg)}
+.jrow button{font:inherit;font-size:.86rem;padding:.15rem .75rem;border-radius:6px;border:1px solid var(--quiz);background:var(--quiz);color:#fff;cursor:pointer}
+.jrow .res{font-weight:700;font-size:.9rem}.jrow .res.ok{color:var(--ok)}.jrow .res.no{color:var(--err)}.jrow .res.wait{color:var(--muted);font-weight:400}
+.jtwo{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:640px){.jtwo{grid-template-columns:1fr}}
+.jfoot{display:flex;justify-content:flex-end}
+.jexp-btn{font:inherit;font-size:.8rem;padding:.05rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer}
+.jexp{border-top:1px dashed var(--line);padding-top:.4rem}
+.jexp > p:first-child{margin-top:.2rem}
+.mp{display:grid;gap:.9rem}
+.mp-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.88rem;color:var(--muted)}
+.mp-top .sp{flex:1}
+.mp-top button{font:inherit;font-size:.82rem;padding:.15rem .6rem;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer}
+.dbg-on{color:var(--err)}
+.scr{border:1px solid var(--gui-frame);border-radius:8px;overflow:hidden;background:var(--gui-bg);font-size:.86rem}
+.scr-tb{display:flex;flex-wrap:wrap;gap:.3rem;padding:.35rem .5rem;background:var(--gui-bar);border-bottom:1px solid var(--gui-frame)}
+.scr-tb button{font:inherit;font-size:.8rem;padding:.12rem .55rem;border:1px solid var(--gui-frame);border-radius:5px;background:var(--paper);color:var(--fg);cursor:pointer}
+.scr-tb button:disabled{opacity:.4;cursor:default}
+.scr-title{background:var(--gui-head);color:var(--gui-head-fg);padding:.25rem .7rem;font-weight:700;font-size:.85rem}
+.scr-body{position:relative;padding:.7rem .8rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:start}
+.scr-f{display:grid;grid-template-columns:auto auto;gap:.25rem .7rem;align-items:center}
+.scr label{color:var(--fg)}
+.scr input:not([type=radio]){font-family:var(--font-code);font-size:.85rem;padding:.05rem .3rem;border:1px solid var(--gui-frame);border-radius:3px;background:var(--gui-field);color:var(--fg);max-width:100%}
+.scr input:disabled:not([type=radio]){background:transparent;border-color:transparent;color:var(--fg);opacity:1}
+.scr input.efld{border:2px solid var(--err)!important;background:color-mix(in srgb,var(--err) 8%,var(--gui-field))!important}
+.mode{border:1px solid var(--gui-frame);border-radius:5px;padding:.2rem .7rem .4rem;display:grid;gap:.1rem;margin:0}
+.mode legend{font-size:.8rem;color:var(--muted)}
+.rd{display:flex;gap:.35rem;align-items:center;cursor:pointer}
+.subarea{grid-column:1/-1;border:1px dashed var(--gui-frame);border-radius:5px;padding:.4rem .6rem;min-height:4.5rem}
+.sub-t{font-size:.75rem;color:var(--muted);margin-bottom:.25rem}
+.g2{display:grid;grid-template-columns:auto auto auto auto;gap:.2rem .6rem;align-items:center}
+.g1{display:grid;grid-template-columns:auto auto;gap:.2rem .6rem;align-items:center;justify-content:start}
+.scr-st{border-top:1px solid var(--gui-frame);padding:.2rem .7rem;font-size:.82rem;background:var(--gui-bar);min-height:1.6rem}
+.ov{position:absolute;inset:0;background:color-mix(in srgb,var(--fg) 18%,transparent);display:grid;place-items:center}
+.pop{background:var(--paper);border:1px solid var(--gui-frame);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.2);min-width:16rem;overflow:hidden}
+.pop-h{background:var(--gui-head);color:var(--gui-head-fg);padding:.25rem .7rem;font-weight:700}
+.pop p{margin:.7rem .9rem}
+.pop button{margin:0 .9rem .7rem;font:inherit;padding:.15rem .9rem;border-radius:5px;border:1px solid var(--gui-frame);background:var(--gui-bar);color:var(--fg);cursor:pointer}
+.end{grid-column:1/-1;padding:1rem 0;text-align:center}
+.end button{font:inherit;padding:.2rem .9rem;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+@media (max-width:640px){.scr-body{grid-template-columns:1fr}.g2{grid-template-columns:auto auto}}
+.dbg2{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:.7rem;display:grid;gap:.55rem}
+.stabs{display:flex;flex-wrap:wrap;gap:.3rem}
+.stabs button{font:inherit;font-size:.82rem;padding:.12rem .6rem;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--fg);cursor:pointer}
+.stabs button.on{background:var(--gui-head);color:var(--gui-head-fg);border-color:var(--gui-head)}
+.stabs button.here::after{content:" ▶";color:var(--warn)}
+.sname{font-family:var(--font-code);font-size:.8rem;color:var(--muted)}
+.src2{position:relative;margin:0;padding:.4rem 0;list-style:none;background:var(--code-bg);color:var(--code-fg);font-family:var(--font-code);font-size:.82rem;line-height:1.5;border-radius:8px;max-height:24rem;overflow:auto}
+.src2 li{display:grid;grid-template-columns:1.5rem 2.4rem 1.1rem 1fr;align-items:center;white-space:pre}
+.src2 li code{all:unset;display:block;white-space:pre;font:inherit;color:inherit;padding-right:1rem}
+.src2 .gut{cursor:pointer;text-align:center;color:transparent;user-select:none;font-size:.78rem}
+.src2 li.stop .gut:hover{color:color-mix(in srgb,var(--err) 45%,transparent)}
+.src2 li.bp .gut{color:var(--err)}
+.src2 .ln{color:var(--cmt);text-align:right;padding-right:.5rem;user-select:none;cursor:pointer}
+.src2 .ar{color:var(--warn);font-size:.78rem}
+.src2 li.cur{background:color-mix(in srgb,var(--mark) 70%,transparent)}
+.src2 li.cur code{color:var(--mark-fg)}
+.keys2{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.keys2 button{font:inherit;font-size:.84rem;padding:.25rem .65rem;border-radius:7px;border:1px solid var(--gui-frame);background:var(--gui-bar);color:var(--fg);cursor:pointer;display:inline-flex;gap:.35rem;align-items:baseline}
+.keys2 button b{font-family:var(--font-code)}
+.keys2 button small{color:var(--muted);font-size:.74rem}
+.keys2 button:disabled{opacity:.45;cursor:default}
+.keys2 button.on{border-color:var(--err);background:color-mix(in srgb,var(--err) 10%,var(--paper))}
+.keys2 .sp{flex:1;border:0;background:none;margin:0}
+.vars2{border:1px solid var(--gui-frame);border-radius:8px;overflow:hidden}
+.vars2 .vh{background:var(--gui-head);color:var(--gui-head-fg);font-size:.78rem;padding:.25rem .7rem;display:flex;justify-content:space-between;gap:.5rem}
+.vars2 table{width:100%;border-collapse:collapse;font-family:var(--font-code);font-size:.82rem}
+.vars2 td{padding:.2rem .7rem;border-top:1px solid var(--line);vertical-align:top}
+.vars2 td:first-child{width:11rem;font-weight:600}
+.vars2 tr.chg td.val,.vars2 .cc{color:var(--err);font-weight:700}
+.vars2 .tbl{cursor:pointer;color:var(--accent);text-decoration:underline dotted}
+.vars2 .rows{display:grid;grid-template-columns:auto 1fr;gap:0 .9rem;margin-top:.2rem;font-size:.78rem;background:var(--code-bg);padding:.25rem .5rem;border-radius:5px}
+.vars2 .rows i{color:var(--cmt);font-style:normal}
+.vars2 .emp{color:var(--cmt);font-style:normal}
+.vars2 .ed{font:inherit;font-size:.72rem;margin-left:.5rem;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:4px;cursor:pointer;padding:0 .35rem}
+.vars2 input{width:8rem;font:inherit;padding:0 .3rem}
+.flash{position:sticky;bottom:1rem;justify-self:center;background:var(--fg);color:var(--bg);padding:.35rem .9rem;border-radius:8px;font-size:.85rem}
+.guide{counter-reset:g;display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+.guide>li{counter-increment:g;display:grid;grid-template-columns:1.8rem 1fr;gap:.2rem .6rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:.92rem}
+.guide>li::before{content:counter(g);grid-row:1/span 3;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--quiz);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.guide .gd{font-weight:700}
+.guide .gw{color:var(--muted);font-size:.88rem}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.chips button{font-family:var(--font-code);font-size:.76rem;padding:.05rem .5rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--err) 45%,transparent);background:var(--paper);color:var(--fg);cursor:pointer}
+.chips button::before{content:"○ ";color:var(--err)}
+.chips button.on{background:color-mix(in srgb,var(--err) 10%,var(--paper))}
+.chips button.on::before{content:"● "}
+.guide details{grid-column:2}
+.guide summary{cursor:pointer;color:var(--accent);font-size:.85rem}
+.guide details p{margin:.3rem 0;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -1013,9 +1110,9 @@ h1{font-family:var(--font-head);font-size:1.5rem;margin:0 0 .4rem}
 <header class="cover">
 <div class="eyebrow">디버거 · Break-point · F5~F8 · 멘토링</div>
 <h1>6주차 · 디버깅</h1>
-<p class="lead">디버깅은 <b>프로그램이 내가 생각한 대로 도는지, 멈춰서 눈으로 확인하는 것</b>이에요. 이번 주는 어디서 멈출지 고르고, F5~F8로 따라가면서 변수에 어떤 값이 들어 있는지 맞혀 봐요.</p>
+<p class="lead">디버깅은 <b>프로그램이 내가 생각한 대로 도는지, 멈춰서 눈으로 확인하는 것</b>이에요. 이번 주는 어디서 멈출지 고르고, F5~F8로 따라가면서 변수에 어떤 값이 들어 있는지 맞혀 봐요. 그다음 이번 주 실습 EX07을 같이 디버깅해 봐요.</p>
 <div class="cover-bar">
-<nav class="toc"><ol><li><a href="#debug">① 디버깅 하는 방법</a></li><li><a href="#quiz">② 디버깅 퀴즈</a></li></ol></nav>
+<nav class="toc"><ol><li><a href="#debug">① 디버깅 하는 방법</a></li><li><a href="#quiz">② 예시 · 디버깅 퀴즈</a></li><li><a href="#ex07">③ EX07 디버깅</a></li><li><a href="#join">④ 참고 · 잘못된 JOIN</a></li></ol></nav>
 <div class="no-box"><label for="gno">내 번호</label><input id="gno" maxlength="2" placeholder="##" autocomplete="off"><span class="muted small">코드 속 ## 이 바뀌어요</span></div>
 </div>
 </header>
@@ -1081,7 +1178,7 @@ h1{font-family:var(--font-head);font-size:1.5rem;margin:0 0 .4rem}
 </section>
 
 <section id="quiz">
-<h2><span class="lv">② 퀴즈</span> 디버깅 퀴즈</h2>
+<h2><span class="lv">② 예시</span> 디버깅 퀴즈</h2>
 <p>어디서 멈출지 고르는 것부터 시작해요. 답을 볼 수 있는 순간보다 앞에 중단점을 찍으면 디버거 버튼과 정답 칸이 나와요. 멈춘 다음엔 코드에서 변수 이름을 눌러 변수 창에 올려 보세요.</p>
 <div class="keys"><b>F5</b><span>한 줄씩 실행 (PERFORM이면 안으로 들어가요)</span><b>F6</b><span>한 줄씩 실행 (PERFORM은 한 번에 실행하고 넘어가요)</span><b>F7</b><span>지금 FORM을 끝까지 실행하고 부른 곳으로 돌아가요</span><b>F8</b><span>다음 중단점까지 실행 (없으면 끝까지)</span></div>
 <section class="dbg" id="dbg" tabindex="-1">
@@ -1096,6 +1193,176 @@ h1{font-family:var(--font-head);font-size:1.5rem;margin:0 0 .4rem}
 <div class="ans" hidden></div>
 <div class="tip" hidden></div>
 </section>
+</section>
+<section id="ex07">
+<h2><span class="lv">③ 코드 리뷰</span> EX07 디버깅 해 보기</h2>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>모듈풀 프로그램이 PBO · PAI에서 어떤 순서로 돌고, 값이 언제 어디로 넘어가는지 디버거로 보기</b></span></div><div><span class="goal-k">소스</span><span>강사님 SAPMZBC410_EX07_SOL_G<mark class="gno">##</mark> (Subscreen 실습) · 행 번호도 그대로예요</span></div></div>
+<p>아래는 EX07 프로그램을 페이지 안에서 흉내 낸 거예요. 위는 <b>SAP 화면</b>, 아래는 <b>디버거</b>예요. 디버거 탭에서 줄 번호를 눌러 중단점을 찍고, 화면에서 값을 넣고 버튼을 누르면 그 줄에서 멈춰요. 데이터는 예시라서 실제 서버 값과 달라요.</p>
+<div class="box"><div class="box-t">예시 데이터</div><p>비행 일정: <code>AA 0017 2026.05.28</code> · <code>AA 0064 2026.12.10</code> · <code>LH 0400 2026.12.08</code><br>비행기: <code>747-400</code> · <code>A310-300</code> · <code>A340-600</code> · <code>A319</code>(좌석 116) · <code>A380-800</code>(좌석 500)</p></div>
+<div class="mp" id="mp">
+<div class="mp-top"><span class="run-state"></span><span class="sp"></span><button type="button" class="mp-run">▶ 처음부터 다시 실행</button><button type="button" class="mp-reset">⟲ 데이터 · 메모리 초기화</button></div>
+<div class="scr"></div>
+<div class="dbg2"><div class="stabs"></div><div class="sname"></div><div class="keys2"></div><ol class="src2"></ol><div class="vars2"></div></div>
+<div class="flash" hidden></div>
+<h3 class="step">따라 해 보기</h3>
+<p>단계마다 빨간 동그라미 버튼을 누르면 그 줄에 중단점이 찍혀요. 한 번 더 누르면 지워져요. 다 본 단계의 중단점은 지우고 다음으로 가세요.</p>
+<ol class="guide"><li><div class="gd">프로그램 실행 · LOAD-OF-PROGRAM</div><div class="gw">중단점을 찍고 [다시 실행]을 누르세요. 제일 먼저 멈추는 곳이 어디인가요?</div><div class="chips"><button type="button" data-bp="main:15">메인-15 · GET PARAMETER</button></div><details><summary>답 보기</summary><p>화면보다 먼저 LOAD-OF-PROGRAM이 실행돼요. F6로 한 줄씩 가면서 SDYN_CONN-CARRID에 SAP 메모리 값이 들어오는 걸 보세요. 처음 실행이면 메모리가 비어 있어서 빈칸이에요. 한 번 조회한 다음 다시 실행하면 그 값이 들어와요.</p></details></li><li><div class="gd">첫 화면 그리기 · PBO 순서</div><div class="gw">F8을 누르면서 어디서 어떤 순서로 멈추는지 보세요.</div><div class="chips"><button type="button" data-bp="f100:6">화면0100-6 · MODULE STATUS_0100</button><button type="button" data-bp="pbo:39">PBO-39 · SET PF-STATUS</button><button type="button" data-bp="pbo:125">PBO-125 · FILL_DYNNR</button></div><details><summary>답 보기</summary><p>Flow Logic에 적힌 순서대로 모듈이 실행돼요. 39줄에서 GT_EXCLUDE_FUNC를 열어 보면, 처음은 Maintain Bookings 모드라 SAVE와 ABCD가 들어 있어요. 그래서 툴바의 저장 · 시간 버튼이 꺼져 있어요.</p></details></li><li><div class="gd">조회하기 · PAI</div><div class="gw">AA / 0017 / 2026.05.28을 넣고 Enter. 입력한 값은 언제 변수에 들어올까요?</div><div class="chips"><button type="button" data-bp="pai:15">PAI-15 · CHECK_SFLIGHT SELECT</button><button type="button" data-bp="pai:21">PAI-21 · IF SY-SUBRC</button></div><details><summary>답 보기</summary><p>15줄에서 멈췄을 때 SDYN_CONN-CARRID에는 이미 화면에 입력한 값이 들어 있어요. PAI가 시작될 때 화면 값이 TABLES로 선언한 SDYN_CONN으로 넘어오기 때문이에요. 없는 날짜(예: 2026.05.29)로 해 보면 21줄에서 SY-SUBRC가 4예요.</p></details></li><li><div class="gd">GV_COMMAND는 언제 바뀔까?</div><div class="gw">Enter나 아무 버튼을 누르고 69줄에서 GV_COMMAND를 보세요.</div><div class="chips"><button type="button" data-bp="pai:69">PAI-69 · CASE GV_COMMAND</button></div><details><summary>답 보기</summary><p>항상 빈칸이에요. 100번 화면에 GV_COMMAND 입력칸이 없어서 화면에서 값이 들어올 길이 없어요. 앞 실습에서 남은 코드라 아래 WHEN은 실행되지 않아요.</p></details></li><li><div class="gd">View 모드로 바꾸기 · 서브스크린</div><div class="gw">View를 고르고 Enter. GV_DYNNR은 뭐가 되고, 어느 화면의 PBO가 돌까요?</div><div class="chips"><button type="button" data-bp="pbo:125">PBO-125 · FILL_DYNNR</button><button type="button" data-bp="pbo:149">PBO-149 · GET_SPFLI</button></div><details><summary>답 보기</summary><p>GV_DYNNR = 0110이 되고, CALL SUBSCREEN으로 110번 화면의 PBO(GET_SPFLI)가 돌아요. 화면 0110 탭을 열어 보면 Flow Logic에 MODULE GET_SPFLI가 있어요. 라디오 버튼을 고르기만 해서는 아무 일도 없고, Enter를 눌러야 PAI · PBO가 돌아요.</p></details></li><li><div class="gd">Maintain Flights 모드 · 화면 필드 열기</div><div class="gw">Maintain Flights를 고르고 Enter. Plane Type 칸은 어떻게 열릴까요?</div><div class="chips"><button type="button" data-bp="pbo:110">PBO-110 · CHECK MAINTAIN_FLIGHTS</button><button type="button" data-bp="pbo:115">PBO-115 · SCREEN-INPUT = 1</button></div><details><summary>답 보기</summary><p>LOOP AT SCREEN은 화면 요소를 하나씩 돌아요. 변수 창에 SCREEN을 올리고 F8로 넘기면 SCREEN-NAME이 SDYN_CONN-PLANETYPE일 때만 115줄에 와요. 아래 0120 서브스크린은 비어 있어요. SAPLANE을 채우는 코드가 없어서예요.</p></details></li><li><div class="gd">비행기 바꾸기 · ON REQUEST</div><div class="gw">Plane Type을 A319로 바꾸고 Enter. 15줄 중단점은 멈출까요?</div><div class="chips"><button type="button" data-bp="pai:15">PAI-15 · CHECK_SFLIGHT</button><button type="button" data-bp="pai:126">PAI-126 · 좌석 수 비교</button></div><details><summary>답 보기</summary><p>15줄에서는 안 멈춰요. 항공사 · 편명 · 날짜는 안 바꿨으니 ON CHAIN-REQUEST 모듈이 실행되지 않아요. 안 멈추는 것 자체가 답이에요. 126줄에서 SEATSOCC 372가 A319의 SEATSMAX 116보다 커서 E109가 나요. A380-800으로 바꾸고 126줄에서 LS_APLANE-SEATSMAX를 1로 바꿔도 같은 에러를 만들 수 있어요. (Plane Type을 안 바꾸면 ON REQUEST라서 CHECK_PLANETYPE 자체가 안 돌아요.)</p></details></li><li><div class="gd">정상으로 바꾸기 · MOVE-CORRESPONDING</div><div class="gw">A380-800으로 바꾸고 Enter. 저장될 PLANETYPE은 어디서 WA_SFLIGHT로 들어갈까요?</div><div class="chips"><button type="button" data-bp="pai:132">PAI-132 · MOVE-CORRESPONDING</button></div><details><summary>답 보기</summary><p>132줄에서 F6를 누르면 WA_SFLIGHT-PLANETYPE과 SEATSMAX가 LS_APLANE 값으로 바뀌어요(빨간색). 그다음 PBO의 MOVE_TO_DYNP가 이 값을 다시 화면으로 보내요.</p></details></li><li><div class="gd">저장 · UPDATE</div><div class="gw">저장 버튼을 누르세요. 몇 줄이 바뀌었나요?</div><div class="chips"><button type="button" data-bp="pai:44">PAI-44 · UPDATE</button><button type="button" data-bp="pai:51">PAI-51 · IF SY-SUBRC</button></div><details><summary>답 보기</summary><p>51줄에서 SY-SUBRC = 0, SY-DBCNT = 1이에요. 한 줄 바뀌어서 COMMIT WORK로 확정돼요.</p></details></li><li><div class="gd">나가기 · AT EXIT-COMMAND</div><div class="gw">날짜를 없는 값으로 바꾸고 F12(취소). 어디서 먼저 멈추나요?</div><div class="chips"><button type="button" data-bp="pai:86">PAI-86 · EXIT</button><button type="button" data-bp="pai:15">PAI-15 · CHECK_SFLIGHT</button></div><details><summary>답 보기</summary><p>86줄 EXIT에서 먼저 멈추고, 15줄은 아예 안 와요. AT EXIT-COMMAND 모듈은 화면 값 검사보다 먼저 실행돼서, 잘못된 값이 있어도 나갈 수 있어요. 이때는 화면 값이 아직 SDYN_CONN으로 안 넘어온 상태예요.</p></details></li></ol>
+</div>
+</section>
+<section id="join">
+<h2><span class="lv">④ 참고</span> 에러 없이 틀리는 JOIN</h2>
+<p class="sub">시간이 남으면 같이 보고, 아니면 혼자 참고로 보세요.</p>
+<div class="goal"><div><span class="goal-k">목적</span><span><b>JOIN 결과가 예상과 맞는지, 디버거로 Internal Table을 열어서 확인하기</b></span></div><div><span class="goal-k">연습</span><span>1:N 중복 · 합계 부풀림 · ON 빠뜨림 · INNER로 줄 사라짐</span></div></div>
+<p>잘못 쓴 JOIN은 <b>덤프가 나지 않아요.</b> 문법도 맞고 실행도 잘 돼요. 결과만 조용히 틀려요. 그래서 디버거로 결과를 직접 열어 보고, SE16N에서 센 건수와 맞는지 비교하는 습관이 중요해요.</p>
+
+<h3 class="step">JOIN은 ON이 맞는 짝을 전부 만들어요</h3>
+<p>비행 일정(SFLIGHT)의 키는 CARRID · CONNID · FLDATE예요. 예약(SBOOK)은 <b>한 비행에 여러 건</b>이 있어요. 이렇게 한쪽 1줄에 다른 쪽 여러 줄이 붙는 관계를 <b>1:N</b>이라고 해요. 둘을 JOIN하면 일정 1줄이 예약 수만큼 복사돼요.</p>
+<div class="two jtwo">
+<div class="table-wrap"><table><tr><th colspan="3">SFLIGHT · 1줄</th></tr><tr><th>CARRID</th><th>CONNID</th><th>FLDATE</th></tr><tr><td>AA</td><td>0017</td><td>2026.12.06</td></tr></table></div>
+<div class="table-wrap"><table><tr><th colspan="2">SBOOK · 3줄 (예시)</th></tr><tr><th>…FLDATE</th><th>BOOKID</th></tr><tr><td>2026.12.06</td><td>00000001</td></tr><tr><td>2026.12.06</td><td>00000002</td></tr><tr><td>2026.12.06</td><td>00000003</td></tr></table></div>
+</div>
+<div class="table-wrap"><table><tr><th colspan="4">JOIN 결과 · 3줄 (같은 일정이 3번)</th></tr><tr><th>CARRID</th><th>CONNID</th><th>FLDATE</th><th>BOOKID</th></tr><tr><td>AA</td><td>0017</td><td>2026.12.06</td><td>00000001</td></tr><tr><td>AA</td><td>0017</td><td>2026.12.06</td><td>00000002</td></tr><tr><td>AA</td><td>0017</td><td>2026.12.06</td><td>00000003</td></tr></table></div>
+<p>예약 하나하나를 보는 화면이라면 이게 맞는 결과예요. 그런데 <b>"비행 일정 목록"</b>을 만들려던 거라면 같은 일정이 여러 번 나오는 버그가 돼요. 실무에서 제일 흔한 JOIN 실수예요.</p>
+
+<h3 class="step">실습 프로그램</h3>
+<p>SELECT만 하니까 표준 테이블을 그대로 써요. 결과는 화면에 안 나와요. <b>각 SELECT 다음 줄에 중단점을 찍고</b> Internal Table을 열어 보세요.</p>
+<div class="code"><div class="cap">YG##_MT6_JOIN</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; Report YG<mark class="gno">##</mark>_MT6_JOIN</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-cmt">*&amp; 잘못된 JOIN 4가지 · 결과는 화면에 안 나와요. 디버거로 열어 보세요.</span>
+<span class="tk-cmt">*&amp;---------------------------------------------------------------------*</span>
+<span class="tk-kw">REPORT</span> YG<mark class="gno">##</mark>_MT6_JOIN.
+
+<span class="tk-kw">TYPES</span>: <span class="tk-kw">BEGIN</span> <span class="tk-kw">OF</span> TS_BOOK,
+         CARRID   <span class="tk-kw">TYPE</span> SFLIGHT-CARRID,
+         CONNID   <span class="tk-kw">TYPE</span> SFLIGHT-CONNID,
+         FLDATE   <span class="tk-kw">TYPE</span> SFLIGHT-FLDATE,
+         SEATSOCC <span class="tk-kw">TYPE</span> SFLIGHT-SEATSOCC,
+         BOOKID   <span class="tk-kw">TYPE</span> SBOOK-BOOKID,
+       <span class="tk-kw">END</span> <span class="tk-kw">OF</span> TS_BOOK.
+
+<span class="tk-kw">TYPES</span>: <span class="tk-kw">BEGIN</span> <span class="tk-kw">OF</span> TS_ROUTE,
+         CARRID <span class="tk-kw">TYPE</span> SPFLI-CARRID,
+         CONNID <span class="tk-kw">TYPE</span> SPFLI-CONNID,      <span class="tk-cmt">&quot; 노선 번호</span>
+         F_CONN <span class="tk-kw">TYPE</span> SFLIGHT-CONNID,    <span class="tk-cmt">&quot; 붙은 일정의 번호</span>
+         FLDATE <span class="tk-kw">TYPE</span> SFLIGHT-FLDATE,
+       <span class="tk-kw">END</span> <span class="tk-kw">OF</span> TS_ROUTE.
+
+<span class="tk-kw">TYPES</span>: <span class="tk-kw">BEGIN</span> <span class="tk-kw">OF</span> TS_CARR,
+         CARRID   <span class="tk-kw">TYPE</span> SCARR-CARRID,
+         CARRNAME <span class="tk-kw">TYPE</span> SCARR-CARRNAME,
+         CONNID   <span class="tk-kw">TYPE</span> SPFLI-CONNID,
+       <span class="tk-kw">END</span> <span class="tk-kw">OF</span> TS_CARR.
+
+<span class="tk-kw">DATA</span>: GT_BOOK  <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> TS_BOOK,
+      GV_SEATS <span class="tk-kw">TYPE</span> I,
+      GT_ROUTE <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> TS_ROUTE,
+      GT_INNER <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> TS_CARR,
+      GT_LEFT  <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> TS_CARR.
+
+<span class="tk-kw">START-OF-SELECTION</span>.
+
+<span class="tk-cmt">* ① 비행 일정 1건에 예약(SBOOK)을 붙이면?</span>
+  <span class="tk-kw">SELECT</span> SFLIGHT~CARRID
+         SFLIGHT~CONNID
+         SFLIGHT~FLDATE
+         SFLIGHT~SEATSOCC
+         SBOOK~BOOKID
+    <span class="tk-kw">FROM</span> SFLIGHT
+    <span class="tk-kw">INNER</span> <span class="tk-kw">JOIN</span> SBOOK
+      <span class="tk-kw">ON</span> SFLIGHT~CARRID = SBOOK~CARRID
+     <span class="tk-kw">AND</span> SFLIGHT~CONNID = SBOOK~CONNID
+     <span class="tk-kw">AND</span> SFLIGHT~FLDATE = SBOOK~FLDATE
+    <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_BOOK
+    <span class="tk-kw">WHERE</span> SFLIGHT~CARRID = <span class="tk-str">&#x27;AA&#x27;</span>
+      <span class="tk-kw">AND</span> SFLIGHT~CONNID = <span class="tk-str">&#x27;0017&#x27;</span>
+      <span class="tk-kw">AND</span> SFLIGHT~FLDATE = <span class="tk-str">&#x27;20261206&#x27;</span>.
+
+<span class="tk-cmt">* ② ①처럼 붙인 채로 예약 좌석(SEATSOCC)을 더하면?</span>
+  <span class="tk-kw">SELECT</span> <span class="tk-kw">SUM</span>( SFLIGHT~SEATSOCC )
+    <span class="tk-kw">FROM</span> SFLIGHT
+    <span class="tk-kw">INNER</span> <span class="tk-kw">JOIN</span> SBOOK
+      <span class="tk-kw">ON</span> SFLIGHT~CARRID = SBOOK~CARRID
+     <span class="tk-kw">AND</span> SFLIGHT~CONNID = SBOOK~CONNID
+     <span class="tk-kw">AND</span> SFLIGHT~FLDATE = SBOOK~FLDATE
+    <span class="tk-kw">INTO</span> GV_SEATS
+    <span class="tk-kw">WHERE</span> SFLIGHT~CARRID = <span class="tk-str">&#x27;AA&#x27;</span>
+      <span class="tk-kw">AND</span> SFLIGHT~CONNID = <span class="tk-str">&#x27;0017&#x27;</span>
+      <span class="tk-kw">AND</span> SFLIGHT~FLDATE = <span class="tk-str">&#x27;20261206&#x27;</span>.
+
+<span class="tk-cmt">* ③ 노선 AA 0017에 일정을 붙이는데 CONNID 연결을 빠뜨리면?</span>
+  <span class="tk-kw">SELECT</span> SPFLI~CARRID
+         SPFLI~CONNID
+         SFLIGHT~CONNID
+         SFLIGHT~FLDATE
+    <span class="tk-kw">FROM</span> SPFLI
+    <span class="tk-kw">INNER</span> <span class="tk-kw">JOIN</span> SFLIGHT
+      <span class="tk-kw">ON</span> SPFLI~CARRID = SFLIGHT~CARRID
+    <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_ROUTE
+    <span class="tk-kw">WHERE</span> SPFLI~CARRID = <span class="tk-str">&#x27;AA&#x27;</span>
+      <span class="tk-kw">AND</span> SPFLI~CONNID = <span class="tk-str">&#x27;0017&#x27;</span>.
+
+<span class="tk-cmt">* ④ 항공사(SCARR)에 노선(SPFLI)을 붙이기 · INNER와 LEFT</span>
+  <span class="tk-kw">SELECT</span> SCARR~CARRID
+         SCARR~CARRNAME
+         SPFLI~CONNID
+    <span class="tk-kw">FROM</span> SCARR
+    <span class="tk-kw">INNER</span> <span class="tk-kw">JOIN</span> SPFLI
+      <span class="tk-kw">ON</span> SCARR~CARRID = SPFLI~CARRID
+    <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_INNER.
+
+  <span class="tk-kw">SELECT</span> SCARR~CARRID
+         SCARR~CARRNAME
+         SPFLI~CONNID
+    <span class="tk-kw">FROM</span> SCARR
+    <span class="tk-kw">LEFT</span> <span class="tk-kw">OUTER</span> <span class="tk-kw">JOIN</span> SPFLI
+      <span class="tk-kw">ON</span> SCARR~CARRID = SPFLI~CARRID
+    <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_LEFT.
+
+  <span class="tk-kw">MESSAGE</span> <span class="tk-str">&#x27;조회 끝 · 디버거로 결과를 확인해 보세요.&#x27;</span> <span class="tk-kw">TYPE</span> <span class="tk-str">&#x27;S&#x27;</span>.</code></pre></div>
+
+<h3 class="step">퀴즈 · 디버거로 맞혀 보기</h3>
+<p>먼저 SE16N에서 SFLIGHT를 CARRID = AA, CONNID = 0017, FLDATE = 2026.12.06으로 조회해 보세요. <b>1줄</b>이에요. 이제 프로그램을 디버거로 돌려서 아래 값을 맞혀 보세요.</p>
+<div class="jq" id="jq1"><div class="jq-h"><span class="qt">퀴즈</span> ① GT_BOOK에는 몇 줄이 들어 있을까요?</div><p class="jq-how">🔴 <b>② 주석 아래 SELECT 줄</b>에 중단점 → 멈추면 ①이 끝난 상태예요 → GT_BOOK 더블클릭 → 줄 수 보기</p><div class="jrow"><label>GT_BOOK 줄 수</label><input type="text" inputmode="numeric" autocomplete="off" data-ans="437" data-key="q1"><button type="button" class="jchk">확인</button><span class="res"></span></div><div class="jfoot"><button type="button" class="jexp-btn">해설 보기</button></div><div class="jexp" hidden><p>일정은 1줄인데 결과는 그 비행의 <b>예약 건수</b>만큼 나와요. 디버거에서 줄을 펼쳐 보면 CARRID · CONNID · FLDATE가 다 같고 BOOKID만 달라요.</p><div class="tgl"><h4 class="tgl-h"><span>고치면 · 예약 건수만 필요할 때</span><button type="button" class="tgl-btn" aria-expanded="false">펼치기 ▾</button></h4><div class="tgl-b" hidden><div class="code"><div class="cap">일정 1줄 + 예약 건수</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">* 예약 건수만 필요하면 · 일정 1줄에 예약 건수를 세어서 붙이기</span>
+<span class="tk-kw">TYPES</span>: <span class="tk-kw">BEGIN</span> <span class="tk-kw">OF</span> TS_CNT,
+         CARRID   <span class="tk-kw">TYPE</span> SFLIGHT-CARRID,
+         CONNID   <span class="tk-kw">TYPE</span> SFLIGHT-CONNID,
+         FLDATE   <span class="tk-kw">TYPE</span> SFLIGHT-FLDATE,
+         BOOK_CNT <span class="tk-kw">TYPE</span> I,
+       <span class="tk-kw">END</span> <span class="tk-kw">OF</span> TS_CNT.
+
+<span class="tk-kw">DATA</span>: GT_CNT <span class="tk-kw">TYPE</span> <span class="tk-kw">TABLE</span> <span class="tk-kw">OF</span> TS_CNT.
+
+  <span class="tk-kw">SELECT</span> SFLIGHT~CARRID
+         SFLIGHT~CONNID
+         SFLIGHT~FLDATE
+         <span class="tk-kw">COUNT</span>( * )
+    <span class="tk-kw">FROM</span> SFLIGHT
+    <span class="tk-kw">INNER</span> <span class="tk-kw">JOIN</span> SBOOK
+      <span class="tk-kw">ON</span> SFLIGHT~CARRID = SBOOK~CARRID
+     <span class="tk-kw">AND</span> SFLIGHT~CONNID = SBOOK~CONNID
+     <span class="tk-kw">AND</span> SFLIGHT~FLDATE = SBOOK~FLDATE
+    <span class="tk-kw">INTO</span> <span class="tk-kw">TABLE</span> GT_CNT
+    <span class="tk-kw">WHERE</span> SFLIGHT~CARRID = <span class="tk-str">&#x27;AA&#x27;</span>
+      <span class="tk-kw">AND</span> SFLIGHT~CONNID = <span class="tk-str">&#x27;0017&#x27;</span>
+      <span class="tk-kw">AND</span> SFLIGHT~FLDATE = <span class="tk-str">&#x27;20261206&#x27;</span>
+    <span class="tk-kw">GROUP</span> <span class="tk-kw">BY</span> SFLIGHT~CARRID SFLIGHT~CONNID SFLIGHT~FLDATE.</code></pre></div><p>GROUP BY로 같은 일정끼리 묶으면 일정 1줄에 예약 건수가 붙어요. 4주차 맛보기의 집계 함수예요.</p></div></div></div></div>
+
+<div class="jq" id="jq2"><div class="jq-h"><span class="qt">퀴즈</span> ② GV_SEATS는 얼마일까요?</div><p class="jq-how">🔴 <b>③ 주석 아래 SELECT 줄</b>에 중단점 → GV_SEATS 보기</p><div class="jrow"><label>GV_SEATS</label><input type="text" inputmode="numeric" autocomplete="off" data-ans="162564" data-key="q2"><button type="button" class="jchk">확인</button><span class="res"></span></div><div class="jfoot"><button type="button" class="jexp-btn">해설 보기</button></div><div class="jexp" hidden><p>SE16N에서 본 SEATSOCC와 비교해 보세요. 같은 일정이 예약 건수만큼 복사된 상태에서 더했으니까, <b>SEATSOCC × 예약 건수</b>가 나와요. 중복은 줄 수만 늘리는 게 아니라 <b>합계를 몇 배로 부풀려요.</b> 보고서 숫자가 이상하면 JOIN부터 의심해 보세요.</p><div class="tgl"><h4 class="tgl-h"><span>고치면 · 좌석 수는 일정에서만</span><button type="button" class="tgl-btn" aria-expanded="false">펼치기 ▾</button></h4><div class="tgl-b" hidden><div class="code"><div class="cap">SFLIGHT만 읽기</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">* 좌석 수는 일정 테이블에서만 읽기 · SBOOK을 붙일 이유가 없어요</span>
+  <span class="tk-kw">SELECT</span> <span class="tk-kw">SINGLE</span> SEATSOCC
+    <span class="tk-kw">FROM</span> SFLIGHT
+    <span class="tk-kw">INTO</span> GV_SEATS
+    <span class="tk-kw">WHERE</span> CARRID = <span class="tk-str">&#x27;AA&#x27;</span>
+      <span class="tk-kw">AND</span> CONNID = <span class="tk-str">&#x27;0017&#x27;</span>
+      <span class="tk-kw">AND</span> FLDATE = <span class="tk-str">&#x27;20261206&#x27;</span>.</code></pre></div></div></div></div></div>
+
+<div class="jq" id="jq3"><div class="jq-h"><span class="qt">퀴즈</span> ③ GT_ROUTE에는 몇 줄이 들어 있을까요?</div><p class="jq-how">🔴 <b>④ 주석 아래 첫 SELECT 줄</b>에 중단점 → GT_ROUTE 보기 (CONNID와 F_CONN을 비교)</p><div class="jrow"><label>GT_ROUTE 줄 수</label><input type="text" inputmode="numeric" autocomplete="off" data-ans="26" data-key="q3"><button type="button" class="jchk">확인</button><span class="res"></span></div><div class="jfoot"><button type="button" class="jexp-btn">해설 보기</button></div><div class="jexp" hidden><p>노선은 AA 0017 하나인데, CARRID만 연결해서 <b>AA의 모든 일정</b>이 붙었어요. CONNID와 F_CONN이 다른 줄이 잔뜩 보여요. 4주차 JOIN2와 같은 실수예요.</p><div class="tgl"><h4 class="tgl-h"><span>고치면 · ON에 CONNID 추가</span><button type="button" class="tgl-btn" aria-expanded="false">펼치기 ▾</button></h4><div class="tgl-b" hidden><div class="code"><div class="cap">ON 조건</div><button class="copy" type="button">복사</button><pre><code><span class="tk-cmt">* 노선의 키는 CARRID + CONNID · 둘 다 연결</span>
+    <span class="tk-kw">INNER</span> <span class="tk-kw">JOIN</span> SFLIGHT
+      <span class="tk-kw">ON</span> SPFLI~CARRID = SFLIGHT~CARRID
+     <span class="tk-kw">AND</span> SPFLI~CONNID = SFLIGHT~CONNID</code></pre></div><p>고치면 AA 0017 일정만 남아요. 노선의 키가 CARRID + CONNID 두 개라서 둘 다 연결해야 해요.</p></div></div></div></div>
+
+<div class="jq" id="jq4"><div class="jq-h"><span class="qt">퀴즈</span> ④ GT_INNER와 GT_LEFT는 각각 몇 줄일까요?</div><p class="jq-how">🔴 <b>MESSAGE 줄</b>에 중단점 → 두 테이블 줄 수 비교</p><div class="jrow"><label>GT_INNER 줄 수</label><input type="text" inputmode="numeric" autocomplete="off" data-ans="26" data-key="q4a"><button type="button" class="jchk">확인</button><span class="res"></span></div><div class="jrow"><label>GT_LEFT 줄 수</label><input type="text" inputmode="numeric" autocomplete="off" data-ans="36" data-key="q4b"><button type="button" class="jchk">확인</button><span class="res"></span></div><div class="jfoot"><button type="button" class="jexp-btn">해설 보기</button></div><div class="jexp" hidden><p>GT_LEFT가 더 많아요. 차이 나는 만큼이 <b>노선이 하나도 없는 항공사</b>예요. GT_LEFT를 펼쳐 보면 그 항공사들은 CONNID가 빈칸이에요. INNER JOIN에서는 이 항공사들이 <b>조용히 빠졌어요.</b> "항공사 목록은 전부 보여 주고, 노선은 있으면 같이" 같은 화면이라면 LEFT가 맞아요.</p></div></div>
+<div class="box"><div class="box-t">JOIN을 쓰면 꼭 확인할 것</div><p>① 결과 건수가 <b>예상한 건수</b>와 맞는지 (SE16N으로 기준 테이블 건수 세어 보기) ② 같은 키가 <b>여러 번</b> 나오지 않는지 ③ ON에 <b>키를 다</b> 연결했는지 ④ 짝 없는 줄이 <b>빠져도 되는지</b> (INNER / LEFT)</p></div>
 </section>
 </main>
 <footer class="foot"><p>디버깅 퀴즈의 프로그램은 페이지 안에서 흉내 낸 거예요. 실제 SAP 디버거와 화면은 달라도 F5~F8이 움직이는 방식은 같아요.</p></footer>
@@ -1479,6 +1746,376 @@ function check(){
 }
 loadQ(0);
 const gi=document.getElementById('gno');gi&&gi.addEventListener('input',()=>render());setTimeout(render,0);
+})();
+
+</script>
+<script>
+document.querySelectorAll('.jq').forEach(function(q){
+  var exp=q.querySelector('.jexp'),eb=q.querySelector('.jexp-btn');
+  function show(){exp.hidden=false;eb.textContent='해설 접기'}
+  eb.addEventListener('click',function(){ if(exp.hidden){show()}else{exp.hidden=true;eb.textContent='해설 보기'} });
+  q.querySelectorAll('.jrow').forEach(function(r){
+    var i=r.querySelector('input'),b=r.querySelector('.jchk'),o=r.querySelector('.res');
+    function chk(){
+      var a=(i.dataset.ans||'').trim(), v=i.value.replace(/[\s,]/g,'');
+      if(!a){o.className='res wait';o.textContent='정답은 아직 준비 중이에요 (멘토에게 물어보세요)';return}
+      if(v===a){o.className='res ok';o.textContent='✅ 정답!';r.dataset.ok='1';
+        if(!q.querySelector('.jrow:not([data-ok])'))show()}
+      else{o.className='res no';o.textContent='❌ 다시 확인해 보세요'}
+    }
+    b.addEventListener('click',chk);i.addEventListener('keydown',function(e){if(e.key==='Enter')chk()});
+  });
+});
+</script>
+<script>
+(function(){
+const DATA={"src": {"main": {"name": "SAPMZBC410_EX07_SOL_G##", "tab": "메인", "lines": ["*&---------------------------------------------------------------------*", "*& Module Pool      SAPMZBC410_EX07_SOL_G##", "*&---------------------------------------------------------------------*", "*& Exercise 7 Embed Subscreens", "*&---------------------------------------------------------------------*", "", "INCLUDE MZBC410_EX07_SOL_G##TOP.  \" Global Data", "INCLUDE MZBC410_EX07_SOL_G##PBO.  \" PBO-Modules", "INCLUDE MZBC410_EX07_SOL_G##PAI.  \" PAI-Modules", "INCLUDE MZBC410_EX07_SOL_G##F01.  \" FORM-Routines", "", "LOAD-OF-PROGRAM.", "* 프로그램 실행 시 가장 최초로 먼저 실행되는 이벤트", "", "  GET PARAMETER ID 'CAR' FIELD SDYN_CONN-CARRID.", "  GET PARAMETER ID 'CON' FIELD SDYN_CONN-CONNID.", "  GET PARAMETER ID 'DAY' FIELD SDYN_CONN-FLDATE.", "", "* SAP 메모리에 기록된 검색조건을 통해 데이터를 검색한다.", "  SELECT SINGLE * FROM ZFLIGHTG## \"SFLIGHT", "                  INTO WA_SFLIGHT", "                  WHERE CARRID EQ SDYN_CONN-CARRID", "                    AND CONNID EQ SDYN_CONN-CONNID", "                    AND FLDATE EQ SDYN_CONN-FLDATE.", "", "*GUI Texts", "*----------------------------------------------------------", "* TITLE_0100 --> & & & &", "* TITLE_0101 --> 현재 시간", "", "*Text elements", "*----------------------------------------------------------", "* T01 Flight Data (조회)", "* T02 Flight Data (비행기 관리)", "* T03 Flight Data (예약 관리)"]}, "top": {"name": "MZBC410_EX07_SOL_G##TOP", "tab": "TOP", "lines": ["*&---------------------------------------------------------------------*", "*& Include MZBC410_EX01_SOL_G##TOP                  - Module Pool      SAPMZBC410_EX01_SOL_G##", "*&---------------------------------------------------------------------*", "PROGRAM SAPMZBC410_EX02_SOL_G##.", "", "", "", "TABLES: SDYN_CONN, SAPLANE.", "* 화면에서 Dictionary 참조해서 입력필드를 만들면,", "* 반드시 TABLES 로 변수를 만들어야 데이터를 주고 받는다.", "", "", "*DATA SDYN_CONN TYPE SDYN_CONN.", "* 똑같은 이름으로 똑같은 모양의 변수가 만들어지지만,", "* 이렇게 DATA 를 사용해서 만들면,", "* 화면에서 Dictionary 참조로 만든 입력필드와 데이터를 주고받지 않는다.", "", "", "* SFLIGHT 테이블의 검색결과를 보관할 전역 변수", "DATA WA_SFLIGHT TYPE SFLIGHT.", "", "", "", "* 내가 100번 화면에 직접 만든 Input Field 와", "* 똑같은 이름, 동일한 타입, 동일한 길이로 변수를 선언한다.", "* 그럼 무슨 일이 일어나는가??? 화면이 PBO/PAI 마다 변수의 값을 가져가고 설정한다.", "* PBO 가 끝나고, 화면이 출력되기 전에 변수의 값을 가져가서 화면에 출력시키고,", "* PAI 가 시작하기 전에 화면에 출력된 값을 가져와서 변수에 기록한다.", "DATA GV_COMMAND TYPE C LENGTH 1.", "", "* 화면에서 Function Code를 가진 버튼을 눌렀을 때", "* 해당 Function Code를 전달받기 위한 화면 변수", "DATA OK_CODE TYPE SY-UCOMM.", "", "", "* 화면의 라디오 버튼과 동일한 이름으로 변수를 선언한다.", "DATA: VIEW ,", "      MAINTAIN_FLIGHTS,", "      MAINTAIN_BOOKINGS VALUE 'X'.", "", "", "* Subscreen 화면 번호를 결정할 변수를 선언한다.", "DATA: GV_DYNNR TYPE SY-DYNNR."]}, "pbo": {"name": "MZBC410_EX07_SOL_G##PBO", "tab": "PBO", "lines": ["*&---------------------------------------------------------------------*", "*& Include          MZBC410_EX02_SOL_G##PBO", "*&---------------------------------------------------------------------*", "*&---------------------------------------------------------------------*", "*& Module MOVE_TO_DYNP OUTPUT", "*&---------------------------------------------------------------------*", "MODULE MOVE_TO_DYNP OUTPUT.", "", "* 왜 값을 전달한다??", "* - 검색결과를 가진, WA_SFLIGHT 의 내용이 화면에 출력되기 위해", "* 왜 SDYN_CONN 에게 전달하면 화면에 데이터가 출력되는가???", "* - 내가 만든 입력필드는 전부 SDYN_CONN 을 참고해서 만들었기 때문에", "", "  MOVE-CORRESPONDING WA_SFLIGHT TO SDYN_CONN.", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*& Module STATUS_0100 OUTPUT", "*&---------------------------------------------------------------------*", "MODULE STATUS_0100 OUTPUT.", "", "  DATA GT_EXCLUDE_FUNC TYPE TABLE OF SY-UCOMM. \" 원래 TOP Include 에 적어야 함", "", "  REFRESH GT_EXCLUDE_FUNC. \" 초기화", "", "  CASE ABAP_ON.", "    WHEN VIEW.", "      APPEND 'SAVE' TO GT_EXCLUDE_FUNC.", "    WHEN MAINTAIN_FLIGHTS.", "      \" 제외되는 기능 없음", "    WHEN MAINTAIN_BOOKINGS.", "      APPEND 'SAVE' TO GT_EXCLUDE_FUNC. \" 저장 기능 제외", "      APPEND 'ABCD' TO GT_EXCLUDE_FUNC. \" 시간 기능 제외", "  ENDCASE.", "", "* Status 를 셋팅할 때, EXCLUDING 옵션을 통해서 만든 Function 제외시킬 수 있는데,", "* 이때 문자로 하나의 Function 만 제외할 수도 있고,", "* Internal Table로 다수의 Function 을 제외할 수도 있다.", "  SET PF-STATUS 'STATUS_0100' EXCLUDING GT_EXCLUDE_FUNC.", "", "", "", "", "*  SET PF-STATUS 'STATUS_0100'.", "", "*  CASE ABAP_ON.", "*    WHEN VIEW.", "*      SET PF-STATUS 'STATUS_0100' EXCLUDING 'SAVE'.", "*    WHEN MAINTAIN_FLIGHTS.", "*      SET PF-STATUS 'STATUS_0100'.", "*    WHEN MAINTAIN_BOOKINGS.", "*      SET PF-STATUS 'STATUS_0100' EXCLUDING 'SAVE'.", "*  ENDCASE.", "", "  \" Function Code BACK 를 만들고, F3 에 연결함.", "  \" Function Code EXIT 를 만들고, Shift + F3 에 연결함.", "  \" Function Code CANC 를 만들고, F12 or ESC 에 연결함.", "  \" Function Code SAVE 를 만들고, CTRL + S 에 연결함.", "", "  CASE ABAP_ON.", "    WHEN VIEW.", "      SET TITLEBAR 'TITLE_0100'   \" & & & &", "              WITH TEXT-T01       \" T01 : Flight Data (조회)", "                   SY-DATUM       \" 오늘", "                   SY-UZEIT       \" 현재 시간", "                   SY-UNAME.      \" 사용자 ID", "", "    WHEN MAINTAIN_FLIGHTS.", "      SET TITLEBAR 'TITLE_0100'   \" & & & &", "              WITH TEXT-T02       \" T02 :  Flight Data (비행기 관리)", "                   SY-DATUM       \" 오늘", "                   SY-UZEIT       \" 현재 시간", "                   SY-UNAME.      \" 사용자 ID", "", "    WHEN MAINTAIN_BOOKINGS.", "      SET TITLEBAR 'TITLE_0100'   \" & & & &", "              WITH TEXT-T03       \" T03 :  Flight Data (예약 관리)", "                   SY-DATUM       \" 오늘", "                   SY-UZEIT       \" 현재 시간", "                   SY-UNAME.      \" 사용자 ID", "  ENDCASE.", "", "", "", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*& Module CLEAR_OK_CODE OUTPUT", "*&---------------------------------------------------------------------*", "MODULE CLEAR_OK_CODE OUTPUT.", "", "  CLEAR OK_CODE.", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*& Module STATUS_0101 OUTPUT", "*&---------------------------------------------------------------------*", "MODULE STATUS_0101 OUTPUT.", "", "  SET PF-STATUS 'STATUS_0101'.", "  SET TITLEBAR  'TITLE_0101'.   \" 현재 시간", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*& Module MODIFY_SCREEN_0100 OUTPUT", "*&---------------------------------------------------------------------*", "MODULE MODIFY_SCREEN_0100 OUTPUT.", "", "* 비행기 관리 모드일 때만 PLANETYPE 필드를 열도록 한다.", "  CHECK MAINTAIN_FLIGHTS EQ ABAP_ON.", "", "  LOOP AT SCREEN.", "    CHECK SCREEN-NAME EQ 'SDYN_CONN-PLANETYPE'.", "", "    SCREEN-INPUT = 1.", "    MODIFY SCREEN.", "  ENDLOOP.", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*& Module FILL_DYNNR_0100 OUTPUT", "*&---------------------------------------------------------------------*", "MODULE FILL_DYNNR_0100 OUTPUT.", "", "  CASE ABAP_ON.", "    WHEN VIEW.", "      GV_DYNNR = '0110'.", "", "    WHEN MAINTAIN_FLIGHTS.", "      GV_DYNNR = '0120'.", "", "    WHEN MAINTAIN_BOOKINGS.", "      GV_DYNNR = '0130'.", "", "    WHEN OTHERS.", "      GV_DYNNR = '0110'. \" 만약에 위의 조건에 걸리지 않는 경우,", "*                        \" 기본화면으로 110을 출력한다.", "", "  ENDCASE.", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*& Module GET_SPFLI OUTPUT", "*&---------------------------------------------------------------------*", "MODULE GET_SPFLI OUTPUT.", "", "* 화면의 항공사ID, 항공편번호를 전달받은 SDYN_CONN 변수를 이용해서", "* Database Table SPFLI 의 특정 항공편 정보를 검색한다.", "  SELECT SINGLE *", "           FROM SPFLI", "           INTO CORRESPONDING FIELDS OF SDYN_CONN", "          WHERE CARRID EQ SDYN_CONN-CARRID", "            AND CONNID EQ SDYN_CONN-CONNID.", "", "ENDMODULE."]}, "pai": {"name": "MZBC410_EX07_SOL_G##PAI", "tab": "PAI", "lines": ["*&---------------------------------------------------------------------*", "*& Include          MZBC410_EX02_SOL_G##PAI", "*&---------------------------------------------------------------------*", "", "*&---------------------------------------------------------------------*", "*&      Module  CHECK_SFLIGHT  INPUT", "*&---------------------------------------------------------------------*", "MODULE CHECK_SFLIGHT INPUT.", "", "", "* 화면의 입력필드에 입력한 값을 기준으로", "* DB Table SFLIGHT 를 조회한다.", "* 검색한 결과는 WA_SFLIGHT 에 보관한다.", "", "  SELECT SINGLE * FROM ZFLIGHTG## \"SFLIGHT", "                  INTO WA_SFLIGHT", "                  WHERE CARRID EQ SDYN_CONN-CARRID", "                    AND CONNID EQ SDYN_CONN-CONNID", "                    AND FLDATE EQ SDYN_CONN-FLDATE.", "", "  IF SY-SUBRC EQ 0.", "    MESSAGE '비행일정을 조회했습니다.' TYPE 'I'.", "", "  ELSE.", "*   잘못된 입력이니깐 사용자가 입력한 데이터를 초기화한다.", "    CLEAR SDYN_CONN.", "*    MESSAGE S007(BC410) \"Table entry for specified key does not exist", "*      DISPLAY LIKE 'E'.", "    MESSAGE E007(BC410). \"Table entry for specified key does not exist", "", "  ENDIF.", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*&      Module  USER_COMMAND_0100  INPUT", "*&---------------------------------------------------------------------*", "MODULE USER_COMMAND_0100 INPUT.", "", "  CASE OK_CODE.", "    WHEN 'SAVE'.", "*     UPDATE dbtab SET Fn = 값n Fn = 값n Fn = 값n", "*                WHERE 변경하고 싶은 데이터 검색조건", "", "      UPDATE ZFLIGHTG## SET PLANETYPE   = WA_SFLIGHT-PLANETYPE", "                            SEATSMAX    = WA_SFLIGHT-SEATSMAX", "                            SEATSMAX_B  = WA_SFLIGHT-SEATSMAX_B", "                            SEATSMAX_F  = WA_SFLIGHT-SEATSMAX_F", "                      WHERE CARRID     EQ WA_SFLIGHT-CARRID", "                        AND CONNID     EQ WA_SFLIGHT-CONNID", "                        AND FLDATE     EQ WA_SFLIGHT-FLDATE.", "      IF SY-SUBRC EQ 0.", "        \" 변경 성공했을 때,", "        COMMIT WORK.    \" 변경 확정", "        MESSAGE '성공적으로 저장했습니다.' TYPE 'S'.", "      ELSE.", "        \" 변경 실패했을 때,", "        ROLLBACK WORK.  \" 변경 원복", "        MESSAGE '변경에 실패했습니다.' TYPE 'I' DISPLAY LIKE 'E'.", "      ENDIF.", "", "    WHEN 'BACK'.", "      LEAVE TO SCREEN 0. \" 이전 화면으로 이동", "    WHEN 'ABCD'.", "      CALL SCREEN 101 STARTING AT  50  5  \" 왼쪽에서 50칸, 위에서 5줄", "                      ENDING   AT 130 15. \" 길이 80칸, 높이 10줄", "  ENDCASE.", "", "", "  CASE GV_COMMAND.", "    WHEN 'X'.", "      LEAVE PROGRAM.  \" 프로그램 종료", "    WHEN 'T'.", "*      CALL SCREEN 101 STARTING AT 50 5. \" 왼쪽에서 50칸, 위에서 5줄", "      CALL SCREEN 101 STARTING AT  50  5  \" 왼쪽에서 50칸, 위에서 5줄", "                      ENDING   AT 130 15. \" 길이 80칸, 높이 10줄", "      CLEAR GV_COMMAND.", "", "  ENDCASE.", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*&      Module  EXIT  INPUT", "*&---------------------------------------------------------------------*", "MODULE EXIT INPUT.", "", "  CASE OK_CODE.", "    WHEN 'EXIT'.", "      LEAVE PROGRAM.", "", "    WHEN 'CANC'.", "", "      \" 화면에 값이 기록되는 Structure 변수 초기화", "      CLEAR WA_SFLIGHT.", "      CLEAR SDYN_CONN.", "", "      \" 메모리 초기화", "      SET PARAMETER ID 'CAR' FIELD WA_SFLIGHT-CARRID.", "      SET PARAMETER ID 'CON' FIELD WA_SFLIGHT-CONNID.", "      SET PARAMETER ID 'DAY' FIELD WA_SFLIGHT-FLDATE.", "", "      LEAVE SCREEN. \" 현재 화면 종료", "      \"LEAVE TO SCREEN 0100.", "", "  ENDCASE.", "", "ENDMODULE.", "*&---------------------------------------------------------------------*", "*&      Module  CHECK_PLANETYPE  INPUT", "*&---------------------------------------------------------------------*", "MODULE CHECK_PLANETYPE INPUT.", "", "  DATA LS_APLANE TYPE SAPLANE.", "", "* 사용자가 입력한 비행기에 대한 정보를 DB Table SAPLANE에서 조회한다.", "  SELECT SINGLE *", "           FROM SAPLANE", "           INTO LS_APLANE", "          WHERE PLANETYPE EQ SDYN_CONN-PLANETYPE.", "", "  IF SY-SUBRC EQ 0.", "    \" 검색 성공", "    \" SDYN_CONN-SEATSMAX   = LS_APLANE-SEATSMAX.", "", "    \" 내가 검색한 비행기의 최대좌석수보다 현재 비행일정의 예약좌석수가 더 크다면,", "    \" 오류 메시지가 출력되어야 한다.", "    IF WA_SFLIGHT-SEATSOCC   > LS_APLANE-SEATSMAX   OR", "       WA_SFLIGHT-SEATSOCC_B > LS_APLANE-SEATSMAX_B OR", "       WA_SFLIGHT-SEATSOCC_F > LS_APLANE-SEATSMAX_F.", "*     SDYN_CONN-PLANETYPE = WA_SFLIGHT-PLANETYPE.", "      MESSAGE E109(BC410). \"No. of places booked exceeds capacity", "    ELSE.", "      MOVE-CORRESPONDING LS_APLANE TO WA_SFLIGHT.", "    ENDIF.", "", "  ELSE.", "    \" 검색 실패", "    MESSAGE '입력하신 비행기가 존재하지 않습니다.'", "       TYPE 'E'.", "  ENDIF.", "", "ENDMODULE."]}, "f100": {"name": "화면 0100 · Flow Logic", "tab": "화면 0100", "lines": ["PROCESS BEFORE OUTPUT.", "* GUI Status와 GUI Title을 설정하기 위한 모듈이다.", "* GUI Status 는 화면의 뒤로가기, 나가기, 취소하기,", "* 그 외의 툴바 버튼 등을 담당한다.", "* 단축키를 이용해서 작동하게 만드는 역할도 함께 담당한다.", "  MODULE STATUS_0100.", "", "* 검색결과를 갖고 있는 WA_SFLIGHT 의 내용을 화면에 출력하기 위해", "* SDYN_CONN 으로 값을 전달하는 과정을 구현한다.", "* 이를 위해 MOVE-CORRESPONDING 문법을 이용한다.", "  MODULE MOVE_TO_DYNP.", "", "* 특정 상황에서 화면의 입력필드가 열리도록 한다.", "* 라디오 버튼 Maintain Flights를 선택하면,", "* 사용자는 Plane Type 을 변경할 수 있도록 입력필드가 열려야 한다.", "  MODULE MODIFY_SCREEN_0100.", "", "* Subscreen 화면번호를 결정하는 PBO Modules을 호출한다.", "  MODULE FILL_DYNNR_0100.", "", "* 결정한 Subscreen 화면번호로 Subscreen Area에 출력시킨다.", "  CALL SUBSCREEN SUB", "*      INCLUDING SY-CPROG GV_DYNNR.", "       INCLUDING SY-REPID GV_DYNNR.", "", "", "* 이전에 갖고 있던 값이 현재 화면에 영향을 미치지 않도록", "* OK_CODE 의 값을 초기화한다.", "  MODULE CLEAR_OK_CODE.", "", "", "PROCESS AFTER INPUT.", "* Function Type 'E' ( Exit Command ) 인 Code만", "* 실행되는 특별한 모듈이다.", "  MODULE EXIT AT EXIT-COMMAND.", "", "* 화면의 입력필드에 입력한 값을 기준으로", "* DB Table SFLIGHT 를 조회한다.", "* 검색한 결과는 WA_SFLIGHT 에 보관한다.", "  CHAIN.", "* 화면의 입력필드 중 아래에 적은 입력에 대해서 검사를 진행한다.", "    FIELD SDYN_CONN-CARRID. \" 항공사ID", "    FIELD SDYN_CONN-CONNID. \" 항공편번호", "    FIELD SDYN_CONN-FLDATE. \" 비행일자", "", "    MODULE CHECK_SFLIGHT ON CHAIN-REQUEST.", "  ENDCHAIN.", "", "* 비행기를 변경하면, 새로 입력한 비행기가 있는지 검사하고,", "* 있으면 최대좌석수를 가져와서 SDYN_CONN-SEATSMAX 에 업데이트 한다.", "* 화면의 데이터만 변경하는 것이기 때문에,", "* 실제 DB의 데이터가 변경되는 과정을 다루지는 않는다.", "  FIELD SDYN_CONN-PLANETYPE MODULE CHECK_PLANETYPE ON REQUEST.", "", "* GV_COMMAND 의 값을 보고 프로그램 종료 여부를 판단한다.", "  MODULE USER_COMMAND_0100."]}, "f110": {"name": "화면 0110 · Flow Logic", "tab": "화면 0110", "lines": ["PROCESS BEFORE OUTPUT.", "* MODULE STATUS_0110.", "", "* 항공편 정보를 조회한다.", "  MODULE GET_SPFLI.", "", "*", "PROCESS AFTER INPUT.", "* MODULE USER_COMMAND_0110."]}}, "screen": ["SDYN_CONN-CARRID", "SDYN_CONN-CARRID", "SDYN_CONN-CONNID", "SDYN_CONN-CONNID", "%#AUTOTEXT001", "SDYN_CONN-FLDATE", "SDYN_CONN-FLDATE", "VIEW", "VIEW", "SDYN_CONN-PRICE", "SDYN_CONN-PRICE", "MAINTAIN_FLIGHTS", "MAINTAIN_FLIGHTS", "SDYN_CONN-CURRENCY", "SDYN_CONN-CURRENCY", "MAINTAIN_BOOKINGS", "MAINTAIN_BOOKINGS", "SDYN_CONN-PLANETYPE", "SDYN_CONN-PLANETYPE", "SDYN_CONN-SEATSMAX", "SDYN_CONN-SEATSMAX", "SDYN_CONN-SEATSOCC", "SDYN_CONN-SEATSOCC", "SDYN_CONN-PAYMENTSUM", "SDYN_CONN-PAYMENTSUM", "SUB"]};
+const SRC=DATA.src, SCREEN_NAMES=DATA.screen;
+const gnoV=()=>{const g=document.getElementById('gno');const v=g&&(g.value||'').replace(/[^0-9A-Za-z]/g,'').toUpperCase();return v||'##'};
+const gg=s=>String(s).replace(/##/g,gnoV());
+const root=document.getElementById('mp');
+const $=s=>root.querySelector(s);
+
+/* ---------- 예시 데이터 ---------- */
+const DB0={
+ ZFLIGHTG00:[
+  {CARRID:'AA',CONNID:'0017',FLDATE:'20260528',PRICE:'422.94',CURRENCY:'USD',PLANETYPE:'747-400',SEATSMAX:385,SEATSOCC:372,PAYMENTSUM:'192,556.43',SEATSMAX_B:31,SEATSOCC_B:28,SEATSMAX_F:21,SEATSOCC_F:20},
+  {CARRID:'AA',CONNID:'0064',FLDATE:'20261210',PRICE:'422.94',CURRENCY:'USD',PLANETYPE:'A310-300',SEATSMAX:280,SEATSOCC:262,PAYMENTSUM:'131,240.10',SEATSMAX_B:22,SEATSOCC_B:20,SEATSMAX_F:10,SEATSOCC_F:9},
+  {CARRID:'LH',CONNID:'0400',FLDATE:'20261208',PRICE:'666.00',CURRENCY:'EUR',PLANETYPE:'A340-600',SEATSMAX:330,SEATSOCC:310,PAYMENTSUM:'225,402.60',SEATSMAX_B:30,SEATSOCC_B:27,SEATSMAX_F:20,SEATSOCC_F:18}],
+ SPFLI:[
+  {CARRID:'AA',CONNID:'0017',COUNTRYFR:'US',CITYFROM:'NEW YORK',AIRPFROM:'JFK',DEPTIME:'110000',COUNTRYTO:'US',CITYTO:'SAN FRANCISCO',AIRPTO:'SFO',ARRTIME:'140100'},
+  {CARRID:'AA',CONNID:'0064',COUNTRYFR:'US',CITYFROM:'SAN FRANCISCO',AIRPFROM:'SFO',DEPTIME:'090000',COUNTRYTO:'US',CITYTO:'NEW YORK',AIRPTO:'JFK',ARRTIME:'172100'},
+  {CARRID:'LH',CONNID:'0400',COUNTRYFR:'DE',CITYFROM:'FRANKFURT',AIRPFROM:'FRA',DEPTIME:'101000',COUNTRYTO:'US',CITYTO:'NEW YORK',AIRPTO:'JFK',ARRTIME:'113400'}],
+ SAPLANE:[
+  {PLANETYPE:'747-400',PRODUCER:'BOE',SEATSMAX:385,SEATSMAX_B:31,SEATSMAX_F:21},
+  {PLANETYPE:'A310-300',PRODUCER:'A',SEATSMAX:280,SEATSMAX_B:22,SEATSMAX_F:10},
+  {PLANETYPE:'A340-600',PRODUCER:'A',SEATSMAX:330,SEATSMAX_B:30,SEATSMAX_F:20},
+  {PLANETYPE:'A319',PRODUCER:'A',SEATSMAX:116,SEATSMAX_B:8,SEATSMAX_F:0},
+  {PLANETYPE:'A380-800',PRODUCER:'A',SEATSMAX:500,SEATSMAX_B:50,SEATSMAX_F:30}]
+};
+let DB=JSON.parse(JSON.stringify(DB0));
+const MEM={CAR:'',CON:'',DAY:''};
+
+const WA_KEYS=['MANDT','CARRID','CONNID','FLDATE','PRICE','CURRENCY','PLANETYPE','SEATSMAX','SEATSOCC','PAYMENTSUM','SEATSMAX_B','SEATSOCC_B','SEATSMAX_F','SEATSOCC_F'];
+const SD_KEYS=['CARRID','CONNID','FLDATE','PRICE','CURRENCY','PLANETYPE','SEATSMAX','SEATSOCC','PAYMENTSUM','COUNTRYFR','CITYFROM','AIRPFROM','DEPTIME','COUNTRYTO','CITYTO','AIRPTO','ARRTIME'];
+const PL_KEYS=['PLANETYPE','PRODUCER','SEATSMAX','SEATSMAX_B','SEATSMAX_F'];
+const NUMF=new Set(['SEATSMAX','SEATSOCC','SEATSMAX_B','SEATSOCC_B','SEATSMAX_F','SEATSOCC_F']);
+const blank=keys=>Object.fromEntries(keys.filter(k=>k!=='MANDT').map(k=>[k,NUMF.has(k)?0:'']));
+function fresh(){return{
+  SDYN_CONN:blank(SD_KEYS),SAPLANE:blank(PL_KEYS),WA_SFLIGHT:blank(WA_KEYS),LS_APLANE:blank(PL_KEYS),
+  GV_COMMAND:'',OK_CODE:'',VIEW:'',MAINTAIN_FLIGHTS:'',MAINTAIN_BOOKINGS:'X',GV_DYNNR:'',GT_EXCLUDE_FUNC:[],
+  SCREEN:{NAME:'',INPUT:0},'SY-SUBRC':0,'SY-DBCNT':0}}
+function clr(o){for(const k in o)o[k]=NUMF.has(k)?0:''}
+function moveCorr(from,to){for(const k in from)if(k in to)to[k]=from[k]}
+
+/* ---------- 실행할 수 있는 줄 ---------- */
+const EXEC={
+ main:[15,16,17,20],top:[],
+ pbo:[14,16,24,26,27,28,29,31,32,33,39,60,61,62,68,69,75,76,86,92,94,100,101,103,110,112,113,115,116,119,125,126,127,129,130,132,133,135,136,141,149,155],
+ pai:[15,21,22,26,29,33,39,40,44,51,53,54,57,58,61,62,63,64,69,70,71,72,74,76,80,86,87,88,90,93,94,97,98,99,101,106,115,120,126,130,132,137,141],
+ f100:[6,11,16,19,22,29,35,46,53,56],f110:[5]};
+const EX={};for(const k in EXEC)EX[k]=new Set(EXEC[k]);
+
+/* ---------- 프로그램 (줄마다 멈출 수 있게 generator로) ---------- */
+let S, depth=0, scr={}, pboVals={}, inputOn={}, err=null, status={excl:[],title:''}, msgBar='', lastSub='0130', popup=null, ended=false;
+const P=(s,l)=>({s,l,d:depth});
+class Msg{constructor(t,text,fields){this.t=t;this.text=text;this.fields=fields}}
+class Leave{constructor(k){this.k=k}}
+function* call(g){depth++;try{yield* g}finally{depth--}}
+
+function* LOAD(){
+  yield P('main',15);S.SDYN_CONN.CARRID=MEM.CAR;
+  yield P('main',16);S.SDYN_CONN.CONNID=MEM.CON;
+  yield P('main',17);S.SDYN_CONN.FLDATE=MEM.DAY;
+  yield P('main',20);selFlight();
+}
+function selFlight(){const r=DB.ZFLIGHTG00.find(x=>x.CARRID===S.SDYN_CONN.CARRID&&x.CONNID===S.SDYN_CONN.CONNID&&x.FLDATE===S.SDYN_CONN.FLDATE);
+  if(r){Object.assign(S.WA_SFLIGHT,JSON.parse(JSON.stringify(r)));S['SY-SUBRC']=0;S['SY-DBCNT']=1}else{S['SY-SUBRC']=4;S['SY-DBCNT']=0}}
+const mode=()=>S.VIEW==='X'?'V':S.MAINTAIN_FLIGHTS==='X'?'F':S.MAINTAIN_BOOKINGS==='X'?'B':'';
+function* STATUS_0100(){
+  yield P('pbo',24);S.GT_EXCLUDE_FUNC=[];
+  yield P('pbo',26);const m=mode();
+  if(m==='V'){yield P('pbo',27);yield P('pbo',28);S.GT_EXCLUDE_FUNC.push('SAVE')}
+  else if(m==='F'){yield P('pbo',29)}
+  else if(m==='B'){yield P('pbo',31);yield P('pbo',32);S.GT_EXCLUDE_FUNC.push('SAVE');yield P('pbo',33);S.GT_EXCLUDE_FUNC.push('ABCD')}
+  yield P('pbo',39);status.excl=S.GT_EXCLUDE_FUNC.slice();
+  yield P('pbo',60);const m2=mode();
+  const T={V:[61,62,'Flight Data (조회)'],F:[68,69,'Flight Data (비행기 관리)'],B:[75,76,'Flight Data (예약 관리)']}[m2];
+  if(T){yield P('pbo',T[0]);yield P('pbo',T[1]);status.title=T[2]+'  '+today()+'  '+nowT()+'  MENTEE'}
+  yield P('pbo',86);
+}
+function* MOVE_TO_DYNP(){yield P('pbo',14);moveCorr(S.WA_SFLIGHT,S.SDYN_CONN);yield P('pbo',16)}
+function* MODIFY(){
+  yield P('pbo',110);if(S.MAINTAIN_FLIGHTS!=='X')return;
+  for(const n of SCREEN_NAMES){
+    yield P('pbo',112);S.SCREEN={NAME:n,INPUT:(['SDYN_CONN-CARRID','SDYN_CONN-CONNID','SDYN_CONN-FLDATE','VIEW','MAINTAIN_FLIGHTS','MAINTAIN_BOOKINGS'].includes(n)?1:0)};
+    yield P('pbo',113);if(S.SCREEN.NAME!=='SDYN_CONN-PLANETYPE')continue;
+    yield P('pbo',115);S.SCREEN.INPUT=1;
+    yield P('pbo',116);inputOn.PLANETYPE=S.SCREEN.INPUT===1;
+  }
+  yield P('pbo',119);
+}
+function* FILL_DYNNR(){
+  yield P('pbo',125);const m=mode();
+  if(m==='V'){yield P('pbo',126);yield P('pbo',127);S.GV_DYNNR='0110'}
+  else if(m==='F'){yield P('pbo',129);yield P('pbo',130);S.GV_DYNNR='0120'}
+  else if(m==='B'){yield P('pbo',132);yield P('pbo',133);S.GV_DYNNR='0130'}
+  else{yield P('pbo',135);yield P('pbo',136);S.GV_DYNNR='0110'}
+  yield P('pbo',141);
+}
+function* GET_SPFLI(){
+  yield P('pbo',149);const r=DB.SPFLI.find(x=>x.CARRID===S.SDYN_CONN.CARRID&&x.CONNID===S.SDYN_CONN.CONNID);
+  if(r){moveCorr(r,S.SDYN_CONN);S['SY-SUBRC']=0;S['SY-DBCNT']=1}else{S['SY-SUBRC']=4;S['SY-DBCNT']=0}
+  yield P('pbo',155);
+}
+function* CLEAR_OK(){yield P('pbo',92);S.OK_CODE='';yield P('pbo',94)}
+function* PBO100(){
+  inputOn={PLANETYPE:false};
+  yield P('f100',6);yield* call(STATUS_0100());
+  yield P('f100',11);yield* call(MOVE_TO_DYNP());
+  yield P('f100',16);yield* call(MODIFY());
+  yield P('f100',19);yield* call(FILL_DYNNR());
+  yield P('f100',22);lastSub=S.GV_DYNNR;
+  if(S.GV_DYNNR==='0110'){depth++;try{yield P('f110',5);yield* call(GET_SPFLI())}finally{depth--}}
+  yield P('f100',29);yield* call(CLEAR_OK());
+}
+function* EXIT(){
+  yield P('pai',86);
+  if(S.OK_CODE==='EXIT'){yield P('pai',87);yield P('pai',88);throw new Leave('program')}
+  if(S.OK_CODE==='CANC'){yield P('pai',90);
+    yield P('pai',93);clr(S.WA_SFLIGHT);yield P('pai',94);clr(S.SDYN_CONN);
+    yield P('pai',97);MEM.CAR=S.WA_SFLIGHT.CARRID;yield P('pai',98);MEM.CON=S.WA_SFLIGHT.CONNID;yield P('pai',99);MEM.DAY=S.WA_SFLIGHT.FLDATE;
+    yield P('pai',101);throw new Leave('screen')}
+  yield P('pai',106);
+}
+function* CHECK_SFLIGHT(){
+  yield P('pai',15);selFlight();
+  yield P('pai',21);
+  if(S['SY-SUBRC']===0){yield P('pai',22);yield {wait:'imsg',text:'비행일정을 조회했습니다.'};yield P('pai',33)}
+  else{yield P('pai',26);clr(S.SDYN_CONN);yield P('pai',29);throw new Msg('E','Table entry for specified key does not exist (E007)',['CARRID','CONNID','FLDATE'])}
+}
+function* CHECK_PLANETYPE(){
+  yield P('pai',115);const r=DB.SAPLANE.find(x=>x.PLANETYPE===S.SDYN_CONN.PLANETYPE);
+  if(r){Object.assign(S.LS_APLANE,r);S['SY-SUBRC']=0;S['SY-DBCNT']=1}else{S['SY-SUBRC']=4;S['SY-DBCNT']=0}
+  yield P('pai',120);
+  if(S['SY-SUBRC']===0){
+    yield P('pai',126);const w=S.WA_SFLIGHT,l=S.LS_APLANE;
+    if(+w.SEATSOCC>+l.SEATSMAX||+w.SEATSOCC_B>+l.SEATSMAX_B||+w.SEATSOCC_F>+l.SEATSMAX_F){yield P('pai',130);throw new Msg('E','No. of places booked exceeds capacity (E109)',['PLANETYPE'])}
+    yield P('pai',132);moveCorr(S.LS_APLANE,S.WA_SFLIGHT);
+  }else{yield P('pai',137);throw new Msg('E','입력하신 비행기가 존재하지 않습니다.',['PLANETYPE'])}
+  yield P('pai',141);
+}
+function* USER_COMMAND(){
+  yield P('pai',39);const c=S.OK_CODE;
+  if(c==='SAVE'){yield P('pai',40);
+    yield P('pai',44);const w=S.WA_SFLIGHT,r=DB.ZFLIGHTG00.find(x=>x.CARRID===w.CARRID&&x.CONNID===w.CONNID&&x.FLDATE===w.FLDATE);
+    if(r){r.PLANETYPE=w.PLANETYPE;r.SEATSMAX=w.SEATSMAX;r.SEATSMAX_B=w.SEATSMAX_B;r.SEATSMAX_F=w.SEATSMAX_F;S['SY-SUBRC']=0;S['SY-DBCNT']=1}else{S['SY-SUBRC']=4;S['SY-DBCNT']=0}
+    yield P('pai',51);
+    if(S['SY-SUBRC']===0){yield P('pai',53);yield P('pai',54);msgBar='✅ 성공적으로 저장했습니다.'}
+    else{yield P('pai',57);yield P('pai',58);yield {wait:'imsg',text:'변경에 실패했습니다.',e:true}}
+  }else if(c==='BACK'){yield P('pai',61);yield P('pai',62);throw new Leave('program')}
+  else if(c==='ABCD'){yield P('pai',63);yield P('pai',64);
+    depth++;try{yield P('pbo',100);yield P('pbo',101);yield P('pbo',103)}finally{depth--}
+    yield {wait:'popup'}}
+  yield P('pai',69);
+  if(S.GV_COMMAND==='X'){yield P('pai',70);yield P('pai',71);throw new Leave('program')}
+  if(S.GV_COMMAND==='T'){yield P('pai',72);yield P('pai',74);yield {wait:'popup'};yield P('pai',76);S.GV_COMMAND=''}
+  yield P('pai',80);
+}
+const EXITCODES=['EXIT','CANC'];
+function* PAI100(act){
+  S.OK_CODE=act.fcode;
+  if(EXITCODES.includes(act.fcode)){yield P('f100',35);yield* call(EXIT())}
+  /* 화면 → 변수 (TABLES SDYN_CONN, 라디오 버튼 변수) */
+  for(const k of ['CARRID','CONNID','FLDATE','PLANETYPE'])if(fieldOpen(k))S.SDYN_CONN[k]=scr[k];
+  if(!err){S.VIEW=scr.radio==='V'?'X':'';S.MAINTAIN_FLIGHTS=scr.radio==='F'?'X':'';S.MAINTAIN_BOOKINGS=scr.radio==='B'?'X':''}
+  MEM.CAR=S.SDYN_CONN.CARRID;MEM.CON=S.SDYN_CONN.CONNID;MEM.DAY=S.SDYN_CONN.FLDATE;
+  const forced=err;err=null;
+  const chainReq=['CARRID','CONNID','FLDATE'].some(k=>scr[k]!==pboVals[k])||(forced&&forced.fields.includes('CARRID'));
+  if(chainReq){yield P('f100',46);yield* call(CHECK_SFLIGHT())}
+  const planeReq=(inputOn.PLANETYPE||(forced&&forced.fields.includes('PLANETYPE')))&&(scr.PLANETYPE!==pboVals.PLANETYPE||(forced&&forced.fields.includes('PLANETYPE')));
+  if(planeReq){yield P('f100',53);yield* call(CHECK_PLANETYPE())}
+  yield P('f100',56);yield* call(USER_COMMAND());
+}
+function* SESSION(){
+  yield* call(LOAD());
+  let skip=false;
+  for(;;){
+    if(!skip){yield* call(PBO100());toScreen()}
+    skip=false;
+    const act=yield {wait:'screen'};
+    msgBar='';
+    try{yield* call(PAI100(act))}
+    catch(e){
+      if(e instanceof Msg){err=e;msgBar='⛔ '+e.text;skip=true;continue}
+      if(e instanceof Leave&&e.k==='screen')continue;
+      throw e;
+    }
+  }
+}
+function toScreen(){const d=S.SDYN_CONN;scr={};for(const k of SD_KEYS)scr[k]=d[k];
+  scr.radio=S.VIEW==='X'?'V':S.MAINTAIN_FLIGHTS==='X'?'F':'B';pboVals=JSON.parse(JSON.stringify(scr));
+  lastPlane=JSON.parse(JSON.stringify(S.SAPLANE))}
+let lastPlane={};
+function fieldOpen(k){
+  if(err)return err.fields.includes(k);
+  if(k==='PLANETYPE')return !!inputOn.PLANETYPE;
+  return ['CARRID','CONNID','FLDATE'].includes(k);
+}
+
+/* ---------- 실행 제어 ---------- */
+let gen=null,cur=null,waiting=null,bps=new Set(),hNext=false,tab='pai',watch=[],open={},prev={},editing=null,dbgOn=false;
+function start(){
+  S=fresh();depth=0;err=null;msgBar='';popup=null;ended=false;lastSub='0130';status={excl:[],title:''};
+  gen=SESSION();cur=null;waiting=null;dbgOn=false;prev={};
+  advance('run');
+}
+function snap(){prev=JSON.parse(JSON.stringify(S))}
+function step(input){
+  let r;
+  try{r=gen.next(input)}catch(e){if(e instanceof Leave){ended=true;cur=null;waiting=null;dbgOn=false;return null}throw e}
+  if(r.done){ended=true;cur=null;waiting=null;dbgOn=false;return null}
+  return r.value;
+}
+/* mode: run(F8) / into(F5) / over(F6) / out(F7) */
+let lastMode='run';
+function advance(mode,input){
+  lastMode=mode;const d0=cur?cur.d:0;let first=true,n=0;
+  for(;;){
+    const v=step(first?input:undefined);first=false;
+    if(!v){render();return}
+    if(v.wait){
+      if(v.wait==='screen'){waiting=v;cur=null;dbgOn=false;render();return}
+      waiting=v;popup=v;render();return;
+    }
+    cur=v;
+    const hit=bps.has(v.s+':'+v.l);
+    if(hNext){hNext=false;dbgOn=true;tab=v.s;render();return}
+    if(mode==='into'||(mode==='over'&&v.d<=d0)||(mode==='out'&&v.d<d0)||hit){if(hit||dbgOn){dbgOn=true;tab=v.s;render();return}}
+    if(n++>20000){render();return}
+  }
+}
+function key(k){if(!dbgOn||!cur)return;snap();advance({F5:'into',F6:'over',F7:'out',F8:'run'}[k])}
+function act(fcode){
+  if(ended||!waiting||waiting.wait!=='screen')return;
+  if(status.excl.includes(fcode))return;
+  waiting=null;snap();advance('run',{fcode});
+}
+function closePopup(){popup=null;waiting=null;snap();advance(dbgOn&&lastMode!=='run'?'into':'run')}
+
+/* ---------- 그리기 ---------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const KW=new Set('PROGRAM INCLUDE LOAD-OF-PROGRAM GET SET PARAMETER ID FIELD SELECT SINGLE FROM INTO WHERE AND OR EQ NE GT LT IF ELSE ENDIF MESSAGE TYPE CLEAR MODULE ENDMODULE INPUT OUTPUT CASE WHEN OTHERS ENDCASE UPDATE COMMIT ROLLBACK WORK LEAVE TO SCREEN PROGRAM CALL STARTING ENDING AT DATA TABLE OF TABLES LENGTH VALUE REFRESH APPEND PF-STATUS EXCLUDING TITLEBAR WITH MOVE-CORRESPONDING CHECK LOOP ENDLOOP MODIFY CORRESPONDING FIELDS PROCESS BEFORE AFTER CHAIN ENDCHAIN ON REQUEST CHAIN-REQUEST EXIT-COMMAND SUBSCREEN INCLUDING DISPLAY LIKE'.split(' '));
+const ROOTS=new Set(['SDYN_CONN','SAPLANE','WA_SFLIGHT','LS_APLANE','GV_COMMAND','OK_CODE','VIEW','MAINTAIN_FLIGHTS','MAINTAIN_BOOKINGS','GV_DYNNR','GT_EXCLUDE_FUNC','SCREEN','SY-SUBRC','SY-DBCNT']);
+function isVar(t){if(ROOTS.has(t))return true;const a=t.split('-')[0];return ROOTS.has(a)&&t.includes('-')&&a!=='SY'}
+function hl(line){
+  if(/^\s*\*/.test(line))return '<span class="cm">'+esc(line)+'</span>';
+  let cm='';const i=line.indexOf('"');if(i>=0){cm='<span class="cm">'+esc(line.slice(i))+'</span>';line=line.slice(0,i)}
+  return line.replace(/'[^']*'|[A-Za-z_%#][A-Za-z0-9_#~-]*|\d+|[^A-Za-z_%#'\d]+/g,t=>{
+    if(t[0]==="'")return '<span class="st">'+esc(t)+'</span>';
+    if(/^\d+$/.test(t))return '<span class="nu">'+t+'</span>';
+    const u=t.replace(/[.,:]+$/,''),rest=t.slice(u.length);
+    if(isVar(u)||u==='SY-SUBRC'||u==='SY-DBCNT')return '<span class="v" data-v="'+u+'">'+u+'</span>'+esc(rest);
+    if(KW.has(u))return '<span class="kw">'+esc(u)+'</span>'+esc(rest);
+    return esc(t);
+  })+cm;
+}
+function getVar(n){if(n in S)return S[n];const [a,b]=[n.slice(0,n.indexOf('-')),n.slice(n.indexOf('-')+1)];return S[a]?S[a][b]:undefined}
+function setVar(n,val){if(n in S){S[n]=typeof S[n]==='number'?(+val||0):val;return}
+  const a=n.slice(0,n.indexOf('-')),b=n.slice(n.indexOf('-')+1);if(S[a]&&b in S[a])S[a][b]=typeof S[a][b]==='number'?(+val||0):val}
+function prevVar(n){if(!prev||!Object.keys(prev).length)return undefined;if(n in prev)return prev[n];const a=n.slice(0,n.indexOf('-')),b=n.slice(n.indexOf('-')+1);return prev[a]?prev[a][b]:undefined}
+const dshow=v=>typeof v==='string'&&/^\d{8}$/.test(v)?v.slice(0,4)+'.'+v.slice(4,6)+'.'+v.slice(6):v;
+const tshow=v=>/^\d{6}$/.test(v)?v.slice(0,2)+':'+v.slice(2,4)+':'+v.slice(4):v;
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())};
+const nowT=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+const normDate=v=>{const x=v.replace(/\D/g,'');return x.length===8?x:v};
+
+function renderScreen(){
+  const live=!ended&&waiting&&waiting.wait==='screen'&&!popup;
+  const BTN=[['ENTR','✔ Enter'],['SAVE','💾 저장'],['BACK','◀ 뒤로 (F3)'],['EXIT','⏏ 종료'],['CANC','✖ 취소 (F12)'],['ABCD','🕑 시간']];
+  const tb=BTN.map(([c,t])=>`<button type="button" data-f="${c}" ${(!live||(c!=='ENTR'&&status.excl.includes(c)))?'disabled':''}>${t}</button>`).join('');
+  const f=(k,lab,w)=>{const on=live&&fieldOpen(k);let v=scr[k]===undefined?'':scr[k];if(k==='FLDATE')v=dshow(v);if(k==='DEPTIME'||k==='ARRTIME')v=tshow(v);
+    return `<label>${lab}</label><input data-k="${k}" value="${esc(v)}" ${on?'':'disabled'} style="width:${w}ch" class="${err&&err.fields.includes(k)?'efld':''}">`};
+  const r=(c,lab)=>`<label class="rd"><input type="radio" name="mpmode" value="${c}" ${scr.radio===c?'checked':''} ${live&&!err?'':'disabled'}> ${lab}</label>`;
+  let sub='';
+  if(lastSub==='0110')sub=`<div class="sub-t">0110 · 노선 정보</div><div class="g2">${f('COUNTRYFR','출발 국가',4)}${f('COUNTRYTO','도착 국가',4)}${f('CITYFROM','출발 도시',16)}${f('CITYTO','도착 도시',16)}${f('AIRPFROM','출발 공항',4)}${f('AIRPTO','도착 공항',4)}${f('DEPTIME','출발 시간',9)}${f('ARRTIME','도착 시간',9)}</div>`;
+  else if(lastSub==='0120'){const p=lastPlane||{};sub=`<div class="sub-t">0120 · 비행기 정보 (SAPLANE)</div><div class="g1"><label>Plane Type</label><input disabled value="${esc(p.PLANETYPE||'')}"><label>제조업체</label><input disabled value="${esc(p.PRODUCER||'')}"><label>일반석 최대 정원</label><input disabled value="${p.SEATSMAX||''}"></div>`}
+  else sub=`<div class="sub-t">0130 · (빈 화면)</div>`;
+  let ov='';
+  if(popup&&popup.wait==='imsg')ov=`<div class="ov"><div class="pop"><div class="pop-h">${popup.e?'⛔':'ℹ️'} 정보</div><p>${esc(popup.text)}</p><button type="button" data-a="popok">확인</button></div></div>`;
+  if(popup&&popup.wait==='popup')ov=`<div class="ov"><div class="pop"><div class="pop-h">현재 시간 (101번 화면)</div><p>Time <b>${nowT()}</b></p><button type="button" data-a="popok">닫기</button></div></div>`;
+  const body=ended?`<div class="end">프로그램이 끝났어요. <button type="button" data-a="restart">▶ 다시 실행</button></div>`
+   :`<div class="scr-f">${f('CARRID','Airline',4)}${f('CONNID','Flight Number',5)}${f('FLDATE','Date',11)}${f('PRICE','Airfare',11)}${f('CURRENCY','Airline Currency',6)}${f('PLANETYPE','Plane Type',11)}${f('SEATSMAX','Max. Capacity Econ.',6)}${f('SEATSOCC','Occupied Econ.',6)}${f('PAYMENTSUM','Total',12)}</div>
+     <fieldset class="mode"><legend>Mode</legend>${r('V','View')}${r('F','Maintain Flights')}${r('B','Maintain Bookings')}</fieldset>
+     <div class="subarea">${sub}</div>`;
+  $('.scr').innerHTML=`<div class="scr-tb">${tb}</div><div class="scr-title">${esc(status.title||gg('SAPMZBC410_EX07_SOL_G##'))}</div><div class="scr-body">${body}${ov}</div><div class="scr-st">${esc(msgBar)||'&nbsp;'}</div>`;
+  $('.run-state').innerHTML=ended?'프로그램 종료':dbgOn?'<b class="dbg-on">🐞 디버거에서 멈춤</b> · 화면은 디버거가 끝나야 다시 움직여요':(waiting&&waiting.wait==='screen'?'화면 입력을 기다리는 중':'');
+}
+function renderDbg(){
+  $('.stabs').innerHTML=Object.keys(SRC).map(k=>`<button type="button" data-tab="${k}" class="${k===tab?'on':''}${cur&&cur.s===k&&dbgOn?' here':''}">${SRC[k].tab}</button>`).join('');
+  const s=SRC[tab];
+  $('.sname').textContent=gg(s.name);
+  $('.src2').innerHTML=s.lines.map((l,i)=>{const n=i+1,k=tab+':'+n,c=[EX[tab].has(n)?'stop':'',bps.has(k)?'bp':'',dbgOn&&cur&&cur.s===tab&&cur.l===n?'cur':''].join(' ');
+    return `<li class="${c}" data-n="${n}"><span class="gut">●</span><span class="ln">${n}</span><span class="ar">${dbgOn&&cur&&cur.s===tab&&cur.l===n?'▶':''}</span><code>${hl(gg(l))||' '}</code></li>`}).join('');
+  const lv=dbgOn&&cur&&!ended;
+  $('.keys2').innerHTML=[['F5','한 줄 (안으로)'],['F6','한 줄 (모듈 건너뜀)'],['F7','지금 모듈 끝까지'],['F8','다음 중단점까지']].map(([k,t])=>`<button type="button" data-k="${k}" ${lv?'':'disabled'}><b>${k}</b><small>${t}</small></button>`).join('')+`<span class="sp"></span><button type="button" data-a="h" class="${hNext?'on':''}" ${ended?'disabled':''}><b>/h</b><small>${hNext?'켜짐 · 다음 동작부터 멈춤':'다음 동작부터 멈추기'}</small></button><button type="button" data-a="clrbp"><small>중단점 모두 지우기</small></button>`;
+  const rows=['SY-SUBRC','SY-DBCNT','OK_CODE'].concat(watch.filter(w=>!['SY-SUBRC','SY-DBCNT','OK_CODE'].includes(w))).map(n=>{
+    if(!S)return '';
+    const v=getVar(n),pv=prevVar(n),ch=lv&&pv!==undefined&&JSON.stringify(pv)!==JSON.stringify(v);
+    if(Array.isArray(v))return `<tr class="${ch?'chg':''}"><td>${n}</td><td><span class="tbl" data-t="${n}">Standard Table [${v.length}x1]</span>${open[n]?'<div class="rows">'+(v.length?v.map((x,i)=>`<i>${i+1}</i><span>${esc(x)}</span>`).join(''):'<i>(빈 테이블)</i>')+'</div>':''}</td></tr>`;
+    if(v&&typeof v==='object'){const comp=Object.keys(v).map(c=>{const pc=pv&&pv[c],cc=lv&&pv&&JSON.stringify(pc)!==JSON.stringify(v[c]);return `<i>${c}</i><span class="${cc?'cc':''}">${edCell(n+'-'+c,v[c],lv)}</span>`}).join('');
+      return `<tr class="${ch?'chg':''}"><td>${n}</td><td><span class="tbl" data-t="${n}">Structure</span>${open[n]?'<div class="rows">'+comp+'</div>':''}</td></tr>`}
+    return `<tr class="${ch?'chg':''}"><td>${n}</td><td class="val">${edCell(n,v,lv)}</td></tr>`}).join('');
+  $('.vars2').innerHTML=`<div class="vh"><span>변수</span><span>코드에서 변수 이름을 누르면 여기에 추가돼요</span></div><table>${rows}</table>`;
+  const c=root.querySelector('.src2 li.cur');if(c){const bx=$('.src2');bx.scrollTop=c.offsetTop-bx.clientHeight/2}
+  if(editing){const e=root.querySelector('[data-e]');e&&(e.focus(),e.select())}
+}
+function edCell(n,v,lv){const show=esc(dshow(v===''?'':v));if(!lv)return show||'<i class="emp">(빈칸)</i>';
+  if(editing===n)return `<input data-e="${n}" value="${esc(v)}">`;
+  return (show||'<i class="emp">(빈칸)</i>')+`<button type="button" class="ed" data-ed="${n}">수정</button>`}
+function render(){renderScreen();renderDbg()}
+
+/* ---------- 이벤트 ---------- */
+root.addEventListener('input',e=>{const i=e.target.closest('.scr input[data-k]');if(i){let v=i.value.toUpperCase();if(i.dataset.k==='FLDATE')v=normDate(i.value);if(i.dataset.k==='CONNID'&&/^\d{1,4}$/.test(v))v=v;scr[i.dataset.k]=v}});
+root.addEventListener('change',e=>{const r=e.target.closest('input[name=mpmode]');if(r)scr.radio=r.value;
+  const i=e.target.closest('.scr input[data-k]');if(i&&i.dataset.k==='CONNID'&&/^\d{1,3}$/.test(scr.CONNID)){scr.CONNID=scr.CONNID.padStart(4,'0')}});
+root.addEventListener('click',e=>{
+  const fb=e.target.closest('[data-f]');if(fb){if(document.activeElement)document.activeElement.blur();
+    const c=root.querySelector('.scr input[data-k="CONNID"]');if(c&&/^\d{1,3}$/.test(scr.CONNID||''))scr.CONNID=scr.CONNID.padStart(4,'0');
+    act(fb.dataset.f==='ENTR'?'':fb.dataset.f);return}
+  const a=e.target.closest('[data-a]');
+  if(a){const w=a.dataset.a;
+    if(w==='popok')closePopup();if(w==='restart')start();
+    if(w==='h'){hNext=!hNext;render()}
+    if(w==='clrbp'){bps.clear();render();syncSteps()}
+    return}
+  const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;renderDbg();return}
+  const k=e.target.closest('[data-k]');if(k&&k.tagName==='BUTTON'){key(k.dataset.k);return}
+  const li=e.target.closest('.src2 li');
+  if(li&&(e.target.closest('.gut')||e.target.closest('.ln'))){const n=+li.dataset.n;if(!EX[tab].has(n)){flash('이 줄은 실행되는 줄이 아니라서 중단점을 찍을 수 없어요.');return}
+    const kk=tab+':'+n;bps.has(kk)?bps.delete(kk):bps.add(kk);renderDbg();syncSteps();return}
+  const v=e.target.closest('.v');if(v){const n=v.dataset.v;if(!watch.includes(n))watch.push(n);if(typeof getVar(n)==='object')open[n]=true;renderDbg();return}
+  const tb=e.target.closest('[data-t]');if(tb){open[tb.dataset.t]=!open[tb.dataset.t];renderDbg();return}
+  const ed=e.target.closest('[data-ed]');if(ed){editing=ed.dataset.ed;renderDbg();return}
+  const st=e.target.closest('[data-bp]');if(st){const [s,l]=st.dataset.bp.split(':');const kk=s+':'+l;bps.has(kk)?bps.delete(kk):bps.add(kk);tab=s;renderDbg();syncSteps();
+    root.querySelector('.dbg2').scrollIntoView({block:'nearest'});const li2=root.querySelector(`.src2 li[data-n="${l}"]`);if(li2){const bx=$('.src2');bx.scrollTop=li2.offsetTop-bx.clientHeight/2}return}
+});
+root.addEventListener('keydown',e=>{
+  const inp=e.target.closest('[data-e]');
+  if(inp){if(e.key==='Enter'){snap();setVar(editing,inp.value.toUpperCase());editing=null;renderDbg();renderScreen()}if(e.key==='Escape'){editing=null;renderDbg()}return}
+  if(e.target.closest('.scr input[data-k]')&&e.key==='Enter'){e.preventDefault();if(/^\d{1,3}$/.test(scr.CONNID||''))scr.CONNID=scr.CONNID.padStart(4,'0');act('');return}
+  if(['F5','F6','F7','F8'].includes(e.key)&&dbgOn){e.preventDefault();key(e.key);return}
+  if(e.key==='F3'&&!dbgOn){e.preventDefault();act('BACK')}
+  if(e.key==='F12'&&!dbgOn){e.preventDefault();act('CANC')}
+});
+let ft=null;function flash(t){const m=$('.flash');m.textContent=t;m.hidden=false;clearTimeout(ft);ft=setTimeout(()=>m.hidden=true,2500)}
+function syncSteps(){document.querySelectorAll('[data-bp]').forEach(b=>b.classList.toggle('on',bps.has(b.dataset.bp)))}
+window.__mpReset=function(){DB=JSON.parse(JSON.stringify(DB0));MEM.CAR=MEM.CON=MEM.DAY='';start()};
+$('.mp-reset').addEventListener('click',()=>window.__mpReset());
+$('.mp-run').addEventListener('click',()=>start());
+{const gi=document.getElementById('gno');gi&&gi.addEventListener('input',()=>render());setTimeout(render,0);}
+start();
 })();
 
 </script>
