@@ -1211,7 +1211,7 @@ h1{font-family:var(--font-head);font-size:1.5rem;margin:0 0 .4rem}
 <h2><span class="lv">③ 코드 리뷰</span> EX07 디버깅 해 보기</h2>
 <div class="goal"><div><span class="goal-k">목적</span><span><b>모듈풀 프로그램이 PBO · PAI에서 어떤 순서로 돌고, 값이 언제 어디로 넘어가는지 디버거로 보기</b></span></div><div><span class="goal-k">소스</span><span>강사님 SAPMZBC410_EX07_SOL_G<mark class="gno">##</mark> (Subscreen 실습) · 행 번호도 그대로예요</span></div></div>
 <p>아래는 EX07 프로그램을 페이지 안에서 흉내 낸 거예요. 위는 <b>SAP 화면</b>, 아래는 <b>디버거</b>예요. 디버거 탭에서 줄 번호를 눌러 중단점을 찍고, 화면에서 값을 넣고 버튼을 누르면 그 줄에서 멈춰요. 데이터는 예시라서 실제 서버 값과 달라요.</p>
-<div class="box"><div class="box-t">예시 데이터</div><p>비행 일정 <span class="muted small">(누르면 화면에 채워져요)</span><br><span class="exd"><button type="button" data-fill="AA|0017|20260528">AA 0017 2026.05.28</button><button type="button" data-fill="AA|0064|20261210">AA 0064 2026.12.10</button><button type="button" data-fill="LH|0400|20261208">LH 0400 2026.12.08</button></span></p><p>비행기 <span class="muted small">(누르면 복사돼요 · Plane Type 칸에 붙여 넣기)</span><br><span class="exd"><button type="button" data-copy="747-400">747-400</button><button type="button" data-copy="A310-300">A310-300</button><button type="button" data-copy="A340-600">A340-600</button><button type="button" data-copy="A319">A319 · 좌석 116</button><button type="button" data-copy="A380-800">A380-800 · 좌석 500</button></span></p></div>
+<div class="box"><div class="box-t">예시 데이터</div><p>비행 일정 <span class="muted small">(누르면 화면에 채워져요)</span><br><span class="exd"><button type="button" data-fill="AA|0017|20260528">AA 0017 2026.05.28</button><button type="button" data-fill="AA|0064|20261210">AA 0064 2026.12.10</button><button type="button" data-fill="LH|0400|20261208">LH 0400 2026.12.08</button></span></p><p>비행기 <span class="muted small">(Maintain Flights 모드에서 누르면 Plane Type 칸에 채워져요)</span><br><span class="exd"><button type="button" data-copy="747-400">747-400</button><button type="button" data-copy="A310-300">A310-300</button><button type="button" data-copy="A340-600">A340-600</button><button type="button" data-copy="A319">A319 · 좌석 116</button><button type="button" data-copy="A380-800">A380-800 · 좌석 500</button></span></p></div>
 <div class="mp" id="mp">
 <div class="mp-top"><span class="run-state"></span><span class="sp"></span><button type="button" class="mp-run">▶ 처음부터 다시 실행</button><button type="button" class="mp-reset">⟲ 데이터 · 메모리 초기화</button></div>
 <div class="scr"></div>
@@ -2133,9 +2133,10 @@ document.addEventListener('click',e=>{
     scr.CARRID=c;scr.CONNID=n;scr.FLDATE=d;renderScreen();flash(f.textContent+' 을(를) 채웠어요. Enter를 누르세요.');return}
   const cp=e.target.closest('[data-copy]');
   if(cp){const t=cp.dataset.copy;
-    const ok=()=>flash(t+' 복사했어요');
-    const fb=()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(_){flash('복사가 안 돼요. 직접 입력해 주세요.')}ta.remove()};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();}
+    if(ended){flash('프로그램이 끝났어요. 다시 실행한 뒤 눌러 주세요.');return}
+    if(!waiting||waiting.wait!=='screen'||popup){flash('디버거나 팝업이 끝난 뒤에 눌러 주세요.');return}
+    if(!fieldOpen('PLANETYPE')){flash('Plane Type 칸이 잠겨 있어요. Maintain Flights 모드에서 눌러 주세요.');return}
+    scr.PLANETYPE=t;renderScreen();flash(t+' 을(를) 채웠어요. Enter를 누르세요.');}
 });
 function syncSteps(){
   root.querySelectorAll('[data-bp]').forEach(b=>b.classList.toggle('on',bps.has(b.dataset.bp)));
